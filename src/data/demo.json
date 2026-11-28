@@ -1,0 +1,80 @@
+{
+  "work": { "title": "별빛 계약서", "genre": "판타지" },
+  "episode": { "no": 1, "title": "각인의 밤" },
+  "guidelineVersion": 1,
+  "segments": [
+    { "id": 1, "text": "그는 영혼각인을 새겼다." },
+    { "id": 2, "text": "공주는 끝내 검을 들지 않았다." },
+    { "id": 3, "text": "각인이 희미하게 빛나기 시작했다." }
+  ],
+  "glossary": [
+    { "source": "영혼각인", "target": "Soul Mark", "forbidden": ["Spirit Seal", "Soul Seal"] },
+    { "source": "각인", "target": "Imprint", "forbidden": ["Seal"] }
+  ],
+  "translations": {
+    "primaryA": [
+      { "id": 1, "text": "He carved the Soul Mark." },
+      { "id": 2, "text": "The princess never took up the sword." },
+      { "id": 3, "text": "The Imprint began to glow faintly." }
+    ],
+    "primaryB": [
+      { "id": 1, "text": "He engraved his Soul Mark." },
+      { "id": 2, "text": "In the end, the princess did not raise her sword." },
+      { "id": 3, "text": "The Imprint started to shimmer faintly." }
+    ],
+    "baselineA": [
+      { "id": 1, "text": "He carved a Spirit Seal." },
+      { "id": 2, "text": "The princess never took up the sword." },
+      { "id": 3, "text": "The seal began to glow faintly." }
+    ],
+    "baselineB": [
+      { "id": 1, "text": "He engraved the soul engraving." },
+      { "id": 2, "text": "The princess did not raise her sword in the end." },
+      { "id": 3, "text": "The Seal started to shine faintly." }
+    ]
+  },
+  "modelLabels": { "A": "Claude", "B": "GPT" },
+  "reviewerNames": { "A": "김하늘", "B": "이도윤", "C": "박서연" },
+  "gold": [
+    {
+      "id": "g1",
+      "source": "호위기사는 끝내 왕자를 지키지 못했다.",
+      "errorA": "In the end, the prince failed to protect his guard knight.",
+      "errorB": "The prince could not protect the guard knight in the end.",
+      "reference": "In the end, the guard knight failed to protect the prince.",
+      "errorDescription": "행위 주체: 왕자가 아니라 호위기사",
+      "errorType": "주체 변경",
+      "demoReviewerText": "In the end, the guard knight failed to protect the prince.",
+      "demoVerdict": { "verdict": "교정됨", "reasons": ["행위 주체를 호위기사로 바로잡았다.", "보호 대상이 왕자로 기준 번역과 같다."] }
+    }
+  ],
+  "reviewers": [
+    {
+      "label": "A",
+      "items": [
+        { "id": 1, "choice": "A", "text": "He carved the Soul Mark." },
+        { "id": 2, "choice": "A", "text": "The princess never took up her sword." },
+        { "id": 3, "choice": "A", "text": "The Imprint began to glow faintly." }
+      ]
+    },
+    {
+      "label": "C",
+      "items": [
+        { "id": 1, "choice": "B", "text": "He engraved his Soul Mark." },
+        { "id": 2, "choice": "B", "text": "In the end, the princess did not raise her sword." },
+        { "id": 3, "choice": "A", "text": "The Imprint began to glow faintly." }
+      ]
+    }
+  ],
+  "events": [
+    { "type": "WORK_CREATED", "at": "2026-11-20T10:00:00+09:00" },
+    { "type": "EPISODE_ADDED", "at": "2026-11-20T10:05:00+09:00", "ep": 1 },
+    { "type": "WORK_ASSIGNED", "at": "2026-11-20T11:00:00+09:00", "count": 3 },
+    { "type": "GUIDELINE_CONFIRMED", "at": "2026-11-21T09:30:00+09:00", "version": 1 },
+    { "type": "TRANSLATION_COMPLETED", "at": "2026-11-21T10:00:00+09:00", "ep": 1 },
+    { "type": "SUBMITTED", "at": "2026-11-22T14:00:00+09:00", "ep": 1, "reviewer": "A", "round": 1 },
+    { "type": "APPROVED", "at": "2026-11-22T16:00:00+09:00", "ep": 1, "reviewer": "A" },
+    { "type": "SUBMITTED", "at": "2026-11-23T11:00:00+09:00", "ep": 1, "reviewer": "C", "round": 1 },
+    { "type": "APPROVED", "at": "2026-11-23T13:00:00+09:00", "ep": 1, "reviewer": "C" }
+  ]
+}
