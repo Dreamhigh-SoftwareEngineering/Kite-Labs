@@ -648,6 +648,16 @@ const serverResetDemo = () => resetServer('review')
 // ═══════════════ 모드 전환: 화면은 아래 이름만 쓴다 ═══════════════
 type Write<A extends unknown[]> = (...args: A) => void | Promise<void>
 export const workInfo = SERVER ? serverWorkInfo : localWorkInfo
+
+/** 데모 전용: 검수자 A·C의 준비된 수정. 데모 작품(원문 40문장 모두 일치)일 때만, 항목 순서대로. Gold 항목은 null (손대지 않음) */
+export function demoEdits(label: Label, sources: string[]): ({ choice: Choice; text: string } | null)[] | null {
+  const r = demo.reviewers.find((x) => x.label === label)
+  if (!r) return null
+  const bySource = new Map(demo.segments.map((s) => [normalize(s.text), r.items.find((x) => x.id === s.id)!]))
+  const out = sources.map((src) => bySource.get(normalize(src)) ?? null)
+  if (out.filter(Boolean).length !== demo.segments.length) return null
+  return out.map((x) => x && { choice: x.choice as Choice, text: x.text })
+}
 export const getGlossary = SERVER ? serverGetGlossary : localGetGlossary
 export const resetDemo: Write<[]> = SERVER ? serverResetDemo : localResetDemo
 export const useReviewerTask = SERVER ? useServerReviewerTask : useLocalReviewerTask

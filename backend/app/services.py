@@ -111,7 +111,7 @@ def gold_candidates(db: Session, work: Work, reviewer_id: int, segments: list[Se
     used = set(db.scalars(select(TaskItem.gold_item_id).join(Task, Task.id == TaskItem.task_id)
                           .where(Task.reviewer_id == reviewer_id, TaskItem.gold_item_id.is_not(None))))
     seg_texts = {normalize(s.source_text) for s in segments}
-    return [g for g in db.scalars(select(GoldItem).where(GoldItem.work_id == work.id, GoldItem.is_active))
+    return [g for g in db.scalars(select(GoldItem).where(GoldItem.work_id == work.id, GoldItem.is_active).order_by(GoldItem.id))
             if g.id not in used and normalize(g.source_text) not in seg_texts]
 
 
@@ -121,6 +121,19 @@ def _demo_cache(segments: list[Segment]) -> dict | None:
     if [normalize(s.source_text) for s in segments] != [normalize(x["text"]) for x in d["segments"]]:
         return None
     return {k: [x["text"] for x in v] for k, v in d["translations"].items()}
+
+
+def demo_golds(work: Work) -> list[GoldItem]:
+    return [GoldItem(work_id=work.id, source_text=g["source"], error_text_a=g["errorA"], error_text_b=g.get("errorB"),
+                     reference_text=g["reference"], error_description=g["errorDescription"], error_type=g["errorType"],
+                     demo_reviewer_text=g.get("demoReviewerText"), demo_verdict=g.get("demoVerdict")) for g in demo_data()["gold"]]
+
+
+def ensure_demo_golds(db: Session, work: Work) -> None:
+    """데모 작품에 Gold 문항이 없으면 demo-data.json의 문항을 등록한다 (SCR-07이 범위 밖이라 대신)."""
+    if not db.scalar(select(func.count()).select_from(GoldItem).where(GoldItem.work_id == work.id)):
+        db.add_all(demo_golds(work))
+        db.flush()
 
 
 def start_translation(db: Session, user: User, episode_id: int) -> None:
@@ -160,9 +173,11 @@ def run_translation(episode_id: int) -> None:
         else:
             texts = {"A": cache["primaryA"], "B": cache["primaryB"]}
             rng = random.Random(f"{ep.id}")
-            for m in reviewers_of(db, work.id):
+            ensure_demo_golds(db, work)
+            for i, m in enumerate(reviewers_of(db, work.id)):
                 cands = gold_candidates(db, work, m.user_id, segments)
-                golds = rng.sample(cands, min(settings.gold_per_task, len(cands)))
+                # shortcut: 데모 캐시 화는 문항을 검수자 순서대로 돌려 낸다 (A→GS-01, B→GS-02, C→GS-01). 실번역을 붙이면 무작위만 남긴다
+                golds = [cands[i % len(cands)]] if cands and settings.gold_per_task == 1 else                     rng.sample(cands, min(settings.gold_per_task, len(cands)))
                 create_task(db, ep, m, segments, texts, golds, rng)
             set_episode_status(ep, "IN_REVIEW")
             add_event(db, work, "TRANSLATION_COMPLETED", episode=ep, ep=ep.number)

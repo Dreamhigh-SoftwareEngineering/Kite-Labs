@@ -50,9 +50,14 @@ def test_full_flow_from_start(fresh, auth):
         h = auth(label)
         task = next(t for t in c.get("/api/me/tasks", headers=h).json() if t["episode_id"] == ep["id"])
         items = c.get(f"/api/tasks/{task['task_id']}", headers=h).json()["items"]
-        assert len(items) == 40  # 새 작품에는 Gold 문항이 없다 → 미출제
+        assert len(items) == 41  # 데모 작품: 번역 완료 시 Gold 2문항 등록, 검수자마다 1문항 출제
+        if label == "B":
+            gs02 = demo_data()["gold"][1]
+            assert any(i["source"] == gs02["source"] for i in items)
         edits = {"base_choice": "B", "items": [{"item_id": i["id"], "choice": "B", "text": i["text_b"]} for i in items]}
         sub = c.post(f"/api/tasks/{task['task_id']}/submissions", json=edits, headers=h).json()
+        review = c.get(f"/api/tasks/{task['task_id']}/review", headers=m).json()
+        assert sum(1 for r in review["rows"] if r["gold"] and r["gold"]["judgment"]) == 1
         assert c.post(f"/api/submissions/{sub['submission_id']}/decision", json={"decision": "APPROVE"}, headers=m).status_code == 201
     board = c.get(f"/api/episodes/{ep['id']}/final/draft", headers=m).json()
     assert board["status"] == "APPROVED_ALL" and not any(r["disagree"] for r in board["rows"])
