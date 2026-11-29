@@ -56,3 +56,7 @@ export function eventText(e: DemoEvent, who = `검수자 ${e.reviewer}`): string
 export const fmtTime = (iso: string) =>
   new Date(iso).toLocaleString('sv-SE', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
 export const fmtHM = (iso: string) => fmtTime(iso).slice(11)
+
+// Gold 판정: 서버 코드 → 화면 문구 (server 모드)
+export const GOLD_VERDICT = { CORRECTED: '교정됨', NOT_CORRECTED: '미교정', UNDETERMINED: '판정 불가' } as const
+export const GOLD_METHOD = { RULE: '규칙', LLM: 'AI' } as const

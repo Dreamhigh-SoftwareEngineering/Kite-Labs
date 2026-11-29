@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { Component, type ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import { STATUS } from '@/labels'
 import { wordDiff } from '@/lib/diff'
@@ -223,12 +223,27 @@ export function ErrorText({ msg }: { msg: string | null }) {
   return msg ? <p role="alert" className="text-sm text-reject">{msg}</p> : null
 }
 
-// api.ts 쓰기 함수 호출: 실패 메시지를 돌려준다
-export function attempt(fn: () => void): string | null {
+// api.ts 쓰기 함수 호출: 실패 메시지를 돌려준다 (server 모드는 비동기라 await)
+export async function attempt(fn: () => void | Promise<void>): Promise<string | null> {
   try {
-    fn()
+    await fn()
     return null
   } catch (e) {
     return (e as Error).message
+  }
+}
+
+// server 모드 데이터 조회 실패 (권한·네트워크 등) 시 화면 대신 안내
+export class LoadBoundary extends Component<{ children: ReactNode; onRetry: () => void }, { error: Error | null }> {
+  state = { error: null as Error | null }
+  static getDerivedStateFromError(error: Error) { return { error } }
+  render() {
+    if (!this.state.error) return this.props.children
+    return (
+      <div className="space-y-3 px-8 py-6">
+        <Notice tone="reject">{this.state.error.message}</Notice>
+        <Button variant="outline" onClick={() => { this.setState({ error: null }); this.props.onRetry() }}>다시 불러오기</Button>
+      </div>
+    )
   }
 }

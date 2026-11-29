@@ -7,7 +7,8 @@ import { Button } from '@/components/ui/button'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 
 type Key = 'primaryA' | 'primaryB' | 'baselineA' | 'baselineB'
-const COLS: { key: Key; name: string; version: string; baseline: boolean }[] = [
+// 모델명·기준 버전은 데이터를 받은 뒤 정해진다 (server 모드)
+const columns = (): { key: Key; name: string; version: string; baseline: boolean }[] => [
   { key: 'primaryA', name: `번역안 A · ${modelLabel('A')}`, version: `v${workInfo.guidelineVersion}`, baseline: false },
   { key: 'primaryB', name: `번역안 B · ${modelLabel('B')}`, version: `v${workInfo.guidelineVersion}`, baseline: false },
   { key: 'baselineA', name: `비교용 A · ${modelLabel('A')}`, version: '없음', baseline: true },
@@ -18,6 +19,7 @@ export default function Scr06Compare({ onReview }: { onReview: (l: Label) => voi
   const status = useEpisodeStatus()
   const reviewers = useReviewerStatuses()
   const glossary = getGlossary()
+  const COLS = columns()
   const [showBaseline, setShowBaseline] = useState(false)
   const [onlyViolations, setOnlyViolations] = useState(false)
 

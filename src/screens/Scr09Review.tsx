@@ -22,8 +22,8 @@ export default function Scr09Review({ initialLabel = 'B' }: { initialLabel?: Lab
   const rows = v.rows.filter((r) =>
     filter === 'changed' ? r.changed : filter === 'violations' ? r.violations.length > 0 : filter === 'gold' ? !!r.gold : true)
   const reasonLen = reason.trim().length
-  const doDecide = () => {
-    const err = attempt(() => decide(label, dialog!, dialog === 'REJECTED' ? reason : undefined))
+  const doDecide = async () => {
+    const err = await attempt(() => decide(label, dialog!, dialog === 'REJECTED' ? reason : undefined))
     setError(err)
     setDialog(null)
     if (!err) setReason('')

@@ -85,13 +85,13 @@ export default function Scr10Final() {
     if (normalize(t) !== normalize(picks[segId].text)) setPicks((p) => ({ ...p, [segId]: { source: 'MANAGER', text: t } }))
     setEditing(null)
   }
-  const doFinalize = () => {
+  const doFinalize = async () => {
     setConfirm(false)
     const lines: FinalLine[] = b.rows.map((r) => {
       const p = picks[r.segId]
       return p.source === 'MANAGER' ? { segId: r.segId, text: p.text, source: 'MANAGER' } : { segId: r.segId, text: p.text, source: p.source, subNo: byLabel[p.source].subNo! }
     })
-    setError(attempt(() => finalize(base, lines)))
+    setError(await attempt(() => finalize(base, lines)))
   }
 
   return (

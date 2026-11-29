@@ -59,14 +59,14 @@ export default function Scr08Editor({ label }: { label: Label }) {
     setEdits((e) => e.map((x, j) => (j === i ? { choice: c, text: aiText(i, c) } : x)))
     setDirty(true)
   }
-  const save = () => {
-    const err = attempt(() => saveDraft(label, base!, edits))
+  const save = async () => {
+    const err = await attempt(() => saveDraft(label, base!, edits))
     setError(err)
     if (!err) { setDirty(false); runCheck() }
   }
-  const doSubmit = () => {
+  const doSubmit = async () => {
     setDialog(null)
-    const err = attempt(() => submitTask(label, base!, edits))
+    const err = await attempt(() => submitTask(label, base!, edits))
     setError(err)
     if (!err) setDirty(false)
   }
