@@ -11,9 +11,9 @@ export default function Scr03Work() {
   const approved = w.tasks.filter((t) => t.status === 'APPROVED').length
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-xl font-semibold">{workInfo.title}</h1>
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center gap-4">
+        <h1 className="text-lg font-semibold">{workInfo.title}</h1>
         <span className="text-sm text-ink/60">{workInfo.genre}</span>
         <StatusBadge status={w.workStatus} />
         <span className="text-sm text-ink/60">작업자 배정 완료 · 검수자 {w.tasks.length}명</span>
@@ -62,9 +62,9 @@ export default function Scr03Work() {
       <section className="rounded-lg border bg-white p-4">
         <h2 className="mb-2 font-semibold">진행 타임라인</h2>
         {w.events.length === 0 ? <p className="text-sm text-ink/50">아직 기록된 진행 내역이 없습니다.</p> : (
-          <ol className="space-y-1.5 text-sm">
+          <ol className="space-y-2 text-sm">
             {w.events.map((e, i) => (
-              <li key={i} className="flex gap-3">
+              <li key={i} className="flex gap-4">
                 <time className="shrink-0 text-ink/50">{fmtTime(e.at)}</time>
                 <span>{eventText(e)}</span>
               </li>

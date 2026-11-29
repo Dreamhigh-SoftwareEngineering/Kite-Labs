@@ -13,13 +13,13 @@ export interface StatusMeta {
 
 export const STATUS: Record<TaskStatus | EpisodeStatus | WorkStatus, StatusMeta> = {
   NOT_STARTED: { label: '작업 전', cls: 'bg-muted text-ink/70', Icon: Circle },
-  DRAFTING: { label: '작성 중', cls: 'bg-human/10 text-human', Icon: PenLine },
+  DRAFTING: { label: '작성 중', cls: 'bg-ink/10 text-ink', Icon: PenLine },
   SUBMITTED: { label: '제출', cls: 'bg-brand/10 text-brand', Icon: Send },
   APPROVED: { label: '승인', cls: 'bg-ok/10 text-ok', Icon: CheckCircle2 },
   REJECTED: { label: '반려', cls: 'bg-reject/10 text-reject', Icon: Undo2 },
   IN_REVIEW: { label: '검수 중', cls: 'bg-brand/10 text-brand', Icon: Clock },
   APPROVED_ALL: { label: '승인 완료', cls: 'bg-ok/10 text-ok', Icon: FileCheck2 },
-  FINALIZED: { label: '확정', cls: 'bg-ink text-white', Icon: Lock },
+  FINALIZED: { label: '확정', cls: 'bg-ink/10 text-ink', Icon: Lock },
   IN_PROGRESS: { label: '진행 중', cls: 'bg-brand/10 text-brand', Icon: Clock },
   COMPLETED: { label: '완료', cls: 'bg-ok/10 text-ok', Icon: CheckCircle2 },
 }

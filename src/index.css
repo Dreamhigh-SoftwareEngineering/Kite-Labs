@@ -11,8 +11,6 @@
     --font-tgt: 'Source Serif 4', serif;
     --color-ink: #1F2A44;
     --color-brand: #2F4BA8;
-    --color-ai: #6D4FC2;
-    --color-human: #1F7A8C;
     --color-ok: #2E7D4F;
     --color-reject: #C2362F;
     --color-verify: #8A5A00;
@@ -59,28 +57,28 @@
 :root {
     --background: #FAF8F3;
     --foreground: #1F2A44;
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
+    --card: #FFFFFF;
+    --card-foreground: #1F2A44;
     --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
+    --popover-foreground: #1F2A44;
     --primary: #2F4BA8;
     --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
+    --secondary: #F3F0E8;
+    --secondary-foreground: #1F2A44;
+    --muted: #F3F0E8;
+    --muted-foreground: #5B6478;
+    --accent: #F3F0E8;
+    --accent-foreground: #1F2A44;
     --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
+    --border: #E6E2D8;
+    --input: #E6E2D8;
+    --ring: #2F4BA8;
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);
     --chart-4: oklch(0.371 0 0);
     --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
+    --radius: 0.5rem;
     --sidebar: oklch(0.985 0 0);
     --sidebar-foreground: oklch(0.145 0 0);
     --sidebar-primary: oklch(0.205 0 0);
@@ -135,4 +133,15 @@
   html {
     @apply font-sans;
     }
+}
+@layer base {
+  body {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  /* 표 행 높이 36~40px */
+  tr { height: 40px; }
+  /* 원문·번역 텍스트: 가독성 우선 */
+  .font-src, .font-tgt { line-height: 1.7; }
+  p.font-src, p.font-tgt, ol.font-tgt, textarea.font-tgt { max-width: 68ch; }
 }

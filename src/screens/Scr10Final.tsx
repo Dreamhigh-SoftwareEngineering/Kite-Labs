@@ -38,7 +38,7 @@ export default function Scr10Final() {
                 <td className="w-10 p-2 text-ink/50">{i + 1}</td>
                 <td className="p-2 font-src">{b.rows[i].source}</td>
                 <td className="p-2 font-tgt">{l.text}</td>
-                <td className="w-48 p-2"><Chip className={l.source === 'MANAGER' ? 'bg-human/10 text-human' : 'bg-brand/10 text-brand'}>
+                <td className="w-48 p-2"><Chip className={l.source === 'MANAGER' ? 'bg-ink/10 text-ink' : 'bg-brand/10 text-brand'}>
                   {l.source === 'MANAGER' ? '담당자 수정' : `검수자 ${l.source} · 제출본 ${l.subNo}`}</Chip></td>
               </tr>
             ))}
@@ -85,16 +85,16 @@ export default function Scr10Final() {
     <div className="space-y-4">
       <h1 className="text-lg font-semibold">{workInfo.title} · {workInfo.episodeNo}화 · 최종본 확정</h1>
       {!ready && (
-        <p role="status" className="rounded-lg border border-verify/30 bg-verify/5 px-4 py-3 text-sm text-verify">
+        <p role="status" className="rounded-lg border border-verify/30 bg-verify/5 px-4 py-2 text-sm text-verify">
           모든 검수자가 승인해야 확정할 수 있습니다 (승인 {b.approvedCount}/3)
         </p>
       )}
 
       <fieldset disabled={!ready} className="space-y-4 disabled:opacity-50">
-        <div className="flex flex-wrap items-center gap-4 rounded-lg border bg-white px-4 py-3 text-sm">
+        <div className="flex flex-wrap items-center gap-4 rounded-lg border bg-white px-4 py-2 text-sm">
           <span className="font-medium">기준 제출본</span>
           {b.approved.map((a) => (
-            <label key={a.label} className="flex items-center gap-1.5">
+            <label key={a.label} className="flex items-center gap-2">
               <input type="radio" name="base" checked={base === a.label} disabled={!a.subNo} onChange={() => changeBase(a.label)} className="accent-brand" />
               검수자 {a.label} · {reviewerName(a.label)} · 제출본 {a.subNo ?? '-'}
             </label>
@@ -132,9 +132,9 @@ export default function Scr10Final() {
                     const t = r.texts[a.label]
                     const chosen = pick.source === a.label
                     return (
-                      <td key={a.label} className="border-t p-1.5">
+                      <td key={a.label} className="border-t p-2">
                         <button onClick={() => adopt(r.segId, a.label, t)} aria-pressed={chosen}
-                          className={`relative w-full rounded-md border-2 p-1.5 text-left ${chosen ? 'border-brand bg-brand/5' : 'border-transparent hover:border-brand/30'}`}>
+                          className={`relative w-full rounded-md border-2 p-2 text-left ${chosen ? 'border-brand bg-brand/5' : 'border-transparent hover:border-brand/30'}`}>
                           {chosen && <Check className="absolute top-1 right-1 size-4 text-brand" aria-label="채택됨" />}
                           {a.label !== base && normalize(t) !== normalize(r.texts[base]) ? <WordDiff from={r.texts[base]} to={t} /> : <span className="font-tgt">{t}</span>}
                         </button>
@@ -154,7 +154,7 @@ export default function Scr10Final() {
                       <div className="space-y-1">
                         <p className="font-tgt">{pick.text}</p>
                         <div className="flex items-center gap-1">
-                          <Chip className={pick.source === 'MANAGER' ? 'bg-human/10 text-human' : 'bg-brand/10 text-brand'}>{sourceLabel(pick.source)}</Chip>
+                          <Chip className={pick.source === 'MANAGER' ? 'bg-ink/10 text-ink' : 'bg-brand/10 text-brand'}>{sourceLabel(pick.source)}</Chip>
                           <Button size="xs" variant="ghost" onClick={() => { setEditing(r.segId); setDraft(pick.text) }}><Pencil /> 직접 수정</Button>
                         </div>
                       </div>
@@ -167,7 +167,7 @@ export default function Scr10Final() {
           </tbody>
         </table>
 
-        <div className="flex items-center justify-end gap-3">
+        <div className="flex items-center justify-end gap-4">
           <ErrorText msg={error} />
           <Button onClick={() => setConfirm(true)}>최종본 확정</Button>
         </div>

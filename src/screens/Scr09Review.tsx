@@ -31,12 +31,12 @@ export default function Scr09Review() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center gap-4">
         <h1 className="text-lg font-semibold">{workInfo.title} · {workInfo.episodeNo}화 · 제출본 검토</h1>
         <div className="flex gap-2">
           {v.reviewers.map((r) => (
             <button key={r.label} onClick={() => { setLabel(r.label); setOpenGold(null); setError(null) }}
-              className={`rounded-full ${label === r.label ? 'ring-2 ring-brand' : ''}`} aria-pressed={label === r.label}>
+              className={`rounded-md ${label === r.label ? 'ring-2 ring-brand' : ''}`} aria-pressed={label === r.label}>
               <StatusBadge status={r.status} prefix={`검수자 ${r.label} · ${r.name}`} />
             </button>
           ))}
@@ -44,12 +44,12 @@ export default function Scr09Review() {
       </div>
 
       {!sub ? (
-        <p className="rounded-lg border bg-white p-6 text-ink/60">검수자 {label}의 제출본이 아직 없습니다.</p>
+        <p className="rounded-lg border bg-white p-8 text-ink/60">검수자 {label}의 제출본이 아직 없습니다.</p>
       ) : (
         <div className="grid grid-cols-[1fr_280px] gap-4">
-          <div className="space-y-3">
+          <div className="space-y-4">
             {/* 요약 줄 */}
-            <div className="flex flex-wrap gap-x-3 gap-y-1 rounded-lg border bg-white px-4 py-3 text-sm">
+            <div className="flex flex-wrap gap-x-4 gap-y-1 rounded-lg border bg-white px-4 py-2 text-sm">
               <span>제출본 {sub.no}</span>
               <span>{fmtTime(sub.at)}</span>
               <span>기준 v{workInfo.guidelineVersion}</span>
@@ -87,19 +87,19 @@ export default function Scr09Review() {
                       </td>
                       <td className="border-t p-2 font-src">{r.source}</td>
                       <td className="border-t p-2">
-                        <Chip className="mr-1 bg-ai/10 text-ai">번역안 {r.choice} · {modelLabel(r.choice)}</Chip>
+                        <Chip className="mr-1 bg-brand/10 text-brand">번역안 {r.choice} · {modelLabel(r.choice)}</Chip>
                         <span className="font-tgt">{r.aiText}</span>
                       </td>
                       <td className="border-t p-2">
-                        {r.changed && <Chip className="mr-1 bg-human/10 text-human">수정됨</Chip>}
+                        {r.changed && <Chip className="mr-1 bg-ink/10 text-ink">수정됨</Chip>}
                         <WordDiff from={r.aiText} to={r.text} />
                         {r.violations.length > 0 && <div className="mt-1 text-xs text-reject">용어 위반 {r.violations.length}건</div>}
                       </td>
                     </tr>
                     {r.gold && openGold === r.key && (
                       <tr>
-                        <td colSpan={4} className="border-t bg-verify/5 p-3">
-                          <dl className="grid grid-cols-[140px_1fr] gap-x-3 gap-y-1.5">
+                        <td colSpan={4} className="border-t bg-verify/5 p-4">
+                          <dl className="grid grid-cols-[140px_1fr] gap-x-4 gap-y-1.5">
                             <dt className="text-ink/60">원문</dt><dd className="font-src">{r.gold.item.source}</dd>
                             <dt className="text-ink/60">오류 삽입 번역</dt><dd className="font-tgt">A: {r.gold.item.errorA}<br />B: {r.gold.item.errorB}</dd>
                             <dt className="text-ink/60">기준 번역</dt><dd className="font-tgt">{r.gold.item.reference}</dd>
@@ -149,7 +149,7 @@ export default function Scr09Review() {
             </div>
           </div>
 
-          <aside className="h-fit rounded-lg border bg-white p-3 text-sm">
+          <aside className="h-fit rounded-lg border bg-white p-4 text-sm">
             <h2 className="mb-2 font-semibold">이전 반려 사유</h2>
             {v.rejections.length === 0 ? <p className="text-ink/50">없음</p> : (
               <ul className="space-y-2">

@@ -8,8 +8,8 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 export function StatusBadge({ status, prefix }: { status: keyof typeof STATUS; prefix?: string }) {
   const { label, cls, Icon } = STATUS[status]
   return (
-    <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap ${cls}`}>
-      <Icon className="size-3.5" aria-hidden />
+    <span className={`inline-flex items-center h-5 gap-1 rounded px-1.5 text-xs font-medium whitespace-nowrap ${cls}`}>
+      <Icon className="size-3" aria-hidden />
       {prefix && `${prefix} · `}
       {label}
     </span>

@@ -91,7 +91,7 @@ export default function Scr08Editor({ label }: { label: Label }) {
   return (
     <div className="space-y-4">
       {/* 상단 바 */}
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border bg-white px-4 py-3 text-sm">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border bg-white px-4 py-2 text-sm">
         <span className="font-semibold">{workInfo.title} · {workInfo.episodeNo}화</span>
         <span>나 (검수자 {label})</span>
         <span className="text-ink/60">기준 v{workInfo.guidelineVersion}</span>
@@ -108,15 +108,15 @@ export default function Scr08Editor({ label }: { label: Label }) {
       </div>
 
       {task.rejection && (
-        <div role="status" className="rounded-lg border border-reject/30 bg-reject/5 px-4 py-3 text-sm text-reject">
+        <div role="status" className="rounded-lg border border-reject/30 bg-reject/5 px-4 py-2 text-sm text-reject">
           반려됨 · {fmtTime(task.rejection.at)} · 사유: {task.rejection.reason}
         </div>
       )}
       {task.status === 'SUBMITTED' && (
-        <div role="status" className="rounded-lg border border-brand/30 bg-brand/5 px-4 py-3 text-sm text-brand">제출했습니다 · 담당자 검토 중</div>
+        <div role="status" className="rounded-lg border border-brand/30 bg-brand/5 px-4 py-2 text-sm text-brand">제출했습니다 · 담당자 검토 중</div>
       )}
       {task.status === 'APPROVED' && (
-        <div role="status" className="rounded-lg border border-ok/30 bg-ok/5 px-4 py-3 text-sm text-ok">승인됨{task.approvedAt && ` · ${fmtTime(task.approvedAt)}`}</div>
+        <div role="status" className="rounded-lg border border-ok/30 bg-ok/5 px-4 py-2 text-sm text-ok">승인됨{task.approvedAt && ` · ${fmtTime(task.approvedAt)}`}</div>
       )}
       <ErrorText msg={error} />
 
@@ -125,24 +125,24 @@ export default function Scr08Editor({ label }: { label: Label }) {
           <div className="col-span-2 space-y-2">
             {task.items.map((it, i) => (
               <div key={it.key} id={`item-${i}`} onClick={() => setSelected(i)}
-                className={`grid grid-cols-[1fr_1.4fr] gap-4 rounded-lg border bg-white p-3 ${selected === i ? 'ring-2 ring-brand/40' : ''}`}>
+                className={`grid grid-cols-[1fr_1.4fr] gap-4 rounded-lg border bg-white p-4 ${selected === i ? 'ring-2 ring-brand/40' : ''}`}>
                 <div className="flex gap-2">
                   <span className="w-6 shrink-0 text-right text-xs text-ink/50">{it.no}</span>
                   <p className="font-src leading-relaxed">{it.source}</p>
                 </div>
-                <div className="space-y-1.5">
-                  <div className="flex items-center gap-1.5">
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2">
                     {(['A', 'B'] as Choice[]).map((c) => (
                       <button key={c} disabled={readOnly} onClick={() => switchChoice(i, c)} aria-pressed={edits[i].choice === c}
-                        className={`rounded border px-2 py-0.5 text-xs font-semibold ${edits[i].choice === c ? 'border-ai bg-ai text-white' : 'border-ai/40 text-ai'} disabled:opacity-60`}>
+                        className={`rounded border px-2 py-0.5 text-xs font-semibold ${edits[i].choice === c ? 'border-brand bg-brand text-white' : 'border-brand/40 text-brand'} disabled:opacity-60`}>
                         {c}
                       </button>
                     ))}
-                    {isChanged(i) && <Chip className="bg-human/10 text-human">수정됨</Chip>}
+                    {isChanged(i) && <Chip className="bg-ink/10 text-ink">수정됨</Chip>}
                     {check && check[i].length > 0 && <Chip className="bg-reject/10 text-reject">용어 위반 {check[i].length}</Chip>}
                   </div>
                   <Textarea value={edits[i].text} readOnly={readOnly} maxLength={2000} aria-label={`${it.no}번 번역`}
-                    onChange={(e) => setText(i, e.target.value)} className="field-sizing-content min-h-0 font-tgt text-[15px]" />
+                    onChange={(e) => setText(i, e.target.value)} className="field-sizing-content min-h-0 font-tgt" />
                   {check && check[i].length > 0 && <p className="text-sm"><HighlightedText text={edits[i].text} violations={check[i]} /></p>}
                 </div>
               </div>
@@ -150,7 +150,7 @@ export default function Scr08Editor({ label }: { label: Label }) {
           </div>
 
           {/* 오른쪽 패널 */}
-          <aside className="sticky top-16 h-fit rounded-lg border bg-white p-3">
+          <aside className="sticky top-16 h-fit rounded-lg border bg-white p-4">
             <Tabs value={panel} onValueChange={setPanel}>
               <TabsList className="w-full">
                 <TabsTrigger value="glossary">용어집</TabsTrigger>
@@ -210,10 +210,10 @@ export default function Scr08Editor({ label }: { label: Label }) {
             <DialogTitle>기본 번역안 선택</DialogTitle>
             <DialogDescription>선택한 번역안으로 모든 문장이 채워집니다. 문장마다 나중에 바꿀 수 있습니다.</DialogDescription>
           </DialogHeader>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 gap-4">
             {(['A', 'B'] as Choice[]).map((c) => (
-              <button key={c} onClick={() => chooseBase(c)} className="space-y-2 rounded-lg border p-3 text-left hover:border-ai">
-                <div className="font-semibold text-ai">번역안 {c}</div>
+              <button key={c} onClick={() => chooseBase(c)} className="space-y-2 rounded-lg border p-4 text-left hover:border-brand">
+                <div className="font-semibold text-brand">번역안 {c}</div>
                 {task.items.slice(0, 3).map((it) => <p key={it.key} className="font-tgt text-sm">{c === 'A' ? it.aiA : it.aiB}</p>)}
               </button>
             ))}

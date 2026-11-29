@@ -30,8 +30,8 @@ export default function Scr06Compare() {
   const shownRows = rows.map((r, i) => ({ r, v: viol[i] })).filter(({ v }) => !onlyViolations || cols.some((c) => v[c.key].length > 0))
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-center gap-3">
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center gap-4">
         <h1 className="text-lg font-semibold">{workInfo.title} · {workInfo.episodeNo}화 · 번역안 비교</h1>
         <span className="text-sm text-ink/60">문장 {workInfo.segmentCount}개</span>
         <StatusBadge status={status} />
@@ -50,7 +50,7 @@ export default function Scr06Compare() {
               const f = count(c.key, 'FORBIDDEN')
               return (
                 <tr key={c.key} className="border-t">
-                  <td className="py-1.5">{c.name}</td>
+                  <td className="py-2">{c.name}</td>
                   <td>{c.version}</td>
                   <td className={m ? 'text-verify' : ''}>{m}</td>
                   <td className={f ? 'text-reject' : ''}>{f}</td>
@@ -72,7 +72,7 @@ export default function Scr06Compare() {
           <tbody>
             {glossary.map((g) => (
               <tr key={g.source} className="border-t align-top">
-                <td className="py-1.5 font-src">{g.source}</td>
+                <td className="py-2 font-src">{g.source}</td>
                 <td className="font-tgt">{g.target}</td>
                 <td>{stats.primaryA[g.source].appear}</td>
                 {COLS.map((c) => {

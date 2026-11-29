@@ -39,13 +39,13 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-background text-ink">
-      <header className="sticky top-0 z-40 border-b bg-white/90 backdrop-blur">
-        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center gap-3 px-4 py-2">
+      <header className="sticky top-0 z-40 border-b bg-white">
+        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center gap-4 px-8 py-2">
           <span className="font-semibold text-brand">Kite Labs</span>
-          <nav aria-label="역할 전환" className="flex gap-1 rounded-lg bg-muted p-1">
+          <nav aria-label="역할 전환" className="flex gap-1 rounded-lg border bg-muted p-0.5">
             {ROLES.map((r) => (
               <button key={r.id} onClick={() => pickRole(r.id)} aria-pressed={role === r.id}
-                className={`rounded-md px-3 py-1 text-sm ${role === r.id ? 'bg-white font-semibold text-brand shadow-sm' : 'text-ink/70 hover:text-ink'}`}>
+                className={`rounded-md px-3 py-1 text-sm ${role === r.id ? 'bg-white font-semibold text-brand ring-1 ring-border' : 'text-ink/70 hover:text-ink'}`}>
                 {r.label}
               </button>
             ))}
@@ -65,7 +65,7 @@ export default function App() {
         </div>
       </header>
 
-      <main key={epoch} className="mx-auto max-w-[1400px] px-4 py-6">
+      <main key={epoch} className="mx-auto max-w-[1400px] px-8 py-6">
         {role === 'CLIENT' && <Scr03Work />}
         {role === 'MANAGER' && screen === 'SCR06' && <Scr06Compare />}
         {role === 'MANAGER' && screen === 'SCR09' && <Scr09Review />}
