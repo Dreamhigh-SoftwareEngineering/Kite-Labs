@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { RotateCcw } from 'lucide-react'
 import { resetDemo, type Label } from '@/api'
 import { Button } from '@/components/ui/button'
-import { ConfirmDialog } from '@/components/common'
+import { ConfirmDialog, Segmented, Sep } from '@/components/common'
 import Scr03Work from '@/screens/Scr03Work'
 import Scr06Compare from '@/screens/Scr06Compare'
 import Scr08Editor from '@/screens/Scr08Editor'
@@ -39,33 +39,24 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-background text-ink">
-      <header className="sticky top-0 z-40 border-b bg-white">
-        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center gap-4 px-8 py-2">
-          <span className="font-semibold text-brand">Kite Labs</span>
-          <nav aria-label="역할 전환" className="flex gap-1 rounded-lg border bg-muted p-0.5">
-            {ROLES.map((r) => (
-              <button key={r.id} onClick={() => pickRole(r.id)} aria-pressed={role === r.id}
-                className={`rounded-md px-3 py-1 text-sm ${role === r.id ? 'bg-white font-semibold text-brand ring-1 ring-border' : 'text-ink/70 hover:text-ink'}`}>
-                {r.label}
-              </button>
-            ))}
-          </nav>
+      <header className="sticky top-0 z-40 border-b bg-card">
+        <div className="mx-auto flex h-12 max-w-[1400px] items-center gap-4 px-6">
+          <span className="font-semibold tracking-tight text-brand">Kite Labs</span>
+          <Sep />
+          <nav aria-label="역할 전환"><Segmented label="역할" options={ROLES} value={role} onChange={pickRole} /></nav>
           {role === 'MANAGER' && (
-            <nav aria-label="담당자 화면" className="flex gap-1">
-              {MANAGER_SCREENS.map((s) => (
-                <Button key={s.id} size="sm" variant={screen === s.id ? 'default' : 'ghost'} onClick={() => setScreen(s.id)}>
-                  {s.label}
-                </Button>
-              ))}
-            </nav>
+            <>
+              <Sep />
+              <nav aria-label="담당자 화면"><Segmented label="담당자 화면" options={MANAGER_SCREENS} value={screen} onChange={setScreen} /></nav>
+            </>
           )}
-          <Button className="ml-auto" size="sm" variant="outline" onClick={() => setResetOpen(true)}>
-            <RotateCcw /> 데모 초기화
+          <Button className="ml-auto" variant="outline" onClick={() => setResetOpen(true)}>
+            <RotateCcw className="text-muted-foreground" /> 데모 초기화
           </Button>
         </div>
       </header>
 
-      <main key={epoch} className="mx-auto max-w-[1400px] px-8 py-6">
+      <main key={epoch} className="mx-auto max-w-[1400px]">
         {role === 'CLIENT' && <Scr03Work />}
         {role === 'MANAGER' && screen === 'SCR06' && <Scr06Compare />}
         {role === 'MANAGER' && screen === 'SCR09' && <Scr09Review />}

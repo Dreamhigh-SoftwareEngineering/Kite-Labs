@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react'
+import { Bookmark, ChartColumn, Columns3 } from 'lucide-react'
 import { getComparison, getGlossary, modelLabel, useEpisodeStatus, workInfo } from '@/api'
 import { checkSentence, termStats, type Violation } from '@/lib/termCheck'
-import { HighlightedText, StatusBadge } from '@/components/common'
-import { Button } from '@/components/ui/button'
+import { Chip, HighlightedText, Panel, ScreenBar, SegNo, StatusBadge, ToggleChip } from '@/components/common'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 
 type Key = 'primaryA' | 'primaryB' | 'baselineA' | 'baselineB'
 const COLS: { key: Key; name: string; version: string; baseline: boolean }[] = [
@@ -30,89 +31,89 @@ export default function Scr06Compare() {
   const shownRows = rows.map((r, i) => ({ r, v: viol[i] })).filter(({ v }) => !onlyViolations || cols.some((c) => v[c.key].length > 0))
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center gap-4">
-        <h1 className="text-lg font-semibold">{workInfo.title} · {workInfo.episodeNo}화 · 번역안 비교</h1>
-        <span className="text-sm text-ink/60">문장 {workInfo.segmentCount}개</span>
+    <div>
+      <ScreenBar title={`${workInfo.title} · ${workInfo.episodeNo}화 · 번역안 비교`}>
+        <span className="text-xs text-muted-foreground">문장 {workInfo.segmentCount}개</span>
         <StatusBadge status={status} />
+      </ScreenBar>
+
+      <div className="space-y-4 p-6">
+        {/* 비교 요약 카드 */}
+        <Panel icon={ChartColumn} title="비교 요약">
+          <Table>
+            <TableHeader>
+              <TableRow><TableHead>번역</TableHead><TableHead>기준 버전</TableHead><TableHead>누락</TableHead><TableHead>금지 표현</TableHead><TableHead>합계</TableHead></TableRow>
+            </TableHeader>
+            <TableBody>
+              {COLS.map((c) => {
+                const m = count(c.key, 'MISSING')
+                const f = count(c.key, 'FORBIDDEN')
+                return (
+                  <TableRow key={c.key}>
+                    <TableCell className="font-medium">{c.name}</TableCell>
+                    <TableCell><Chip>{c.version}</Chip></TableCell>
+                    <TableCell className={`tabular-nums ${m ? 'text-verify' : ''}`}>{m}</TableCell>
+                    <TableCell className={`tabular-nums ${f ? 'text-reject' : ''}`}>{f}</TableCell>
+                    <TableCell><Chip tone={m + f ? 'reject' : 'ok'}>{m + f}</Chip></TableCell>
+                  </TableRow>
+                )
+              })}
+            </TableBody>
+          </Table>
+        </Panel>
+
+        {/* 용어별 집계 */}
+        <Panel icon={Bookmark} title="용어별 집계">
+          <Table>
+            <TableHeader>
+              <TableRow><TableHead>원문 용어</TableHead><TableHead>정해진 번역</TableHead><TableHead>등장 문장</TableHead>{COLS.map((c) => <TableHead key={c.key}>{c.name}</TableHead>)}</TableRow>
+            </TableHeader>
+            <TableBody>
+              {glossary.map((g) => (
+                <TableRow key={g.source}>
+                  <TableCell className="font-src">{g.source}</TableCell>
+                  <TableCell className="font-mono text-xs">{g.target}</TableCell>
+                  <TableCell className="tabular-nums">{stats.primaryA[g.source].appear}</TableCell>
+                  {COLS.map((c) => {
+                    const s = stats[c.key][g.source]
+                    return (
+                      <TableCell key={c.key} className="text-xs tabular-nums">
+                        <div className="text-ok">{g.target} {s.used}</div>
+                        {Object.entries(s.forbidden).map(([e, n]) => <div key={e} className="text-reject">{e} {n}</div>)}
+                        {s.missing > 0 && <div className="text-verify">누락 {s.missing}</div>}
+                      </TableCell>
+                    )
+                  })}
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </Panel>
+
+        {/* 문장 비교 */}
+        <Panel icon={Columns3} title="문장 비교" right={
+          <>
+            <ToggleChip pressed={showBaseline} onClick={() => setShowBaseline(!showBaseline)}>비교용 보기</ToggleChip>
+            <ToggleChip pressed={onlyViolations} onClick={() => setOnlyViolations(!onlyViolations)}>위반 있는 문장만</ToggleChip>
+          </>
+        }>
+          <Table className="table-fixed">
+            <TableHeader>
+              <TableRow><TableHead className="w-16">번호</TableHead><TableHead>원문</TableHead>{cols.map((c) => <TableHead key={c.key}>{c.name}</TableHead>)}</TableRow>
+            </TableHeader>
+            <TableBody>
+              {shownRows.map(({ r, v }) => (
+                <TableRow key={r.segId}>
+                  <TableCell><SegNo n={r.no} /></TableCell>
+                  <TableCell className="font-src">{r.source}</TableCell>
+                  {cols.map((c) => <TableCell key={c.key}><HighlightedText text={r[c.key]} violations={v[c.key]} /></TableCell>)}
+                </TableRow>
+              ))}
+              {shownRows.length === 0 && <TableRow><TableCell colSpan={2 + cols.length} className="py-8 text-center text-muted-foreground">위반 있는 문장이 없습니다.</TableCell></TableRow>}
+            </TableBody>
+          </Table>
+        </Panel>
       </div>
-
-      {/* 비교 요약 카드 */}
-      <section className="rounded-lg border bg-white p-4">
-        <h2 className="mb-2 font-semibold">비교 요약</h2>
-        <table className="w-full text-sm">
-          <thead className="text-left text-xs text-ink/60">
-            <tr><th className="py-1">번역</th><th>기준 버전</th><th>누락</th><th>금지 표현</th><th>합계</th></tr>
-          </thead>
-          <tbody>
-            {COLS.map((c) => {
-              const m = count(c.key, 'MISSING')
-              const f = count(c.key, 'FORBIDDEN')
-              return (
-                <tr key={c.key} className="border-t">
-                  <td className="py-2">{c.name}</td>
-                  <td>{c.version}</td>
-                  <td className={m ? 'text-verify' : ''}>{m}</td>
-                  <td className={f ? 'text-reject' : ''}>{f}</td>
-                  <td className={`font-semibold ${m + f ? 'text-reject' : 'text-ok'}`}>{m + f}</td>
-                </tr>
-              )
-            })}
-          </tbody>
-        </table>
-      </section>
-
-      {/* 용어별 집계 */}
-      <section className="rounded-lg border bg-white p-4">
-        <h2 className="mb-2 font-semibold">용어별 집계</h2>
-        <table className="w-full text-sm">
-          <thead className="text-left text-xs text-ink/60">
-            <tr><th className="py-1">원문 용어</th><th>정해진 번역</th><th>등장 문장</th>{COLS.map((c) => <th key={c.key}>{c.name}</th>)}</tr>
-          </thead>
-          <tbody>
-            {glossary.map((g) => (
-              <tr key={g.source} className="border-t align-top">
-                <td className="py-2 font-src">{g.source}</td>
-                <td className="font-tgt">{g.target}</td>
-                <td>{stats.primaryA[g.source].appear}</td>
-                {COLS.map((c) => {
-                  const s = stats[c.key][g.source]
-                  return (
-                    <td key={c.key} className="text-xs">
-                      <div className="text-ok">{g.target} {s.used}</div>
-                      {Object.entries(s.forbidden).map(([e, n]) => <div key={e} className="text-reject">{e} {n}</div>)}
-                      {s.missing > 0 && <div className="text-verify">누락 {s.missing}</div>}
-                    </td>
-                  )
-                })}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
-
-      {/* 문장 비교 */}
-      <section className="space-y-2">
-        <div className="flex gap-2">
-          <Button size="sm" variant={showBaseline ? 'default' : 'outline'} onClick={() => setShowBaseline(!showBaseline)}>비교용 보기</Button>
-          <Button size="sm" variant={onlyViolations ? 'default' : 'outline'} onClick={() => setOnlyViolations(!onlyViolations)}>위반 있는 문장만</Button>
-        </div>
-        <table className="w-full table-fixed border-separate border-spacing-0 overflow-hidden rounded-lg border bg-white text-sm">
-          <thead className="bg-muted text-left text-xs text-ink/70">
-            <tr><th className="w-12 p-2">번호</th><th className="p-2">원문</th>{cols.map((c) => <th key={c.key} className="p-2">{c.name}</th>)}</tr>
-          </thead>
-          <tbody>
-            {shownRows.map(({ r, v }) => (
-              <tr key={r.segId} className="align-top">
-                <td className="border-t p-2 text-ink/50">{r.no}</td>
-                <td className="border-t p-2 font-src">{r.source}</td>
-                {cols.map((c) => <td key={c.key} className="border-t p-2"><HighlightedText text={r[c.key]} violations={v[c.key]} /></td>)}
-              </tr>
-            ))}
-            {shownRows.length === 0 && <tr><td colSpan={2 + cols.length} className="border-t p-4 text-center text-ink/50">위반 있는 문장이 없습니다.</td></tr>}
-          </tbody>
-        </table>
-      </section>
     </div>
   )
 }

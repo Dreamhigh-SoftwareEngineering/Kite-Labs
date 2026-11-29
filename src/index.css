@@ -11,6 +11,11 @@
     --font-tgt: 'Source Serif 4', serif;
     --color-ink: #1F2A44;
     --color-brand: #2F4BA8;
+    /* fs.md 2-3: "수정됨" 칩은 Teal */
+    --color-human: #1F7A8C;
+    /* 원고(원문·번역문) 읽기용 글자 크기 */
+    --text-read: 1rem;
+    --text-read--line-height: 1.7;
     --color-ok: #2E7D4F;
     --color-reject: #C2362F;
     --color-verify: #8A5A00;
