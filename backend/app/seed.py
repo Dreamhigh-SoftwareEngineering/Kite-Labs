@@ -10,10 +10,10 @@ from datetime import datetime, timedelta, timezone
 
 from app.config import settings
 from app.db import Base, SessionLocal, engine
-from app.models import (Episode, GoldItem, GuidelineDraft, GuidelineVersion, ReviewDecision, Segment, TaskDraft,
+from app.models import (Episode, GuidelineDraft, GuidelineVersion, ReviewDecision, Segment, TaskDraft,
                         TranslationRun, User, Work, WorkMember)
 from app.security import password_hash
-from app.services import add_event, build_submission, create_task, demo_data, task_items
+from app.services import add_event, build_submission, create_task, demo_data, demo_golds, task_items
 
 # (이메일, 이름, 역할, 검수자 표시명). 검수자 이름은 local 모드(demo.json reviewerNames)와 같다
 ACCOUNTS = [
@@ -87,9 +87,7 @@ def _seed_review(db, users: dict[str, User]) -> None:
                               guideline_version_id=gv.id if kind == "PRIMARY" else None, status="SUCCEEDED",
                               output=[{"position": i + 1, "text": x["text"]} for i, x in enumerate(d["translations"][key])],
                               error_type=None, created_at=done))
-    golds = [GoldItem(work_id=work.id, source_text=g["source"], error_text_a=g["errorA"], error_text_b=g.get("errorB"),
-                      reference_text=g["reference"], error_description=g["errorDescription"], error_type=g["errorType"],
-                      demo_reviewer_text=g.get("demoReviewerText"), demo_verdict=g.get("demoVerdict")) for g in d["gold"]]
+    golds = demo_golds(work)
     db.add_all(golds)
     db.flush()
 

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
-import { BookOpen, Bookmark, Check, ClipboardPaste, CloudCheck, Diff, FilePenLine, GitCompareArrows, Languages, ListChecks, Save, Search, SpellCheck } from 'lucide-react'
-import { getGlossary, saveDraft, submitTask, useReviewerTask, workInfo, type Choice, type Label } from '@/api'
+import { BookOpen, Bookmark, FlaskConical, Check, ClipboardPaste, CloudCheck, Diff, FilePenLine, GitCompareArrows, Languages, ListChecks, Save, Search, SpellCheck } from 'lucide-react'
+import { demoEdits, getGlossary, saveDraft, submitTask, useReviewerTask, workInfo, type Choice, type Label } from '@/api'
 import { fmtHM, fmtTime } from '@/labels'
 import { normalize } from '@/lib/diff'
 import { checkSentence, type Violation } from '@/lib/termCheck'
@@ -49,6 +49,12 @@ export default function Scr08Editor({ label }: { label: Label }) {
     setEdits(task.items.map((it) => ({ choice: c, text: c === 'A' ? it.aiA : it.aiB })))
     setDirty(true)
   }
+  // 데모 전용: 준비된 A·C 수정으로 편집 칸을 채운다 (Gold 항목은 그대로). 제출은 사람이 누른다
+  const prepared = demoEdits(label, task.items.map((it) => it.source))
+  const loadPrepared = () => {
+    setEdits((e) => e.map((x, i) => prepared?.[i] ?? x))
+    setDirty(true)
+  }
   const setText = (i: number, text: string) => {
     setEdits((e) => e.map((x, j) => (j === i ? { ...x, text } : x)))
     setDirty(true)
@@ -95,6 +101,7 @@ export default function Scr08Editor({ label }: { label: Label }) {
       <ScreenBar title={`${workInfo.title} · ${workInfo.episodeNo}화`}
         actions={!readOnly && base && (
           <>
+            {prepared && <Button variant="outline" onClick={loadPrepared}><FlaskConical className="text-muted-foreground" />데모: 준비된 수정 불러오기</Button>}
             <Button variant="outline" onClick={() => { runCheck(); showCheck() }}>
               <SpellCheck className="text-muted-foreground" />용어 검사
               {check && totalViolations > 0 && <Chip tone="verify">{totalViolations}</Chip>}
