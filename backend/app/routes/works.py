@@ -35,8 +35,13 @@ def list_works(user: CurrentUser, db: DB):
     out = []
     for w in _visible_works(db, user):
         eps = list(db.scalars(select(Episode).where(Episode.work_id == w.id)))
-        out.append({"id": w.id, "title": w.title, "genre": w.genre, "status": w.status, "updated_at": w.updated_at,
-                    "episode_count": len(eps), "finalized_count": sum(e.status == "FINALIZED" for e in eps)})
+        row = {"id": w.id, "title": w.title, "genre": w.genre, "status": w.status, "updated_at": w.updated_at,
+               "episode_count": len(eps), "finalized_count": sum(e.status == "FINALIZED" for e in eps)}
+        if user.role == "MANAGER":  # 담당자 홈 (SCR-11)
+            ep_ids = [e.id for e in eps]
+            row["pending_reviews"] = len(db.scalars(select(Task.id).where(Task.episode_id.in_(ep_ids), Task.status == "SUBMITTED")).all())
+            row["approved_episodes"] = sum(e.status in ("APPROVED_ALL", "FINALIZED") for e in eps)
+        out.append(row)
     return out
 
 

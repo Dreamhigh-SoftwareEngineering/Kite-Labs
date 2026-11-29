@@ -6,7 +6,7 @@ import demo from '@/data/demo.json'
 import { checkSentence, type Term, type Violation } from '@/lib/termCheck'
 import { normalize } from '@/lib/diff'
 import { judgeGold, randomSlot, type GoldItem, type GoldJudgement, type GoldVerdict } from '@/lib/gold'
-import { GOLD_METHOD, GOLD_VERDICT, type DemoEvent, type EpisodeStatus, type TaskStatus } from '@/labels'
+import { GOLD_METHOD, GOLD_VERDICT, type DemoEvent, type EpisodeStatus, type TaskStatus, type WorkStatus } from '@/labels'
 
 export type Label = 'A' | 'B' | 'C'
 export type Choice = 'A' | 'B'
@@ -117,7 +117,7 @@ function localResetDemo() {
 
 // ── 검수자 (SCR-08): 모델명·Gold 여부·원문 문장 ID 없음 ──
 export interface ReviewerItem { key: string; no: number; source: string; aiA: string; aiB: string }
-function localUseReviewerTask(label: Label) {
+function useLocalReviewerTask(label: Label) {
   const s = useState$()
   return useMemo(() => {
     const t = s.tasks[label]
@@ -169,12 +169,12 @@ function localSubmitTask(label: Label, base: Choice, items: { choice: Choice; te
 const localReviewerName = (l: Label) => demo.reviewerNames[l]
 const localModelLabel = (c: Choice) => demo.modelLabels[c]
 
-function localUseReviewerStatuses() {
+function useLocalReviewerStatuses() {
   const s = useState$()
   return useMemo(() => LABELS.map((l) => ({ label: l, name: localReviewerName(l), status: s.tasks[l].status })), [s])
 }
 
-function localUseManagerReview(label: Label) {
+function useLocalManagerReview(label: Label) {
   const s = useState$()
   return useMemo(() => {
     const t = s.tasks[label]
@@ -230,7 +230,7 @@ function localDecide(label: Label, result: 'APPROVED' | 'REJECTED', reason?: str
 }
 
 // ── 담당자 (SCR-10): 승인 제출본 3개, Gold 제외 ──
-function localUseFinalBoard() {
+function useLocalFinalBoard() {
   const s = useState$()
   return useMemo(() => {
     const approved = LABELS.map((l) => {
@@ -278,10 +278,10 @@ function localGetComparison() {
     })),
   }
 }
-const localUseEpisodeStatus = () => useStore((s) => s.episodeStatus)
+const useLocalEpisodeStatus = () => useStore((s) => s.episodeStatus)
 
 // ── 의뢰자 (SCR-03): 번역 텍스트(확정본 제외)·반려 사유·실명 없음 ──
-function localUseClientWork() {
+function useLocalClientWork() {
   const s = useState$()
   return useMemo(() => {
     const f = s.final
@@ -324,7 +324,7 @@ async function http<T>(path: string, method = 'GET', body?: unknown): Promise<T>
     throw new Error('서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.')
   }
   const data = await res.json().catch(() => null)
-  if (res.status === 401) {
+  if (res.status === 401 && path !== '/api/auth/login') {
     // 토큰 만료·무효: 지워 두면 다음 loginAs가 다시 로그인한다
     sessionStorage.removeItem(TOKEN_KEY)
     sessionStorage.removeItem(SESSION_ROLE_KEY)
@@ -380,25 +380,40 @@ const DEMO_EMAIL: Record<'CLIENT' | 'MANAGER' | Label, string> = {
   CLIENT: 'client@kitelabs.test', MANAGER: 'manager@kitelabs.test',
   A: 'reviewer.a@kitelabs.test', B: 'reviewer.b@kitelabs.test', C: 'reviewer.c@kitelabs.test',
 }
+export interface SessionUser { name: string; role: 'CLIENT' | 'MANAGER' | 'REVIEWER' | 'ADMIN'; email: string }
+const USER_KEY = 'kite-user'
+export const sessionUser = (): SessionUser | null => {
+  const raw = sessionStorage.getItem(TOKEN_KEY) && sessionStorage.getItem(USER_KEY)
+  return raw ? JSON.parse(raw) : null
+}
+/** SCR-01 로그인. tabRole = 빠른 로그인 탭 표시용 (이메일 로그인이면 없음) */
+export async function login(email: string, password: string, tabRole?: string): Promise<SessionUser> {
+  const r = await http<{ access_token: string; user: SessionUser }>('/api/auth/login', 'POST', { email: email.trim(), password })
+  sessionStorage.setItem(TOKEN_KEY, r.access_token)
+  sessionStorage.setItem(USER_KEY, JSON.stringify(r.user))
+  if (tabRole) sessionStorage.setItem(SESSION_ROLE_KEY, tabRole)
+  else sessionStorage.removeItem(SESSION_ROLE_KEY)
+  selectWork()
+  return r.user
+}
+export function logout() {
+  for (const k of [TOKEN_KEY, USER_KEY, SESSION_ROLE_KEY]) sessionStorage.removeItem(k)
+  selectWork()
+}
+/** 역할 탭 = 시드 계정 빠른 로그인 */
 export async function loginAs(role: 'CLIENT' | 'MANAGER' | Label) {
   if (!SERVER) return
-  if (sessionStorage.getItem(SESSION_ROLE_KEY) !== role) {
-    const r = await http<{ access_token: string }>('/api/auth/login', 'POST', {
-      email: DEMO_EMAIL[role], password: import.meta.env.VITE_DEMO_PASSWORD ?? '',
-    })
-    sessionStorage.setItem(TOKEN_KEY, r.access_token)
-    sessionStorage.setItem(SESSION_ROLE_KEY, role)
-  }
-  clearData()
+  if (sessionStorage.getItem(SESSION_ROLE_KEY) === role && sessionUser()) return
+  await login(DEMO_EMAIL[role], import.meta.env.VITE_DEMO_PASSWORD ?? '', role)
 }
 
 // ── 서버 응답 형태 ──
 interface EpisodeOut {
-  id: number; number: number; status: EpisodeStatus; status_changed_at: string; segment_count: number; finalized: boolean
+  id: number; number: number; title: string; status: EpisodeStatus; status_changed_at: string; segment_count: number; finalized: boolean
   tasks: { label: Label; status: TaskStatus; updated_at: string; task_id?: number; name?: string }[]
 }
 interface WorkOut {
-  id: number; title: string; genre: string; status: string; latest_guideline_version: number | null
+  id: number; title: string; genre: string; status: WorkStatus; latest_guideline_version: number | null
   model_labels?: Record<Choice, string>; reviewers: { label: Label; name?: string }[]; episodes: EpisodeOut[]
 }
 interface TaskOut {
@@ -434,12 +449,18 @@ interface TranslationOut {
 
 // ── 조회 ──
 const serverWorkInfo: typeof localWorkInfo = { title: '', genre: '', episodeNo: 0, guidelineVersion: 0, segmentCount: 0 }
-// 데모 화면은 첫 작품의 마지막 화 1개를 다룬다
+// 화면이 다루는 작품·화: 홈에서 고른 것, 고르지 않았으면 첫 작품의 마지막 화
+const current: { workId?: number; episodeId?: number } = {}
+export function selectWork(workId?: number, episodeId?: number) {
+  current.workId = workId
+  current.episodeId = episodeId
+  clearData()
+}
 const fetchWork = async () => {
   const works = await http<{ id: number }[]>('/api/works')
-  if (!works.length) throw new Error('표시할 작품이 없습니다. 시드 상태를 확인해 주세요 (scripts.seed --stage review).')
-  const w = await http<WorkOut>(`/api/works/${works[0].id}`)
-  const ep = w.episodes.at(-1)
+  if (!works.length) throw new Error('표시할 작품이 없습니다. 홈에서 작품을 먼저 등록하거나 고르세요.')
+  const w = await http<WorkOut>(`/api/works/${(works.find((x) => x.id === current.workId) ?? works[0]).id}`)
+  const ep = w.episodes.find((e) => e.id === current.episodeId) ?? w.episodes.at(-1)
   Object.assign(serverWorkInfo, {
     title: w.title, genre: w.genre, episodeNo: ep?.number ?? 0,
     guidelineVersion: w.latest_guideline_version ?? 0, segmentCount: ep?.segment_count ?? 0,
@@ -449,8 +470,8 @@ const fetchWork = async () => {
 const readWork = () => read('work', fetchWork)
 const loadWork = () => load('work', fetchWork)
 const episodeOf = (w: WorkOut) => {
-  const ep = w.episodes.at(-1)
-  if (!ep) throw new Error('등록된 화가 없습니다.')
+  const ep = w.episodes.find((e) => e.id === current.episodeId) ?? w.episodes.at(-1)
+  if (!ep) throw new Error('등록된 화가 없습니다. 의뢰자가 화를 등록하면 여기에 표시됩니다.')
   return ep
 }
 const taskIdOf = async (label: Label) => {
@@ -472,7 +493,7 @@ const fetchFinalDraft = async () => http<FinalDraftOut>(`/api/episodes/${episode
 
 const serverGetGlossary = (): Term[] => read('glossary', fetchGlossary)
 
-function serverUseReviewerTask(_label: Label): ReturnType<typeof localUseReviewerTask> {
+function useServerReviewerTask(_label: Label): ReturnType<typeof useLocalReviewerTask> {
   useLive()
   readWork()
   const t = read('task:mine', fetchMyTask)
@@ -486,12 +507,12 @@ function serverUseReviewerTask(_label: Label): ReturnType<typeof localUseReviewe
   }
 }
 
-function serverUseReviewerStatuses(): ReturnType<typeof localUseReviewerStatuses> {
+function useServerReviewerStatuses(): ReturnType<typeof useLocalReviewerStatuses> {
   useLive()
   return episodeOf(readWork()).tasks.map((t) => ({ label: t.label, name: t.name ?? '', status: t.status }))
 }
 
-function serverUseManagerReview(label: Label): ReturnType<typeof localUseManagerReview> {
+function useServerManagerReview(label: Label): ReturnType<typeof useLocalManagerReview> {
   useLive()
   readWork()
   const v = read(`review:${label}`, fetchReview(label))
@@ -526,7 +547,7 @@ function serverUseManagerReview(label: Label): ReturnType<typeof localUseManager
   }
 }
 
-function serverUseFinalBoard(): ReturnType<typeof localUseFinalBoard> {
+function useServerFinalBoard(): ReturnType<typeof useLocalFinalBoard> {
   useLive()
   readWork()
   const b = read('final-draft', fetchFinalDraft)
@@ -554,13 +575,13 @@ function serverGetComparison(): ReturnType<typeof localGetComparison> {
   }
 }
 
-const serverUseEpisodeStatus = (): EpisodeStatus => {
+const useServerEpisodeStatus = (): EpisodeStatus => {
   useLive()
   return episodeOf(readWork()).status
 }
 
 type ClientFinalOut = { at: string; lines: string[]; summary: { total: number; reviewer: number; manager: number } }
-function serverUseClientWork(): ReturnType<typeof localUseClientWork> {
+function useServerClientWork(): ReturnType<typeof useLocalClientWork> {
   useLive()
   const w = readWork()
   const ep = episodeOf(w)
@@ -617,27 +638,91 @@ const serverFinalize = (base: Label, lines: FinalLine[]) => write(async () =>
       ? { segment_id: l.segId, source: 'MANAGER_EDIT', text: l.text }
       : { segment_id: l.segId, source: 'REVIEWER', label: l.source }),
   }))
-const serverResetDemo = async () => {
-  await http('/api/demo/reset', 'POST', { stage: 'review' })
-  clearData()
+/** 데모 초기화: review = 검수 단계 (지금 데모), start = 계정만 (작품 없음) */
+export const resetServer = async (stage: 'review' | 'start') => {
+  await http('/api/demo/reset', 'POST', { stage })
+  selectWork()
 }
+const serverResetDemo = () => resetServer('review')
 
 // ═══════════════ 모드 전환: 화면은 아래 이름만 쓴다 ═══════════════
 type Write<A extends unknown[]> = (...args: A) => void | Promise<void>
 export const workInfo = SERVER ? serverWorkInfo : localWorkInfo
 export const getGlossary = SERVER ? serverGetGlossary : localGetGlossary
 export const resetDemo: Write<[]> = SERVER ? serverResetDemo : localResetDemo
-export const useReviewerTask = SERVER ? serverUseReviewerTask : localUseReviewerTask
+export const useReviewerTask = SERVER ? useServerReviewerTask : useLocalReviewerTask
 export const saveDraft: Write<[Label, Choice, Edit[]]> = SERVER ? serverSaveDraft : localSaveDraft
 export const submitTask: Write<[Label, Choice, Edit[]]> = SERVER ? serverSubmitTask : localSubmitTask
 export const reviewerName = SERVER ? serverReviewerName : localReviewerName
 export const modelLabel = SERVER ? serverModelLabel : localModelLabel
-export const useReviewerStatuses = SERVER ? serverUseReviewerStatuses : localUseReviewerStatuses
-export const useManagerReview = SERVER ? serverUseManagerReview : localUseManagerReview
+export const useReviewerStatuses = SERVER ? useServerReviewerStatuses : useLocalReviewerStatuses
+export const useManagerReview = SERVER ? useServerManagerReview : useLocalManagerReview
 export const confirmGold: Write<[Label, string, GoldVerdict]> = SERVER ? serverConfirmGold : localConfirmGold
 export const decide: Write<[Label, 'APPROVED' | 'REJECTED', string?]> = SERVER ? serverDecide : localDecide
-export const useFinalBoard = SERVER ? serverUseFinalBoard : localUseFinalBoard
+export const useFinalBoard = SERVER ? useServerFinalBoard : useLocalFinalBoard
 export const finalize: Write<[Label, FinalLine[]]> = SERVER ? serverFinalize : localFinalize
 export const getComparison = SERVER ? serverGetComparison : localGetComparison
-export const useEpisodeStatus = SERVER ? serverUseEpisodeStatus : localUseEpisodeStatus
-export const useClientWork = SERVER ? serverUseClientWork : localUseClientWork
+export const useEpisodeStatus = SERVER ? useServerEpisodeStatus : useLocalEpisodeStatus
+export const useClientWork = SERVER ? useServerClientWork : useLocalClientWork
+
+// ═══════════════ 3단계 화면 (server 모드 전용) ═══════════════
+export interface WorkRow {
+  id: number; title: string; genre: string; status: WorkStatus; updated_at: string
+  episode_count: number; finalized_count: number; pending_reviews?: number; approved_episodes?: number
+}
+export type WorkDetail = WorkOut & { description: string; assigned: boolean; reviewer_count: number | null; updated_at: string }
+export interface MyTaskRow {
+  task_id: number; work_id: number; episode_id: number; work_title: string; episode_no: number; label: Label
+  status: TaskStatus; has_rejection: boolean; updated_at: string
+}
+export interface EpisodePreview {
+  count: number; chars: number; max_chars: number; line_max_chars: number
+  lines: { no: number; head: string; length: number; too_long: boolean }[]
+}
+export interface DraftTerm { key?: string; source: string; target: string; forbidden: string[] }
+export interface GuidelineDraftView { terms: DraftTerm[]; updated_at: string | null; latest_version_no: number | null; confirmed_at: string | null }
+export interface TranslationState {
+  status: EpisodeStatus; baseline_status: 'NONE' | 'RUNNING' | 'DONE' | 'FAILED'; guideline_version_no: number | null; status_changed_at: string
+  runs: { kind: 'PRIMARY' | 'BASELINE'; slot: Choice; model: string; status: 'SUCCEEDED' | 'FAILED'; error_type: string | null; at: string }[]
+}
+
+export function useWorks(): WorkRow[] {
+  useLive()
+  return read('works', () => http<WorkRow[]>('/api/works'))
+}
+/** 지금 고른 작품 (화가 없어도 된다) */
+export function useWorkDetail(): WorkDetail {
+  useLive()
+  return readWork() as WorkDetail
+}
+export function useMyTasks(): MyTaskRow[] {
+  useLive()
+  return read('my-tasks', () => http<MyTaskRow[]>('/api/me/tasks'))
+}
+export function useGuidelineDraft(): GuidelineDraftView {
+  useLive()
+  const d = read('guideline-draft', async () => http<{ content: { terms: DraftTerm[] }; updated_at: string | null; latest_version_no: number | null; confirmed_at: string | null }>(
+    `/api/works/${(await loadWork()).id}/guideline/draft`))
+  return { terms: d.content.terms, updated_at: d.updated_at, latest_version_no: d.latest_version_no, confirmed_at: d.confirmed_at }
+}
+export function useTranslationState(): TranslationState {
+  useLive()
+  readWork()
+  return read('translation', async () => http<TranslationOut & TranslationState>(`/api/episodes/${episodeOf(await loadWork()).id}/translation`))
+}
+
+export const createWork = (input: { title: string; genre: string; description: string; materials: string }) =>
+  write(() => http('/api/works', 'POST', input))
+export const previewEpisode = async (sourceText: string) =>
+  http<EpisodePreview>(`/api/works/${(await loadWork()).id}/episodes/preview`, 'POST', { source_text: sourceText })
+export const addEpisode = (title: string, sourceText: string) =>
+  write(async () => http(`/api/works/${(await loadWork()).id}/episodes`, 'POST', { title, source_text: sourceText }))
+export const saveGuidelineDraft = (terms: DraftTerm[]) =>
+  write(async () => http(`/api/works/${(await loadWork()).id}/guideline/draft`, 'PUT', { terms }))
+export const confirmGuideline = (terms: DraftTerm[]) => write(async () => {
+  const id = (await loadWork()).id
+  await http(`/api/works/${id}/guideline/draft`, 'PUT', { terms })
+  return http(`/api/works/${id}/guideline/versions`, 'POST')
+})
+export const startTranslation = () => write(async () => http(`/api/episodes/${episodeOf(await loadWork()).id}/translation`, 'POST'))
+export const startBaseline = () => write(async () => http(`/api/episodes/${episodeOf(await loadWork()).id}/baseline`, 'POST'))

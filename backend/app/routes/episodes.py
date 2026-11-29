@@ -45,7 +45,7 @@ def translation(episode_id: int, user: CurrentUser, db: DB):
     col = lambda kind, slot, pos: ok.get((kind, slot), {}).get(pos)  # noqa: E731
     return {
         "work_id": work.id, "work_title": work.title, "episode_id": ep.id, "episode_no": ep.number,
-        "status": ep.status, "baseline_status": ep.baseline_status,
+        "status": ep.status, "baseline_status": ep.baseline_status, "status_changed_at": ep.status_changed_at,
         "guideline_version_no": gv.version_no if gv else None, "terms": gv.content["terms"] if gv else [],
         "model_labels": sv.demo_data()["modelLabels"],
         "rows": [{"segment_id": s.id, "no": s.position, "source": s.source_text,
@@ -73,13 +73,14 @@ def final_draft(episode_id: int, user: CurrentUser, db: DB):
     texts = {label: sv.segment_texts(db, sub) for label, sub in approved.items()}
     segments = sv.segments_of(db, ep.id)
     tasks = list(db.scalars(select(Task).where(Task.episode_id == ep.id).order_by(Task.reviewer_label)))
+    members = sv.reviewers_of(db, work.id)  # 작업이 아직 없는 화도 검수자 칸은 있다
     ready = ep.status == "APPROVED_ALL"
     return {
         "work_title": work.title, "episode_no": ep.number, "status": ep.status,
         "approved_count": sum(t.status == "APPROVED" for t in tasks), "reviewer_count": work.reviewer_count,
-        "approved": [{"label": t.reviewer_label, "name": db.get(User, t.reviewer_id).name,
-                      "submission_number": approved[t.reviewer_label].number if t.reviewer_label in approved else None,
-                      "texts": {str(k): v for k, v in texts.get(t.reviewer_label, {}).items()}} for t in tasks],
+        "approved": [{"label": m.reviewer_label, "name": db.get(User, m.user_id).name,
+                      "submission_number": approved[m.reviewer_label].number if m.reviewer_label in approved else None,
+                      "texts": {str(k): v for k, v in texts.get(m.reviewer_label, {}).items()}} for m in members],
         "rows": [{"segment_id": s.id, "no": s.position, "source": s.source_text,
                   "disagree": ready and is_disagree([texts[label].get(s.id, "") for label in texts])} for s in segments],
         "final": _final_out(db, ep.id, manager=True),
