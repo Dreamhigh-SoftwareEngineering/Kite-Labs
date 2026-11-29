@@ -28,6 +28,7 @@ const MANAGER_SCREENS: { id: ManagerScreen; label: string }[] = [
 export default function App() {
   const [role, setRole] = useState<Role>(() => (sessionStorage.getItem('kite-role') as Role) ?? 'CLIENT')
   const [screen, setScreen] = useState<ManagerScreen>('SCR06')
+  const [reviewLabel, setReviewLabel] = useState<Label>('B')
   const [resetOpen, setResetOpen] = useState(false)
   // 데모 초기화 후 화면의 로컬 편집 상태도 새로 시작하도록 key를 바꾼다
   const [epoch, setEpoch] = useState(0)
@@ -58,8 +59,8 @@ export default function App() {
 
       <main key={epoch} className="mx-auto max-w-[1400px]">
         {role === 'CLIENT' && <Scr03Work />}
-        {role === 'MANAGER' && screen === 'SCR06' && <Scr06Compare />}
-        {role === 'MANAGER' && screen === 'SCR09' && <Scr09Review />}
+        {role === 'MANAGER' && screen === 'SCR06' && <Scr06Compare onReview={(l) => { setReviewLabel(l); setScreen('SCR09') }} />}
+        {role === 'MANAGER' && screen === 'SCR09' && <Scr09Review initialLabel={reviewLabel} />}
         {role === 'MANAGER' && screen === 'SCR10' && <Scr10Final />}
         {(role === 'A' || role === 'B' || role === 'C') && <Scr08Editor key={role} label={role} />}
       </main>

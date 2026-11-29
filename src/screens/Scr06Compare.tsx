@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react'
 import { Bookmark, ChartColumn, Columns3 } from 'lucide-react'
-import { getComparison, getGlossary, modelLabel, useEpisodeStatus, workInfo } from '@/api'
+import { getComparison, getGlossary, modelLabel, useEpisodeStatus, useReviewerStatuses, workInfo, type Label } from '@/api'
 import { checkSentence, termStats, type Violation } from '@/lib/termCheck'
 import { Chip, HighlightedText, Panel, ScreenBar, SegNo, StatusBadge, ToggleChip } from '@/components/common'
+import { Button } from '@/components/ui/button'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 
 type Key = 'primaryA' | 'primaryB' | 'baselineA' | 'baselineB'
@@ -13,8 +14,9 @@ const COLS: { key: Key; name: string; version: string; baseline: boolean }[] = [
   { key: 'baselineB', name: `비교용 B · ${modelLabel('B')}`, version: '없음', baseline: true },
 ]
 
-export default function Scr06Compare() {
+export default function Scr06Compare({ onReview }: { onReview: (l: Label) => void }) {
   const status = useEpisodeStatus()
+  const reviewers = useReviewerStatuses()
   const glossary = getGlossary()
   const [showBaseline, setShowBaseline] = useState(false)
   const [onlyViolations, setOnlyViolations] = useState(false)
@@ -32,7 +34,17 @@ export default function Scr06Compare() {
 
   return (
     <div>
-      <ScreenBar title={`${workInfo.title} · ${workInfo.episodeNo}화 · 번역안 비교`}>
+      <ScreenBar title={`${workInfo.title} · ${workInfo.episodeNo}화 · 번역안 비교`} actions={
+        <>
+          <span className="text-xs text-muted-foreground">검수 현황</span>
+          {reviewers.map((r) => (
+            <span key={r.label} className="flex items-center gap-1">
+              <StatusBadge status={r.status} prefix={`검수자 ${r.label} · ${r.name}`} />
+              <Button size="xs" variant={r.status === 'SUBMITTED' ? 'default' : 'outline'} onClick={() => onReview(r.label)}>검토</Button>
+            </span>
+          ))}
+        </>
+      }>
         <span className="text-xs text-muted-foreground">문장 {workInfo.segmentCount}개</span>
         <StatusBadge status={status} />
       </ScreenBar>

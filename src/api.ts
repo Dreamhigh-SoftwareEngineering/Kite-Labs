@@ -94,6 +94,8 @@ function buildSubmission(no: number, at: string, items: TaskItem[], edits: { cho
 }
 
 const useStore = create<DemoState>()(persist(() => initialState(), { name: 'kite-demo' }))
+// 역할별로 탭을 따로 열어도 같은 상태를 보도록, 다른 탭이 저장하면 다시 읽는다 (안 하면 오래된 탭이 덮어써 제출본이 사라짐)
+window.addEventListener('storage', (e) => { if (e.key === 'kite-demo') void useStore.persist.rehydrate() })
 
 function update(fn: (s: DemoState) => DemoState) {
   useStore.setState(fn(structuredClone(useStore.getState())), true)
@@ -166,6 +168,11 @@ export function submitTask(label: Label, base: Choice, items: { choice: Choice; 
 // ── 담당자 (SCR-09) ──
 export const reviewerName = (l: Label) => demo.reviewerNames[l]
 export const modelLabel = (c: Choice) => demo.modelLabels[c]
+
+export function useReviewerStatuses() {
+  const s = useState$()
+  return useMemo(() => LABELS.map((l) => ({ label: l, name: reviewerName(l), status: s.tasks[l].status })), [s])
+}
 
 export function useManagerReview(label: Label) {
   const s = useState$()

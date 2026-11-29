@@ -9,8 +9,8 @@ import { Textarea } from '@/components/ui/textarea'
 
 type Filter = 'changed' | 'violations' | 'gold' | null
 
-export default function Scr09Review() {
-  const [label, setLabel] = useState<Label>('B')
+export default function Scr09Review({ initialLabel = 'B' }: { initialLabel?: Label }) {
+  const [label, setLabel] = useState<Label>(initialLabel)
   const v = useManagerReview(label)
   const [filter, setFilter] = useState<Filter>(null)
   const [openGold, setOpenGold] = useState<string | null>(null)
