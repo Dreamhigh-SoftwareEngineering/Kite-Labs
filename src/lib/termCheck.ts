@@ -10,6 +10,7 @@ export interface Violation {
   term: string
   target: string
   found?: string
+  phrase?: string // 용어집의 금지 표현 원형 (대소문자·'s 차이를 합쳐 집계할 때)
   start?: number
   end?: number
 }
@@ -56,7 +57,7 @@ export function checkSentence(source: string, translation: string, glossary: Ter
   for (const t of terms)
     for (const f of t.forbidden)
       for (const h of findAll(masked, f))
-        out.push({ type: 'FORBIDDEN', term: t.source, target: t.target, found: translation.slice(h.start, h.end), start: h.start, end: h.end })
+        out.push({ type: 'FORBIDDEN', term: t.source, target: t.target, found: translation.slice(h.start, h.end), phrase: f, start: h.start, end: h.end })
   return out
 }
 
@@ -80,7 +81,7 @@ export function termStats(rows: { source: string; text: string }[], glossary: Te
     for (const v of checkSentence(r.source, r.text, glossary)) {
       const s = stats[v.term]
       if (v.type === 'MISSING') s.missing++
-      else s.forbidden[v.found!] = (s.forbidden[v.found!] ?? 0) + 1
+      else s.forbidden[v.phrase!] = (s.forbidden[v.phrase!] ?? 0) + 1
     }
   }
   return stats

@@ -1,27 +1,29 @@
 // 상태·이벤트 라벨은 이 파일에서만 정의한다 (fs.md 2-3)
-import { CheckCircle2, Circle, Clock, FileCheck2, Lock, PenLine, Send, Undo2, type LucideIcon } from 'lucide-react'
-
 export type TaskStatus = 'NOT_STARTED' | 'DRAFTING' | 'SUBMITTED' | 'APPROVED' | 'REJECTED'
-export type EpisodeStatus = 'IN_REVIEW' | 'APPROVED_ALL' | 'FINALIZED'
-export type WorkStatus = 'IN_PROGRESS' | 'COMPLETED'
+export type EpisodeStatus = 'PENDING' | 'TRANSLATING' | 'FAILED' | 'IN_REVIEW' | 'APPROVED_ALL' | 'FINALIZED'
+export type WorkStatus = 'UNASSIGNED' | 'SETUP' | 'IN_PROGRESS' | 'COMPLETED'
 
 export interface StatusMeta {
   label: string
-  cls: string
-  Icon: LucideIcon
+  cls: string // 글자·점 색
 }
 
 export const STATUS: Record<TaskStatus | EpisodeStatus | WorkStatus, StatusMeta> = {
-  NOT_STARTED: { label: '작업 전', cls: 'bg-muted text-ink/70', Icon: Circle },
-  DRAFTING: { label: '작성 중', cls: 'bg-human/10 text-human', Icon: PenLine },
-  SUBMITTED: { label: '제출', cls: 'bg-brand/10 text-brand', Icon: Send },
-  APPROVED: { label: '승인', cls: 'bg-ok/10 text-ok', Icon: CheckCircle2 },
-  REJECTED: { label: '반려', cls: 'bg-reject/10 text-reject', Icon: Undo2 },
-  IN_REVIEW: { label: '검수 중', cls: 'bg-brand/10 text-brand', Icon: Clock },
-  APPROVED_ALL: { label: '승인 완료', cls: 'bg-ok/10 text-ok', Icon: FileCheck2 },
-  FINALIZED: { label: '확정', cls: 'bg-ink text-white', Icon: Lock },
-  IN_PROGRESS: { label: '진행 중', cls: 'bg-brand/10 text-brand', Icon: Clock },
-  COMPLETED: { label: '완료', cls: 'bg-ok/10 text-ok', Icon: CheckCircle2 },
+  NOT_STARTED: { label: '작업 전', cls: 'text-ink/60' },
+  DRAFTING: { label: '작성 중', cls: 'text-ink' },
+  SUBMITTED: { label: '제출', cls: 'text-brand' },
+  APPROVED: { label: '승인', cls: 'text-ok' },
+  REJECTED: { label: '반려', cls: 'text-reject' },
+  PENDING: { label: '번역 대기', cls: 'text-ink/60' },
+  TRANSLATING: { label: '번역 중', cls: 'text-brand' },
+  FAILED: { label: '번역 실패', cls: 'text-reject' },
+  IN_REVIEW: { label: '검수 중', cls: 'text-brand' },
+  APPROVED_ALL: { label: '승인 완료', cls: 'text-ok' },
+  FINALIZED: { label: '확정', cls: 'text-ink' },
+  UNASSIGNED: { label: '배정 대기', cls: 'text-ink/60' },
+  SETUP: { label: '기준 수립 중', cls: 'text-verify' },
+  IN_PROGRESS: { label: '진행 중', cls: 'text-brand' },
+  COMPLETED: { label: '완료', cls: 'text-ok' },
 }
 
 export type EventType =
@@ -59,3 +61,19 @@ export function eventText(e: DemoEvent, who = `검수자 ${e.reviewer}`): string
 export const fmtTime = (iso: string) =>
   new Date(iso).toLocaleString('sv-SE', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
 export const fmtHM = (iso: string) => fmtTime(iso).slice(11)
+
+// Gold 판정: 서버 코드 → 화면 문구 (server 모드)
+export const GOLD_VERDICT = { CORRECTED: '교정됨', NOT_CORRECTED: '미교정', UNDETERMINED: '판정 불가' } as const
+export const GOLD_METHOD = { RULE: '규칙', LLM: 'AI' } as const
+
+// 작품 장르 (F-02 작품 등록)
+export const GENRES = ['판타지', '로맨스', '무협', '현대', '기타'] as const
+
+// 역할 (헤더 역할 표시)
+export const ROLE_LABEL = { CLIENT: '의뢰자', MANAGER: '담당자', REVIEWER: '검수자', ADMIN: '관리자' } as const
+
+// 번역 실패 유형 (F-05 실패 카드)
+export const ERROR_TYPE: Record<string, string> = {
+  TIMEOUT: '응답 시간 초과', API_ERROR: 'API 오류', FORMAT_ERROR: '출력 형식 오류 (문장 수·번호 불일치, 빈 번역)',
+  CACHE_MISS: '데모 모드: 저장된 결과 없음', INTERRUPTED: '서버 재시작으로 중단됨',
+}

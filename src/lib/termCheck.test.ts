@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { checkSentence } from './termCheck'
+import { checkSentence, termStats } from './termCheck'
 
 const soul = { source: '영혼각인', target: 'Soul Mark', forbidden: ['Spirit Seal'] }
 const types = (src: string, tr: string, g = [soul]) => checkSentence(src, tr, g).map((v) => v.type).sort()
@@ -18,5 +18,13 @@ describe('용어 검사 (AC-06)', () => {
   it('AC-06-6 긴 용어 우선, 안쪽 짧은 용어는 건너뜀', () => {
     const g = [{ source: '각인', target: 'Imprint', forbidden: [] }, soul]
     expect(types('영혼각인을 새겼다', 'He carved a Soul Mark.', g)).toEqual([])
+  })
+})
+
+describe('용어별 집계 (SCR-06)', () => {
+  it('대소문자·소유격만 다른 금지 표현은 용어집 원형 하나로 합친다', () => {
+    const g = [{ source: '단장', target: 'Guild Master', forbidden: ['Commander'] }]
+    const rows = ['the commander', 'The Commander', "the commander's", 'Commander'].map((text) => ({ source: '단장', text }))
+    expect(termStats(rows, g)['단장'].forbidden).toEqual({ Commander: 4 })
   })
 })

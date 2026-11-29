@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# backend
+.env
+backend/.venv
+backend/*.db
+__pycache__
+.pytest_cache
