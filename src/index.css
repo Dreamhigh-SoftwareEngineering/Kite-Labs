@@ -9,6 +9,16 @@
     --font-sans: 'Pretendard Variable', Pretendard, sans-serif;
     --font-src: 'Noto Serif KR', serif;
     --font-tgt: 'Source Serif 4', serif;
+    /* 화면 제목·로고 */
+    --font-display: 'Source Serif 4', serif;
+    /* 선택·포커스된 행 표시에만 쓴다 */
+    --color-mark: #E8643A;
+    /* 선택된 행 배경 (거의 안 보이는 중립색) */
+    --color-selected: #F7F5EF;
+    /* SCR-10 채택된 칸 배경 */
+    --color-picked: #EEF1F9;
+    /* 흐린 텍스트 (일치 행 등) */
+    --color-dim: #8A92A3;
     --color-ink: #1F2A44;
     --color-brand: #2F4BA8;
     /* fs.md 2-3: "수정됨" 칩은 Teal */
@@ -50,17 +60,19 @@
     --color-card: var(--card);
     --color-foreground: var(--foreground);
     --color-background: var(--background);
-    --radius-sm: calc(var(--radius) * 0.6);
-    --radius-md: calc(var(--radius) * 0.8);
+    /* 교정지 톤: 모든 모서리 2px, 알약 모양 없음 */
+    --radius-xs: var(--radius);
+    --radius-sm: var(--radius);
+    --radius-md: var(--radius);
     --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) * 1.4);
-    --radius-2xl: calc(var(--radius) * 1.8);
-    --radius-3xl: calc(var(--radius) * 2.2);
-    --radius-4xl: calc(var(--radius) * 2.6);
+    --radius-xl: var(--radius);
+    --radius-2xl: var(--radius);
+    --radius-3xl: var(--radius);
+    --radius-4xl: var(--radius);
 }
 
 :root {
-    --background: #FAF8F3;
+    --background: #FFFFFF;
     --foreground: #1F2A44;
     --card: #FFFFFF;
     --card-foreground: #1F2A44;
@@ -83,7 +95,7 @@
     --chart-3: oklch(0.439 0 0);
     --chart-4: oklch(0.371 0 0);
     --chart-5: oklch(0.269 0 0);
-    --radius: 0.5rem;
+    --radius: 2px;
     --sidebar: oklch(0.985 0 0);
     --sidebar-foreground: oklch(0.145 0 0);
     --sidebar-primary: oklch(0.205 0 0);

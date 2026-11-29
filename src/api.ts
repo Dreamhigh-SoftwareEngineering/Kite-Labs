@@ -66,10 +66,10 @@ function initialState(): DemoState {
   const bItems = segItems()
   if (goldList.length) bItems.splice(randomSlot(bItems.length), 0, { key: rid(), segId: null, goldId: goldList[0].id })
   const startAt = events.find((e) => e.type === 'TRANSLATION_COMPLETED')!.at
-  // fs.md 7장: 검수자 B는 작성 중 (번역안 A로 시작한 임시 저장본)
+  // fs.md 7장: 검수자 B는 작성 중. A·C 제출본과 같은 바탕(번역안 B)으로 시작해야 SCR-10 불일치가 10개 이하로 나온다
   tasks.B = {
     label: 'B', status: 'DRAFTING', updatedAt: startAt, items: bItems, submissions: [], decisions: [],
-    draft: { base: 'A', items: bItems.map((it) => ({ choice: 'A', text: aiOf(it, 'A') })), savedAt: startAt },
+    draft: { base: 'B', items: bItems.map((it) => ({ choice: 'B', text: aiOf(it, 'B') })), savedAt: startAt },
   }
   return { episodeStatus: 'IN_REVIEW', episodeUpdatedAt: startAt, tasks, events, final: null }
 }

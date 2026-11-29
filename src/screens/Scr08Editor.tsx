@@ -1,10 +1,10 @@
-import { Fragment, useEffect, useMemo, useState } from 'react'
-import { BookOpen, Bookmark, Check, CircleAlert, ClipboardPaste, CloudCheck, Diff, FilePenLine, GitCompareArrows, Languages, ListChecks, LocateFixed, Pencil, Save, Search, SpellCheck, TriangleAlert } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { BookOpen, Bookmark, Check, ClipboardPaste, CloudCheck, Diff, FilePenLine, GitCompareArrows, Languages, ListChecks, Save, Search, SpellCheck } from 'lucide-react'
 import { getGlossary, saveDraft, submitTask, useReviewerTask, workInfo, type Choice, type Label } from '@/api'
 import { fmtHM, fmtTime } from '@/labels'
 import { normalize } from '@/lib/diff'
 import { checkSentence, type Violation } from '@/lib/termCheck'
-import { attempt, Chip, ConfirmDialog, ErrorText, HighlightedText, Notice, PaneHead, Rail, RailSection, ScreenBar, Segmented, SegNo, Sep, StatusBadge, WordDiff } from '@/components/common'
+import { attempt, Chip, ConfirmDialog, ErrorText, HighlightedText, Notice, PaneHead, Rail, RailSection, rowMark, ScreenBar, Segmented, SegNo, Sep, StatusBadge, WordDiff } from '@/components/common'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
@@ -111,7 +111,7 @@ export default function Scr08Editor({ label }: { label: Label }) {
             <Sep />
             <span className="flex items-center gap-2 text-xs font-medium tabular-nums">
               수정 {changedCount} / {task.items.length}문장
-              <span className="h-1.5 w-20 overflow-hidden rounded-sm border bg-background">
+              <span className="h-1.5 w-20 overflow-hidden border bg-background">
                 <span className="block h-full bg-brand" style={{ width: `${(changedCount / task.items.length) * 100}%` }} />
               </span>
             </span>
@@ -121,7 +121,7 @@ export default function Scr08Editor({ label }: { label: Label }) {
       </ScreenBar>
 
       {(task.rejection || task.status === 'SUBMITTED' || task.status === 'APPROVED' || error) && (
-        <div className="space-y-2 border-b bg-card px-6 py-2">
+        <div className="space-y-2 border-b px-8 py-2">
           {task.rejection && <Notice tone="reject">반려됨 · {fmtTime(task.rejection.at)} · 사유: {task.rejection.reason}</Notice>}
           {task.status === 'SUBMITTED' && <Notice tone="brand">제출했습니다 · 담당자 검토 중</Notice>}
           {task.status === 'APPROVED' && <Notice tone="ok">승인됨{task.approvedAt && ` · ${fmtTime(task.approvedAt)}`}</Notice>}
@@ -131,64 +131,57 @@ export default function Scr08Editor({ label }: { label: Label }) {
 
       {base && (
         <div className="grid grid-cols-12">
-          {/* 원문 | 번역문: 같은 행끼리 높이를 맞춘다 */}
-          <div className="col-span-9 grid grid-cols-[4fr_5fr] content-start pb-3">
-            <PaneHead icon={Languages} className="border-r">원문 ({task.items.length}문장)</PaneHead>
-            <PaneHead icon={FilePenLine}>번역문 (편집 중)</PaneHead>
+          {/* 원문 | 번역 편집: 한 행, 왼쪽 48px 여백 줄 번호 */}
+          <div className="col-span-9 pb-3 pl-4">
+            <div className="grid grid-cols-[48px_4fr_5fr_88px] border-b">
+              <span />
+              <PaneHead icon={Languages} className="border-b-0 px-3">원문 ({task.items.length}문장)</PaneHead>
+              <PaneHead icon={FilePenLine} className="border-b-0 px-3">번역문 (편집 중) <span className="font-normal text-muted-foreground">· 번역안 A / B</span></PaneHead>
+            </div>
             {task.items.map((it, i) => {
               const sel = selected === i
               const vs = check?.[i] ?? []
               return (
-                <Fragment key={it.key}>
-                  <div className="border-r px-3 pt-2" onClick={() => setSelected(i)}>
-                    <div className={`relative flex h-full gap-3 overflow-hidden rounded-md border bg-card p-4 ${sel ? 'border-brand' : 'hover:border-muted-foreground/40'}`}>
-                      {sel && <span className="absolute inset-y-0 left-0 w-1 bg-brand" />}
-                      <span className="w-5 shrink-0 pt-1"><SegNo n={it.no} active={sel} /></span>
-                      <p className="font-src text-read">{it.source}</p>
-                    </div>
-                  </div>
-                  <div id={`item-${i}`} className="px-3 pt-2" onClick={() => setSelected(i)}>
-                    <div className={`h-full space-y-3 rounded-md border bg-card p-4 ${sel ? 'border-brand' : ''}`}>
-                      <div className="flex items-center gap-2">
-                        <SegNo n={it.no} active={sel} />
-                        <Segmented label="번역안" size="xs" disabled={readOnly} value={edits[i].choice} onChange={(c) => switchChoice(i, c)}
-                          options={(["A", "B"] as Choice[]).map((c) => ({ id: c, label: `번역안 ${c}` }))} />
-                        <div className="ml-auto flex gap-2">
-                          {isChanged(i) && <Chip tone="human"><Pencil />수정됨</Chip>}
-                          {vs.length > 0 && <Chip tone="reject"><CircleAlert />용어 위반 {vs.length}</Chip>}
-                        </div>
+                <div key={it.key} id={`item-${i}`} onClick={() => setSelected(i)}
+                  className={`grid grid-cols-[48px_4fr_5fr_88px] border-b ${rowMark(sel)}`}>
+                  <span className="pt-4 pl-4"><SegNo n={it.no} active={sel} /></span>
+                  <p className="px-3 py-3 font-src text-read">{it.source}</p>
+                  <div className="space-y-2 px-1 pt-[3px] pb-3">
+                    <Textarea value={edits[i].text} readOnly={readOnly} maxLength={2000} aria-label={`${it.no}번 번역`}
+                      onChange={(e) => setText(i, e.target.value)}
+                      className="field-sizing-content min-h-0 resize-none border-transparent bg-transparent px-2 font-tgt text-read md:text-read focus-visible:border-ink focus-visible:bg-card focus-visible:ring-0" />
+                    {vs.length > 0 && (
+                      <div className="space-y-1 border-t pt-2 text-[13px]">
+                        <p><HighlightedText text={edits[i].text} violations={vs} /></p>
+                        {sel && vs.map((v, j) => (
+                          <p key={j} className="flex items-start gap-2">
+                            <Chip tone="verify" className="mt-0.5">주의</Chip>
+                            <span>
+                              {v.type === 'MISSING'
+                                ? <><b>'{v.term}'</b> <span className="text-muted-foreground">→ 정해진 번역</span> <b className="font-tgt">'{v.target}'</b> <span className="text-muted-foreground">누락</span></>
+                                : <><span className="text-muted-foreground">금지 표현</span> <b className="text-reject">'{v.found}'</b> <span className="text-muted-foreground">→</span> <b className="font-tgt">'{v.target}'</b></>}
+                            </span>
+                          </p>
+                        ))}
                       </div>
-                      <Textarea value={edits[i].text} readOnly={readOnly} maxLength={2000} aria-label={`${it.no}번 번역`}
-                        onChange={(e) => setText(i, e.target.value)}
-                        className={`field-sizing-content min-h-0 resize-none px-2 font-tgt text-read md:text-read focus-visible:border-brand focus-visible:ring-brand/15 ${sel ? 'min-h-16 p-3' : 'border-transparent hover:border-border'}`} />
-                      {vs.length > 0 && (
-                        <div className="space-y-2 rounded-md border bg-background p-3 text-[13px]">
-                          <p><HighlightedText text={edits[i].text} violations={vs} /></p>
-                          {sel && vs.map((v, j) => (
-                            <p key={j} className="flex items-start gap-2">
-                              <TriangleAlert className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-                              <span>
-                                <Chip tone="verify" className="mr-1">주의</Chip>
-                                {v.type === 'MISSING'
-                                  ? <><b>'{v.term}'</b> <span className="text-muted-foreground">→ 정해진 번역</span> <b className="font-mono">'{v.target}'</b> <span className="text-muted-foreground">누락</span></>
-                                  : <><span className="text-muted-foreground">금지 표현</span> <b className="text-reject">'{v.found}'</b> <span className="text-muted-foreground">→</span> <b className="font-mono">'{v.target}'</b></>}
-                              </span>
-                            </p>
-                          ))}
-                        </div>
-                      )}
-                      {sel && isChanged(i) && (
-                        <div className="rounded-md border bg-background p-3">
-                          <div className="mb-2 flex items-center justify-between text-xs">
-                            <span className="flex items-center gap-2 font-semibold"><Diff className="size-4 text-muted-foreground" />AI 원안 대비 변경</span>
-                            <span className="text-[11px] text-muted-foreground">번역안 {edits[i].choice} → 현재 편집본</span>
-                          </div>
-                          <p className="rounded border bg-card p-2 leading-[1.7]"><WordDiff from={aiText(i, edits[i].choice)} to={edits[i].text} /></p>
-                        </div>
-                      )}
-                    </div>
+                    )}
+                    {sel && isChanged(i) && (
+                      <details className="border-t px-2 pt-2">
+                        <summary className="flex cursor-pointer list-none items-center gap-2 text-xs font-semibold text-muted-foreground hover:text-ink">
+                          <Diff className="size-4" />변경 보기
+                          <span className="font-normal">· 번역안 {edits[i].choice} → 현재 편집본</span>
+                        </summary>
+                        <p className="mt-1 leading-[1.7]"><WordDiff from={aiText(i, edits[i].choice)} to={edits[i].text} /></p>
+                      </details>
+                    )}
                   </div>
-                </Fragment>
+                  <div className="flex flex-col items-start gap-1.5 pt-3.5 pr-2">
+                    <Segmented label="번역안" disabled={readOnly} value={edits[i].choice} onChange={(c) => switchChoice(i, c)}
+                      options={(["A", "B"] as Choice[]).map((c) => ({ id: c, label: c }))} />
+                    {isChanged(i) && <Chip tone="human">수정됨</Chip>}
+                    {vs.length > 0 && <Chip tone="reject">용어 위반 {vs.length}</Chip>}
+                  </div>
+                </div>
               )
             })}
           </div>
@@ -197,15 +190,15 @@ export default function Scr08Editor({ label }: { label: Label }) {
             <RailSection icon={Bookmark} title="용어집" right={`${glossary.length}개`}>
               <div className="relative mb-2">
                 <Search className="absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
-                <Input className="bg-card pl-8" placeholder="용어 검색" value={search} onChange={(e) => setSearch(e.target.value)} />
+                <Input className="pl-8" placeholder="용어 검색" value={search} onChange={(e) => setSearch(e.target.value)} />
               </div>
-              <ul className="max-h-72 space-y-2 overflow-y-auto">
+              <ul className="max-h-72 divide-y overflow-y-auto border-y">
                 {filteredGlossary.map((g) => {
                   const hit = hitTerms.has(g.source)
                   return (
-                    <li key={g.source} className={`rounded border bg-card p-2 text-xs ${hit ? 'border-brand' : ''}`}>
+                    <li key={g.source} className={`px-1 py-2 text-xs ${hit ? 'bg-verify/5' : ''}`}>
                       <div className="flex items-center gap-1.5 font-semibold">
-                        <span className="font-src">{g.source}</span><span className="text-muted-foreground">→</span><span className="font-mono font-medium">{g.target}</span>
+                        <span className="font-src">{g.source}</span><span className="text-muted-foreground">→</span><span className="font-tgt">{g.target}</span>
                       </div>
                       {g.forbidden.length > 0 && <div className="mt-0.5 text-[11px] text-muted-foreground">금지: <span className="text-reject">{g.forbidden.join(', ')}</span></div>}
                       {hit && <Chip tone="verify" className="mt-1">{task.items[selected].no}번 문장 검출</Chip>}
@@ -220,9 +213,9 @@ export default function Scr08Editor({ label }: { label: Label }) {
                 const other: Choice = edits[selected].choice === 'A' ? 'B' : 'A'
                 return (
                   <>
-                    <div className="mb-2 rounded border bg-card p-2">
+                    <div className="mb-2">
                       <p className="mb-1 text-[11px] font-semibold">{task.items[selected].no}번 문장 · 번역안 {other}</p>
-                      <p className="rounded bg-background p-2 font-tgt text-[13px] leading-[1.6] text-muted-foreground italic">{aiText(selected, other)}</p>
+                      <p className="font-tgt text-[13px] leading-[1.6] text-muted-foreground italic">{aiText(selected, other)}</p>
                     </div>
                     {!readOnly && <Button className="w-full" variant="outline" size="sm" onClick={() => setText(selected, aiText(selected, other))}><ClipboardPaste className="text-muted-foreground" />편집 칸에 복사</Button>}
                   </>
@@ -235,11 +228,11 @@ export default function Scr08Editor({ label }: { label: Label }) {
               {!check ? <p className="text-xs text-muted-foreground">[용어 검사]를 누르면 결과가 표시됩니다.</p>
                 : totalViolations === 0 ? <p className="text-xs text-ok">용어 위반이 없습니다.</p>
                 : (
-                  <ul className="space-y-2">
+                  <ul className="divide-y border-y">
                     {check.flatMap((vs, i) => vs.map((v, j) => (
                       <li key={`${i}-${j}`}>
-                        <button className="w-full space-y-1 rounded border bg-card p-2 text-left text-xs hover:border-brand" onClick={() => jumpTo(i)}>
-                          <Chip tone="reject"><LocateFixed />{task.items[i].no}번 문장</Chip>
+                        <button className="w-full space-y-1 px-1 py-2 text-left text-xs hover:bg-muted" onClick={() => jumpTo(i)}>
+                          <Chip tone="reject">{task.items[i].no}번 문장</Chip>
                           <span className="block">
                             {v.type === 'MISSING'
                               ? <span className="text-verify">누락: '{v.term}' → {v.target}</span>
@@ -264,7 +257,7 @@ export default function Scr08Editor({ label }: { label: Label }) {
           </DialogHeader>
           <div className="grid grid-cols-2 gap-4">
             {(['A', 'B'] as Choice[]).map((c) => (
-              <button key={c} onClick={() => chooseBase(c)} className="space-y-2 rounded-md border p-4 text-left hover:border-brand hover:bg-brand/5">
+              <button key={c} onClick={() => chooseBase(c)} className="space-y-2 rounded-sm border p-4 text-left hover:border-ink hover:bg-muted">
                 <div className="font-semibold text-brand">번역안 {c}</div>
                 {task.items.slice(0, 3).map((it) => <p key={it.key} className="font-tgt">{c === 'A' ? it.aiA : it.aiB}</p>)}
               </button>

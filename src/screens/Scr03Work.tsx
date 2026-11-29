@@ -20,7 +20,7 @@ export default function Scr03Work() {
         <span className="text-xs text-muted-foreground">작업자 배정 완료 · 검수자 {w.tasks.length}명</span>
       </ScreenBar>
 
-      <div className="space-y-4 p-6">
+      <div className="space-y-4 px-8 py-6">
         {/* 화 × 검수자 상태 표 */}
         <Panel icon={LayoutList} title="진행 현황">
           <Table>
@@ -53,7 +53,7 @@ export default function Scr03Work() {
               {fmtTime(w.final.at)} 확정 · 문장 {w.final.summary.total}개 · 검수자 승인본 채택 {w.final.summary.reviewer} · 담당자 수정 {w.final.summary.manager}
             </span>
           }>
-            <ol className="list-decimal space-y-2 py-4 pr-6 pl-12 font-tgt text-read marker:font-mono marker:text-xs marker:text-muted-foreground">
+            <ol className="list-decimal space-y-2 py-4 pr-6 pl-12 font-tgt text-read marker:text-xs marker:tabular-nums marker:text-muted-foreground">
               {w.final.lines.map((l, i) => <li key={i}>{l}</li>)}
             </ol>
           </Panel>

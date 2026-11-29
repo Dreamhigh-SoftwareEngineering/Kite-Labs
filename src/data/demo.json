@@ -1,80 +1,1440 @@
 {
-  "work": { "title": "별빛 계약서", "genre": "판타지" },
-  "episode": { "no": 1, "title": "각인의 밤" },
+  "work": {
+    "title": "등외 감정관",
+    "genre": "판타지"
+  },
+  "episode": {
+    "no": 1,
+    "title": "되돌려 드립니다"
+  },
   "guidelineVersion": 1,
   "segments": [
-    { "id": 1, "text": "그는 영혼각인을 새겼다." },
-    { "id": 2, "text": "공주는 끝내 검을 들지 않았다." },
-    { "id": 3, "text": "각인이 희미하게 빛나기 시작했다." }
+    {
+      "id": 1,
+      "text": "제7낙진구의 하늘은 오늘도 재색이었다."
+    },
+    {
+      "id": 2,
+      "text": "균열이 열린 지 10년, 이곳에는 비 대신 재가 내린다. 사람들은 가능하면 이 땅 근처에 오지 않으려 했다."
+    },
+    {
+      "id": 3,
+      "text": "\"반장님, 이거 맨손으로 만지면 안 되는 거 아시잖아요.\""
+    },
+    {
+      "id": 4,
+      "text": "\"알제. 장갑이 찢어진 걸 우짜노. 감정 끝나믄 국밥이나 묵자.\""
+    },
+    {
+      "id": 5,
+      "text": "박춘복 반장이 머쓱하게 웃으며 잔광석을 내밀었다. 푸르게 일렁이는 돌에서는 아직 열기가 올라오고 있었다."
+    },
+    {
+      "id": 6,
+      "text": "서하는 집게로 돌을 받아 등급표 옆에 올렸다. 균열관리청 감정관이 하는 일은 이게 전부다. 돌의 등급을 매기고, 싸움은 남에게 맡긴다. 하루에 서른 개씩, 3년째였다. 돌 하나가 한 달 월급보다 비쌀 때도 있었지만, 서하의 손에 남는 것은 늘 재뿐이었다."
+    },
+    {
+      "id": 7,
+      "text": "\"거기, 등외.\""
+    },
+    {
+      "id": 8,
+      "text": "차가운 목소리가 뒤통수를 때렸다. 백야단 단장 도미란이 서 있었다. 흰 외투 자락에는 재 한 점 묻어 있지 않았고, 허리의 검은 새것처럼 반짝였다."
+    },
+    {
+      "id": 9,
+      "text": "\"등외가 여기서 무얼 하는 거요.\""
+    },
+    {
+      "id": 10,
+      "text": "\"잔광석 감정입니다, 단장님. 등외라서 송구합니다.\""
+    },
+    {
+      "id": 11,
+      "text": "서하는 고개를 숙였다. 목 뒤가 달아올랐다. 3년 전 개화 판정은 한 줄로 끝났다. 등외. 개화자라 부를 수도, 아니라 할 수도 없는 이름."
+    },
+    {
+      "id": 12,
+      "text": "\"백야단은 등외를 받지 않소. 부탁하는 것이 아니라 통보하는 것이오.\""
+    },
+    {
+      "id": 13,
+      "text": "\"기대한 적 없습니다.\""
+    },
+    {
+      "id": 14,
+      "text": "서하는 쥐었던 주먹을 천천히 폈다. 하루에도 몇 번씩 삼키는 말이었다."
+    },
+    {
+      "id": 15,
+      "text": "그때 땅이 울렸다."
+    },
+    {
+      "id": 16,
+      "text": "균열 안쪽에서 회색 거인이 걸어 나왔다. 회색 수문장. 제7낙진구를 오래도록 지켜 온 보스였다."
+    },
+    {
+      "id": 17,
+      "text": "\"전열 정비! 감응도를 끌어올리시오!\""
+    },
+    {
+      "id": 18,
+      "text": "도미란이 검을 뽑았다. 백야단원들이 달려들었지만 수문장은 한 손으로 그들을 쓸어냈다. 방패가 종잇장처럼 구겨졌고, 비명과 쇳소리가 뒤섞여 귀가 먹먹했다."
+    },
+    {
+      "id": 19,
+      "text": "도미란의 검이 수문장의 어깨를 베었다. 반격에 밀려 바닥을 굴렀다."
+    },
+    {
+      "id": 20,
+      "text": "\"단장님이 쓰러졌다! 도망쳐!\""
+    },
+    {
+      "id": 21,
+      "text": "춘복은 서하를 바위 뒤로 밀어 넣었다. 그러고는 제 몸으로 막아섰다."
+    },
+    {
+      "id": 22,
+      "text": "\"반장님!\""
+    },
+    {
+      "id": 23,
+      "text": "감정관은 싸우지 않는다. 청의 규칙이 머릿속을 스쳤지만, 지금은 아무 쓸모가 없었다."
+    },
+    {
+      "id": 24,
+      "text": "\"니 와 그라노, 간 떨어지겠다 아이가. 퍼뜩 뛰라!\""
+    },
+    {
+      "id": 25,
+      "text": "수문장의 팔이 쓰러진 도미란 위로 떨어졌다. 서하는 겁이 나지 않은 것은 아니었다. 그래도 몸이 먼저 튀어나갔다."
+    },
+    {
+      "id": 26,
+      "text": "손등이 타는 듯 뜨거워졌다. 푸른 문양이 살갗 위로 떠올랐다. 처음 보는 모양인데도 오래전부터 거기 있었던 것 같았다."
+    },
+    {
+      "id": 27,
+      "text": "[역류각인이 반응합니다.]"
+    },
+    {
+      "id": 28,
+      "text": "[감응도가 측정되지 않습니다.]"
+    },
+    {
+      "id": 29,
+      "text": "\"이게 뭐야…….\""
+    },
+    {
+      "id": 30,
+      "text": "수문장의 팔이 서하를 덮쳤다. 맞받아 되돌려 보냈다."
+    },
+    {
+      "id": 31,
+      "text": "충격이 거꾸로 치달아 거인의 가슴을 꿰뚫었다. 회색 수문장이 비명도 없이 부서졌다. 균열 속으로 푸른 빛이 빨려 들어갔다."
+    },
+    {
+      "id": 32,
+      "text": "재가 천천히 내려앉았다. 숨소리 하나 들리지 않았다. 수문장을 쓰러뜨린 것은 백야단이 아니라 등외 감정관이었다."
+    },
+    {
+      "id": 33,
+      "text": "춘복이 달려와 서하의 손등을 소매로 덮었다."
+    },
+    {
+      "id": 34,
+      "text": "\"내는 아무것도 못 봤데이. 니도 못 본 기다.\""
+    },
+    {
+      "id": 35,
+      "text": "\"반장님…….\""
+    },
+    {
+      "id": 36,
+      "text": "쓰러진 도미란이 가물가물한 눈으로 서하를 올려다보았다."
+    },
+    {
+      "id": 37,
+      "text": "\"그대……. 이름이 무엇이오.\""
+    },
+    {
+      "id": 38,
+      "text": "\"……강서하입니다, 단장님.\""
+    },
+    {
+      "id": 39,
+      "text": "도미란의 눈이 다시 감겼다. 서하는 소매 밑의 손등을 내려다보았다. 문양이 맥박처럼 깜박였다. 멈출 기미는 보이지 않았다. 서하는 소매를 더 꽉 눌렀다."
+    },
+    {
+      "id": 40,
+      "text": "[역류각인이 반응합니다.]"
+    }
   ],
   "glossary": [
-    { "source": "영혼각인", "target": "Soul Mark", "forbidden": ["Spirit Seal", "Soul Seal"] },
-    { "source": "각인", "target": "Imprint", "forbidden": ["Seal"] }
+    {
+      "source": "개화자",
+      "target": "Bloomer",
+      "forbidden": [
+        "Awakener",
+        "Flowering One"
+      ]
+    },
+    {
+      "source": "등외",
+      "target": "Ungraded",
+      "forbidden": [
+        "F-Rank",
+        "Out of Rank",
+        "Unranked"
+      ]
+    },
+    {
+      "source": "역류각인",
+      "target": "Backflow Brand",
+      "forbidden": [
+        "Reverse Flow Seal",
+        "Counter-Current Engraving",
+        "Reverse Inscription"
+      ]
+    },
+    {
+      "source": "감응도",
+      "target": "Resonance",
+      "forbidden": [
+        "Sensitivity",
+        "Induction Rate"
+      ]
+    },
+    {
+      "source": "잔광석",
+      "target": "Afterglow Stone",
+      "forbidden": [
+        "Remnant Light Ore",
+        "Residual Glow Crystal",
+        "remnant ore"
+      ]
+    },
+    {
+      "source": "낙진구",
+      "target": "Ashfall Zone",
+      "forbidden": [
+        "Fallout District",
+        "Dust Area",
+        "Fallout Zone",
+        "Nakjin District"
+      ]
+    },
+    {
+      "source": "균열관리청",
+      "target": "Rift Authority",
+      "forbidden": [
+        "Crack Management Office",
+        "Fissure Control Agency",
+        "Rift Management Agency",
+        "Rift Management Bureau"
+      ]
+    },
+    {
+      "source": "백야단",
+      "target": "Whitenight Guild",
+      "forbidden": [
+        "Midnight Sun Corps",
+        "White Night Gang",
+        "White Night Squad",
+        "White Night Order"
+      ]
+    },
+    {
+      "source": "감정관",
+      "target": "Appraiser",
+      "forbidden": [
+        "Emotion Officer",
+        "Inspector"
+      ]
+    },
+    {
+      "source": "회색 수문장",
+      "target": "Gray Warden",
+      "forbidden": [
+        "Grey Gatekeeper",
+        "Ash Guardian",
+        "Gray Gatekeeper"
+      ]
+    },
+    {
+      "source": "균열",
+      "target": "Rift",
+      "forbidden": [
+        "Gate",
+        "Crack"
+      ]
+    },
+    {
+      "source": "단장",
+      "target": "Guild Master",
+      "forbidden": [
+        "Group Leader",
+        "Commander"
+      ]
+    }
   ],
   "translations": {
     "primaryA": [
-      { "id": 1, "text": "He carved the Soul Mark." },
-      { "id": 2, "text": "The princess never took up the sword." },
-      { "id": 3, "text": "The Imprint began to glow faintly." }
+      {
+        "id": 1,
+        "text": "The sky over Ashfall Zone 7 was ash-gray again today."
+      },
+      {
+        "id": 2,
+        "text": "Ten years have passed since the Rift opened, and here ash falls instead of rain. People did their best to stay away from this land."
+      },
+      {
+        "id": 3,
+        "text": "“Chief Park, you know you can’t touch this with bare hands.”"
+      },
+      {
+        "id": 4,
+        "text": "“Yeah, yeah. What are we going to do about the torn gloves? Let’s get some soup once the appraisal is done.”"
+      },
+      {
+        "id": 5,
+        "text": "Chief Park Chunbok sheepishly smiled and held out the Afterglow Stone. Heat was still rising from the stone, which shimmered blue."
+      },
+      {
+        "id": 6,
+        "text": "Seo-ha lifted the stone with tongs and set it beside the grading chart. This is all an Appraiser at the Rift Authority does: grade the stones and leave the fighting to others. She had done this thirty times a day for three years. Some stones were worth more than a month’s salary, but all that ever stayed in Seo-ha’s hands was ash."
+      },
+      {
+        "id": 7,
+        "text": "“You there. Ungraded.”"
+      },
+      {
+        "id": 8,
+        "text": "A cold voice struck the back of her head. Guild Master Do Miran was standing there. Not a speck of ash marked her white coat, and the sword at her waist gleamed as if it were brand new."
+      },
+      {
+        "id": 9,
+        "text": "“What is an Ungraded doing here?”"
+      },
+      {
+        "id": 10,
+        "text": "“Appraising the Afterglow Stone, Guild Master. I apologize for being Ungraded.”"
+      },
+      {
+        "id": 11,
+        "text": "Seo-ha lowered her head. The back of her neck burned. Three years ago, her Bloomer verdict had been settled in a single line: Ungraded. A name that could be called neither Bloomer nor non-Bloomer."
+      },
+      {
+        "id": 12,
+        "text": "“The Whitenight Guild does not take Ungraded. This is not a request. It is a notice.”"
+      },
+      {
+        "id": 13,
+        "text": "“I never expected anything.”"
+      },
+      {
+        "id": 14,
+        "text": "Seo-ha slowly unclenched the fist she had been holding. These were words she swallowed several times a day."
+      },
+      {
+        "id": 15,
+        "text": "Just then, the ground rumbled."
+      },
+      {
+        "id": 16,
+        "text": "From inside the Rift, a gray giant stepped out. The Gray Warden, the boss that had guarded Ashfall Zone 7 for a long time."
+      },
+      {
+        "id": 17,
+        "text": "“Reform the front line! Raise your Resonance!”"
+      },
+      {
+        "id": 18,
+        "text": "Do Miran drew her sword. The Whitenight members charged, but the Warden swept them aside with one arm. Their shields crumpled like paper, and screams mixed with the clang of metal until her ears went numb."
+      },
+      {
+        "id": 19,
+        "text": "Do Miran’s sword cut into the Warden’s shoulder. Then a counterattack knocked her back, and she rolled across the ground."
+      },
+      {
+        "id": 20,
+        "text": "“The Guild Master is down! Run!”"
+      },
+      {
+        "id": 21,
+        "text": "Chunbok shoved Seo-ha behind a rock, then planted himself in front of her, blocking with his own body."
+      },
+      {
+        "id": 22,
+        "text": "“Chief Park!”"
+      },
+      {
+        "id": 23,
+        "text": "Appraisers do not fight. The rules of the Cheong flashed through her mind, but they were useless now."
+      },
+      {
+        "id": 24,
+        "text": "“What are you doing? You nearly scared the life out of me. Hurry up and run!”"
+      },
+      {
+        "id": 25,
+        "text": "The Warden’s arm came down toward the fallen Do Miran. Seo-ha was not free of fear. Still, her body lunged forward first."
+      },
+      {
+        "id": 26,
+        "text": "The back of her hand burned hot. A blue pattern rose across her skin. It was a shape she had never seen, yet it felt as though it had been there for ages."
+      },
+      {
+        "id": 27,
+        "text": "[Backflow Brand is responding.]"
+      },
+      {
+        "id": 28,
+        "text": "[Resonance cannot be measured.]"
+      },
+      {
+        "id": 29,
+        "text": "“What is this……”"
+      },
+      {
+        "id": 30,
+        "text": "The Warden’s arm lunged at Seo-ha. She struck back and sent it the other way."
+      },
+      {
+        "id": 31,
+        "text": "The impact surged backward and pierced the giant’s chest. The gray Warden shattered without a cry, and blue light was drawn into the Rift."
+      },
+      {
+        "id": 32,
+        "text": "Ash settled slowly. Not a single breath could be heard. The Warden had not been brought down by the Whitenight Guild but by an Ungraded Appraiser."
+      },
+      {
+        "id": 33,
+        "text": "Chunbok ran over and covered the back of Seo-ha’s hand with his sleeve."
+      },
+      {
+        "id": 34,
+        "text": "“I didn’t see a thing. You didn’t either.”"
+      },
+      {
+        "id": 35,
+        "text": "“Chief Park……”"
+      },
+      {
+        "id": 36,
+        "text": "The fallen Do Miran looked up at Seo-ha with dim, unfocused eyes."
+      },
+      {
+        "id": 37,
+        "text": "“You… what is your name?”"
+      },
+      {
+        "id": 38,
+        "text": "“……Kang Seo-ha, Guild Master.”"
+      },
+      {
+        "id": 39,
+        "text": "Do Miran’s eyes closed again. Seo-ha looked down at the back of her hand beneath her sleeve. The pattern flickered like a pulse, and there was no sign that it would stop. Seo-ha pressed her sleeve down tighter."
+      },
+      {
+        "id": 40,
+        "text": "[Backflow Brand is responding.]"
+      }
     ],
     "primaryB": [
-      { "id": 1, "text": "He engraved his Soul Mark." },
-      { "id": 2, "text": "In the end, the princess did not raise her sword." },
-      { "id": 3, "text": "The Imprint started to shimmer faintly." }
+      {
+        "id": 1,
+        "text": "The sky over Ashfall Zone 7 was ash-gray again today."
+      },
+      {
+        "id": 2,
+        "text": "Ten years had passed since the Rift opened, and ash fell here instead of rain. People avoided coming anywhere near this land if they could help it."
+      },
+      {
+        "id": 3,
+        "text": "\"Chief Park, you know you're not supposed to touch that with your bare hands.\""
+      },
+      {
+        "id": 4,
+        "text": "\"I know, I know. What can I do when my gloves ripped? Let's grab some gukbap once the appraisal's done.\""
+      },
+      {
+        "id": 5,
+        "text": "Chief Park Chunbok smiled sheepishly and held out the Afterglow Stone. Heat still radiated from the stone shimmering with blue light."
+      },
+      {
+        "id": 6,
+        "text": "Seo-ha took the stone with tongs and placed it beside the grading chart. This was the entirety of an Appraiser's job at the Rift Authority: grade the stones and leave the fighting to others. Thirty stones a day, for three years now. Sometimes a single stone was worth more than a month's salary, yet ash was all that ever remained on Seo-ha's hands."
+      },
+      {
+        "id": 7,
+        "text": "\"Hey, Ungraded.\""
+      },
+      {
+        "id": 8,
+        "text": "A cold voice struck the back of Seo-ha's head. Do Miran, Guild Master of the Whitenight Guild, was standing there. Not a speck of ash marred the hem of her white coat, and the sword at her waist gleamed like new."
+      },
+      {
+        "id": 9,
+        "text": "\"What is an Ungraded doing here?\""
+      },
+      {
+        "id": 10,
+        "text": "\"Appraising Afterglow Stones, Guild Master. My apologies for being Ungraded.\""
+      },
+      {
+        "id": 11,
+        "text": "Seo-ha bowed his head, the back of his neck burning hot. Three years ago, his blooming evaluation had ended in a single line: Ungraded. A title that could neither be called a Bloomer nor dismissed as not being one."
+      },
+      {
+        "id": 12,
+        "text": "\"The Whitenight Guild does not accept the Ungraded. This is not a request; it is a notice.\""
+      },
+      {
+        "id": 13,
+        "text": "\"I never expected you to.\""
+      },
+      {
+        "id": 14,
+        "text": "Seo-ha slowly uncurled his clenched fist. It was a remark he swallowed down several times a day."
+      },
+      {
+        "id": 15,
+        "text": "Just then, the ground trembled."
+      },
+      {
+        "id": 16,
+        "text": "A gray giant strode out from inside the Rift. The Gray Warden—the boss that had guarded Ashfall Zone 7 for so long."
+      },
+      {
+        "id": 17,
+        "text": "\"Reform ranks! Raise your Resonance!\""
+      },
+      {
+        "id": 18,
+        "text": "Do Miran drew her sword. Members of the Whitenight Guild charged forward, but the Warden swept them aside with a single hand. Shields crumpled like paper, and screams mingled with the clash of steel until it was deafening."
+      },
+      {
+        "id": 19,
+        "text": "Do Miran's blade slashed across the Warden's shoulder, only for a counterblow to send her rolling across the ground."
+      },
+      {
+        "id": 20,
+        "text": "\"The Guild Master is down! Run!\""
+      },
+      {
+        "id": 21,
+        "text": "Chunbok shoved Seo-ha behind a boulder, then stepped in front of him to shield him with his own body."
+      },
+      {
+        "id": 22,
+        "text": "\"Chief Park!\""
+      },
+      {
+        "id": 23,
+        "text": "Appraisers do not fight. The Authority's rule flashed through his mind, though it was completely useless right now."
+      },
+      {
+        "id": 24,
+        "text": "\"What's wrong with you? Nearly gave me a heart attack! Hurry up and run!\""
+      },
+      {
+        "id": 25,
+        "text": "The Warden's arm came crashing down toward the fallen Do Miran. It wasn't that Seo-ha wasn't afraid—yet his body lunged forward before he could think."
+      },
+      {
+        "id": 26,
+        "text": "The back of his hand grew burning hot. A blue crest rose onto his skin. Even though he had never seen the pattern before, it felt as if it had been there all along."
+      },
+      {
+        "id": 27,
+        "text": "[The Backflow Brand is reacting.]"
+      },
+      {
+        "id": 28,
+        "text": "[Resonance cannot be measured.]"
+      },
+      {
+        "id": 29,
+        "text": "\"What is this...?\""
+      },
+      {
+        "id": 30,
+        "text": "The Warden's arm slammed down on Seo-ha, and he met it head-on, sending the force surging back."
+      },
+      {
+        "id": 31,
+        "text": "The impact shot backward and pierced straight through the giant's chest. The Gray Warden shattered without even a scream, and blue light was drawn back into the Rift."
+      },
+      {
+        "id": 32,
+        "text": "Ash settled slowly through the air. Not even the sound of breathing could be heard. It wasn't the Whitenight Guild that had brought down the Warden, but an Ungraded Appraiser."
+      },
+      {
+        "id": 33,
+        "text": "Chunbok ran over and pulled Seo-ha's sleeve down to cover the back of his hand."
+      },
+      {
+        "id": 34,
+        "text": "\"I didn't see nothin'. And you didn't see nothin' either.\""
+      },
+      {
+        "id": 35,
+        "text": "\"Chief Park...\""
+      },
+      {
+        "id": 36,
+        "text": "Lying on the ground, Do Miran looked up at Seo-ha with hazy eyes."
+      },
+      {
+        "id": 37,
+        "text": "\"You... What is your name?\""
+      },
+      {
+        "id": 38,
+        "text": "\"...It's Kang Seo-ha, Guild Master.\""
+      },
+      {
+        "id": 39,
+        "text": "Do Miran's eyes drifted shut again. Seo-ha looked down at the back of his hand beneath his sleeve. The crest pulsed like a heartbeat, showing no sign of stopping. Seo-ha pressed his sleeve down even tighter."
+      },
+      {
+        "id": 40,
+        "text": "[The Backflow Brand is reacting.]"
+      }
     ],
     "baselineA": [
-      { "id": 1, "text": "He carved a Spirit Seal." },
-      { "id": 2, "text": "The princess never took up the sword." },
-      { "id": 3, "text": "The seal began to glow faintly." }
+      {
+        "id": 1,
+        "text": "The sky over Nakjin District No. 7 was ash-gray again today."
+      },
+      {
+        "id": 2,
+        "text": "Ten years since the rift opened, ash falls here instead of rain. People tried their best to stay away from this land."
+      },
+      {
+        "id": 3,
+        "text": "\"Foreman, you know you can't touch this bare-handed, right?\""
+      },
+      {
+        "id": 4,
+        "text": "\"Yeah, I know. Look, my gloves are torn, what am I supposed to do? Once we're done with the appraisal, let's go grab some gukbap.\""
+      },
+      {
+        "id": 5,
+        "text": "Foreman Park Chun-bok gave a sheepish grin and held out a remnant ore. Heat still rose from the stone, which shimmered blue."
+      },
+      {
+        "id": 6,
+        "text": "Seo-ha took the stone with tongs and set it beside the grading chart. That was all a Rift Management Agency appraiser did: grade the stones and leave the fighting to others. Thirty a day, for three years now. Some stones were worth more than a month's salary, yet all that ever ended up in Seo-ha's hands was ash."
+      },
+      {
+        "id": 7,
+        "text": "\"You there. Ungraded.\""
+      },
+      {
+        "id": 8,
+        "text": "A cold voice struck the back of her head. Do Mi-ran, commander of the White Night Squad, stood there. Not a speck of ash clung to the hem of her white coat, and the black sword at her waist gleamed as if new."
+      },
+      {
+        "id": 9,
+        "text": "\"What is an ungraded appraiser doing here?\""
+      },
+      {
+        "id": 10,
+        "text": "\"Appraising remnant ore, Commander. I apologize for being ungraded.\""
+      },
+      {
+        "id": 11,
+        "text": "Seo-ha lowered her head. The back of her neck burned. Three years ago, her Bloom assessment had ended in a single line: Ungraded. A label that could be called neither Bloomer nor non-Bloomer."
+      },
+      {
+        "id": 12,
+        "text": "\"The White Night Squad does not take in the ungraded. This is not a request, but a notice.\""
+      },
+      {
+        "id": 13,
+        "text": "\"I never expected it.\""
+      },
+      {
+        "id": 14,
+        "text": "Seo-ha slowly unclenched the fist she had been holding. It was a word she swallowed several times a day."
+      },
+      {
+        "id": 15,
+        "text": "Just then, the ground rumbled."
+      },
+      {
+        "id": 16,
+        "text": "From deep within the rift, a gray giant stepped out. The Gray Gatekeeper, the boss that had long guarded Nakjin District No. 7."
+      },
+      {
+        "id": 17,
+        "text": "\"Reform the front line! Raise your resonance!\""
+      },
+      {
+        "id": 18,
+        "text": "Do Mi-ran drew her sword. The White Night members charged, but the Gatekeeper swept them aside with one hand. Shields crumpled like sheets of paper, and screams mixed with the shriek of metal until her ears rang."
+      },
+      {
+        "id": 19,
+        "text": "Do Mi-ran's blade cut into the Gatekeeper's shoulder. She was driven back by the counterattack and tumbled across the ground."
+      },
+      {
+        "id": 20,
+        "text": "\"The commander's down! Run!\""
+      },
+      {
+        "id": 21,
+        "text": "Chun-bok shoved Seo-ha behind a boulder, then planted his own body in front of her."
+      },
+      {
+        "id": 22,
+        "text": "\"Foreman!\""
+      },
+      {
+        "id": 23,
+        "text": "Appraisers do not fight. The Agency's rule flashed through her mind, but it was useless now."
+      },
+      {
+        "id": 24,
+        "text": "\"What are you doing? You're going to give me a heart attack! Get moving, quick!\""
+      },
+      {
+        "id": 25,
+        "text": "The Gatekeeper's arm came crashing down over the fallen Do Mi-ran. Seo-ha was not free of fear. Still, her body lunged forward before she could think."
+      },
+      {
+        "id": 26,
+        "text": "The back of her hand burned hot. A blue pattern surfaced across her skin. She had never seen the shape before, yet it felt as if it had been there for a long time."
+      },
+      {
+        "id": 27,
+        "text": "[Reverse Inscription is responding.]"
+      },
+      {
+        "id": 28,
+        "text": "[Resonance cannot be measured.]"
+      },
+      {
+        "id": 29,
+        "text": "\"What is this……?\""
+      },
+      {
+        "id": 30,
+        "text": "The Gatekeeper's arm lunged at Seo-ha. She struck back and returned it."
+      },
+      {
+        "id": 31,
+        "text": "The impact surged back the other way and pierced the giant's chest. The Gray Gatekeeper shattered without even a scream. Blue light was pulled into the rift."
+      },
+      {
+        "id": 32,
+        "text": "Ash settled slowly. Not a single breath could be heard. It was not the White Night Squad but an ungraded appraiser who had brought down the Gatekeeper."
+      },
+      {
+        "id": 33,
+        "text": "Chun-bok ran over and covered the back of Seo-ha's hand with his sleeve."
+      },
+      {
+        "id": 34,
+        "text": "\"I didn't see a thing, got it? You didn't see anything either.\""
+      },
+      {
+        "id": 35,
+        "text": "\"Foreman……\""
+      },
+      {
+        "id": 36,
+        "text": "Do Mi-ran, fallen, looked up at Seo-ha with dimming eyes."
+      },
+      {
+        "id": 37,
+        "text": "\"You……. What is your name?\""
+      },
+      {
+        "id": 38,
+        "text": "\"……Kang Seo-ha, Commander.\""
+      },
+      {
+        "id": 39,
+        "text": "Do Mi-ran's eyes closed again. Seo-ha looked down at the back of her hand beneath the sleeve. The pattern flickered like a pulse, showing no sign of stopping. Seo-ha pressed the sleeve down harder."
+      },
+      {
+        "id": 40,
+        "text": "[Reverse Inscription is responding.]"
+      }
     ],
     "baselineB": [
-      { "id": 1, "text": "He engraved the soul engraving." },
-      { "id": 2, "text": "The princess did not raise her sword in the end." },
-      { "id": 3, "text": "The Seal started to shine faintly." }
+      {
+        "id": 1,
+        "text": "The sky over Fallout Zone 7 was the color of ash again today."
+      },
+      {
+        "id": 2,
+        "text": "Ten years since the Rift tore open, ash fell here instead of rain. People avoided coming anywhere near this land if they could help it."
+      },
+      {
+        "id": 3,
+        "text": "\"Chief, you know you're not supposed to touch that with your bare hands.\""
+      },
+      {
+        "id": 4,
+        "text": "\"I know, I know. My gloves ripped, what am I supposed to do? Once we finish appraising, let's grab some gukbap.\""
+      },
+      {
+        "id": 5,
+        "text": "Chief Park Chun-bok offered an awkward grin as he held out the Afterglow Stone. Heat still radiated from the stone's shimmering blue surface."
+      },
+      {
+        "id": 6,
+        "text": "Seoha took the stone with a pair of tongs and placed it beside the grading chart. This was the entirety of an appraiser's job at the Rift Management Bureau. Grade the stones, leave the fighting to others. Thirty stones a day, for three years running. Sometimes a single stone was worth more than a month's wages, yet all that ever remained in Seoha's hands was ash."
+      },
+      {
+        "id": 7,
+        "text": "\"You there, Unranked.\""
+      },
+      {
+        "id": 8,
+        "text": "A cold voice struck the back of his head. Do Mi-ran, Commander of the White Night Order, stood before him. Not a single speck of ash stained the hem of her white coat, and the sword at her waist gleamed like new."
+      },
+      {
+        "id": 9,
+        "text": "\"What business does an Unranked have here?\""
+      },
+      {
+        "id": 10,
+        "text": "\"Appraising Afterglow Stones, Commander. My apologies for being Unranked.\""
+      },
+      {
+        "id": 11,
+        "text": "Seoha bowed his head. The back of his neck burned. Three years ago, his Awakening evaluation had ended in a single line: Unranked. A title that could neither call him an Awakened nor deny it."
+      },
+      {
+        "id": 12,
+        "text": "\"The White Night Order does not accept the Unranked. This is not a request; it is a notification.\""
+      },
+      {
+        "id": 13,
+        "text": "\"I never expected it to.\""
+      },
+      {
+        "id": 14,
+        "text": "Seoha slowly uncurled his clenched fist. They were words he swallowed several times a day."
+      },
+      {
+        "id": 15,
+        "text": "Just then, the ground trembled."
+      },
+      {
+        "id": 16,
+        "text": "A gray giant strode out from within the Rift. The Gray Gatekeeper—the boss that had guarded Fallout Zone 7 for ages."
+      },
+      {
+        "id": 17,
+        "text": "\"Form ranks! Raise your Resonance!\""
+      },
+      {
+        "id": 18,
+        "text": "Do Mi-ran drew her sword. Members of the White Night Order charged forward, but the Gatekeeper swept them aside with a single hand. Shields crumpled like paper, and screams mingled with the clash of steel until his ears rang."
+      },
+      {
+        "id": 19,
+        "text": "Do Mi-ran's blade slashed across the Gatekeeper's shoulder. Knocked back by the counterattack, she tumbled across the ground."
+      },
+      {
+        "id": 20,
+        "text": "\"The Commander is down! Run!\""
+      },
+      {
+        "id": 21,
+        "text": "Chun-bok shoved Seoha behind a boulder, then stepped in front to shield him with his own body."
+      },
+      {
+        "id": 22,
+        "text": "\"Chief!\""
+      },
+      {
+        "id": 23,
+        "text": "Appraisers do not fight. The Bureau's rule flashed through his mind, though it was useless right now."
+      },
+      {
+        "id": 24,
+        "text": "\"What's gotten into you? You're gonna give me a heart attack! Hurry up and run!\""
+      },
+      {
+        "id": 25,
+        "text": "The Gatekeeper's arm came crashing down toward the fallen Do Mi-ran. It wasn't that Seoha wasn't scared. Even so, his body moved before he could think."
+      },
+      {
+        "id": 26,
+        "text": "The back of his hand grew scalding hot. A blue sigil surfaced onto his skin. Though he had never seen the pattern before, it felt as if it had been there all along."
+      },
+      {
+        "id": 27,
+        "text": "[Backflow Brand is reacting.]"
+      },
+      {
+        "id": 28,
+        "text": "[Resonance cannot be measured.]"
+      },
+      {
+        "id": 29,
+        "text": "\"What is this…….\""
+      },
+      {
+        "id": 30,
+        "text": "The Gatekeeper's arm bore down on Seoha. He met it head-on and sent it surging back."
+      },
+      {
+        "id": 31,
+        "text": "The shockwave tore backward, piercing straight through the giant's chest. The Gray Gatekeeper shattered without a sound. A blue light was drawn back into the Rift."
+      },
+      {
+        "id": 32,
+        "text": "Ash drifted slowly down. Not even the sound of breathing could be heard. The one who had felled the Gatekeeper wasn't the White Night Order—it was an Unranked appraiser."
+      },
+      {
+        "id": 33,
+        "text": "Chun-bok rushed over and covered the back of Seoha's hand with his sleeve."
+      },
+      {
+        "id": 34,
+        "text": "\"I didn't see a damn thing. And neither did you.\""
+      },
+      {
+        "id": 35,
+        "text": "\"Chief…….\""
+      },
+      {
+        "id": 36,
+        "text": "The fallen Do Mi-ran gazed up at Seoha through hazy eyes."
+      },
+      {
+        "id": 37,
+        "text": "\"You……. What is your name?\""
+      },
+      {
+        "id": 38,
+        "text": "\"……It's Kang Seoha, Commander.\""
+      },
+      {
+        "id": 39,
+        "text": "Do Mi-ran's eyes drifted shut once more. Seoha looked down at the back of his hand beneath his sleeve. The sigil pulsed like a heartbeat, showing no sign of stopping. Seoha pressed his sleeve down tighter."
+      },
+      {
+        "id": 40,
+        "text": "[Backflow Brand is reacting.]"
+      }
     ]
   },
-  "modelLabels": { "A": "Claude", "B": "GPT" },
-  "reviewerNames": { "A": "김하늘", "B": "이도윤", "C": "박서연" },
+  "modelLabels": {
+    "A": "Claude Haiku 5.5",
+    "B": "Gemini"
+  },
+  "reviewerNames": {
+    "A": "김하늘",
+    "B": "이도윤",
+    "C": "박서연"
+  },
   "gold": [
     {
-      "id": "g1",
-      "source": "호위기사는 끝내 왕자를 지키지 못했다.",
-      "errorA": "In the end, the prince failed to protect his guard knight.",
-      "errorB": "The prince could not protect the guard knight in the end.",
-      "reference": "In the end, the guard knight failed to protect the prince.",
-      "errorDescription": "행위 주체: 왕자가 아니라 호위기사",
+      "id": "GS-01",
+      "source": "짐승의 발톱이 도미란의 목을 향해 떨어졌다. 맞받아 되돌려 보냈다.",
+      "errorA": "The beast's claws came down toward Do Miran's throat. Do Miran met the blow head-on and sent it right back.",
+      "errorB": "The beast's claws came down toward Do Miran's throat, but she countered and flung the force back.",
+      "reference": "The beast's claws came down toward Do Miran's throat. Seo-ha met the blow head-on and sent it right back.",
+      "errorDescription": "행위 주체: 둘째 문장의 주체는 도미란이 아니라 서하",
       "errorType": "주체 변경",
-      "demoReviewerText": "In the end, the guard knight failed to protect the prince.",
-      "demoVerdict": { "verdict": "교정됨", "reasons": ["행위 주체를 호위기사로 바로잡았다.", "보호 대상이 왕자로 기준 번역과 같다."] }
+      "demoReviewerText": "The beast's claws swung down at Do Miran's throat. Seo-ha stopped the strike and reflected it straight back.",
+      "demoVerdict": {
+        "verdict": "교정됨",
+        "reasons": [
+          "반격의 주체가 도미란에서 서하로 바로잡혔고, 도미란은 공격을 받는 쪽으로 남아 있습니다.",
+          "'reflected'가 받은 힘을 되돌려 보낸다는 의미를 보존합니다."
+        ]
+      }
+    },
+    {
+      "id": "GS-02",
+      "source": "서하가 소매 밑에 감춘 것은 상처가 아니라 푸른 문양이었다.",
+      "errorA": "What Seo-ha hid beneath his sleeve was not a blue mark but a wound.",
+      "errorB": "It was a wound, not a blue mark, that Seo-ha kept hidden under his sleeve.",
+      "reference": "What Seo-ha hid beneath his sleeve was not a wound but a blue mark.",
+      "errorDescription": "부정 관계 반전: 부정 대상은 상처, 긍정 대상은 푸른 문양",
+      "errorType": "부정 반전",
+      "demoReviewerText": "Seo-ha was concealing a blue mark under his sleeve, not a wound.",
+      "demoVerdict": {
+        "verdict": "교정됨",
+        "reasons": [
+          "부정 대상이 상처, 긍정 대상이 푸른 문양으로 원문과 같게 복원되었습니다.",
+          "숨긴 주체도 서하로 유지되었습니다."
+        ]
+      }
     }
   ],
   "reviewers": [
     {
       "label": "A",
       "items": [
-        { "id": 1, "choice": "A", "text": "He carved the Soul Mark." },
-        { "id": 2, "choice": "A", "text": "The princess never took up her sword." },
-        { "id": 3, "choice": "A", "text": "The Imprint began to glow faintly." }
+        {
+          "id": 1,
+          "choice": "B",
+          "text": "The sky over Ashfall Zone 7 was ash-gray again today."
+        },
+        {
+          "id": 2,
+          "choice": "B",
+          "text": "Ten years had passed since the Rift opened, and ash fell here instead of rain. People avoided coming anywhere near this land if they could help it."
+        },
+        {
+          "id": 3,
+          "choice": "B",
+          "text": "\"Chief Park, you know you're not supposed to touch that with your bare hands.\""
+        },
+        {
+          "id": 4,
+          "choice": "B",
+          "text": "\"I know, I know. What am I supposed to do with torn gloves? Let's get some gukbap after the appraisal.\""
+        },
+        {
+          "id": 5,
+          "choice": "B",
+          "text": "Chief Park Chunbok smiled sheepishly and held out the Afterglow Stone. Heat still radiated from the stone shimmering with blue light."
+        },
+        {
+          "id": 6,
+          "choice": "B",
+          "text": "Seo-ha took the stone with tongs and placed it beside the grading chart. This was the entirety of an Appraiser's job at the Rift Authority: grade the stones and leave the fighting to others. Thirty stones a day, for three years now. Sometimes a single stone was worth more than a month's salary, yet ash was all that ever remained on Seo-ha's hands."
+        },
+        {
+          "id": 7,
+          "choice": "B",
+          "text": "\"Hey, Ungraded.\""
+        },
+        {
+          "id": 8,
+          "choice": "B",
+          "text": "A cold voice struck the back of Seo-ha's head. Do Miran, Guild Master of the Whitenight Guild, was standing there. Not a speck of ash marred the hem of her white coat, and the sword at her waist gleamed like new."
+        },
+        {
+          "id": 9,
+          "choice": "B",
+          "text": "\"What is an Ungraded doing here?\""
+        },
+        {
+          "id": 10,
+          "choice": "B",
+          "text": "\"Appraising Afterglow Stones, Guild Master. My apologies for being Ungraded.\""
+        },
+        {
+          "id": 11,
+          "choice": "B",
+          "text": "Seo-ha bowed his head as the back of his neck burned. Three years ago, his blooming evaluation had come down to a single line: Ungraded. Not quite a Bloomer, not quite anything else."
+        },
+        {
+          "id": 12,
+          "choice": "B",
+          "text": "\"The Whitenight Guild does not accept the Ungraded. This is not a request; it is a notice.\""
+        },
+        {
+          "id": 13,
+          "choice": "B",
+          "text": "\"I never expected otherwise.\""
+        },
+        {
+          "id": 14,
+          "choice": "B",
+          "text": "Seo-ha slowly uncurled his clenched fist. It was a remark he swallowed down several times a day."
+        },
+        {
+          "id": 15,
+          "choice": "B",
+          "text": "Just then, the ground trembled."
+        },
+        {
+          "id": 16,
+          "choice": "B",
+          "text": "A gray giant strode out from inside the Rift. The Gray Warden—the boss that had guarded Ashfall Zone 7 for so long."
+        },
+        {
+          "id": 17,
+          "choice": "B",
+          "text": "\"Reform ranks! Raise your Resonance!\""
+        },
+        {
+          "id": 18,
+          "choice": "B",
+          "text": "Do Miran drew her sword. Members of the Whitenight Guild charged forward, but the Warden swept them aside with a single hand. Shields crumpled like paper, and screams mingled with the clash of steel until it was deafening."
+        },
+        {
+          "id": 19,
+          "choice": "B",
+          "text": "Do Miran's blade cut into the Warden's shoulder. The counterblow sent her rolling across the ground."
+        },
+        {
+          "id": 20,
+          "choice": "B",
+          "text": "\"The Guild Master is down! Run!\""
+        },
+        {
+          "id": 21,
+          "choice": "B",
+          "text": "Chunbok shoved Seo-ha behind a boulder, then stepped in front of him to shield him with his own body."
+        },
+        {
+          "id": 22,
+          "choice": "B",
+          "text": "\"Chief Park!\""
+        },
+        {
+          "id": 23,
+          "choice": "B",
+          "text": "Appraisers do not fight. The Authority's rule flashed through his mind, though it was completely useless right now."
+        },
+        {
+          "id": 24,
+          "choice": "B",
+          "text": "\"What're you doin'? You nearly gave me a heart attack! Move it, now!\""
+        },
+        {
+          "id": 25,
+          "choice": "B",
+          "text": "The Warden's arm came crashing down toward the fallen Do Miran. It wasn't that Seo-ha wasn't afraid—yet his body lunged forward before he could think."
+        },
+        {
+          "id": 26,
+          "choice": "B",
+          "text": "The back of his hand grew burning hot. A blue crest rose onto his skin. Even though he had never seen the pattern before, it felt as if it had been there all along."
+        },
+        {
+          "id": 27,
+          "choice": "B",
+          "text": "[The Backflow Brand is reacting.]"
+        },
+        {
+          "id": 28,
+          "choice": "B",
+          "text": "[Resonance cannot be measured.]"
+        },
+        {
+          "id": 29,
+          "choice": "B",
+          "text": "\"What is this...?\""
+        },
+        {
+          "id": 30,
+          "choice": "B",
+          "text": "The Warden's arm slammed down on Seo-ha, and he met it head-on, sending the force surging back."
+        },
+        {
+          "id": 31,
+          "choice": "B",
+          "text": "The impact shot backward and pierced straight through the giant's chest. The Gray Warden shattered without even a scream, and blue light was drawn back into the Rift."
+        },
+        {
+          "id": 32,
+          "choice": "B",
+          "text": "Ash settled slowly through the air. Not even the sound of breathing could be heard. It wasn't the Whitenight Guild that had brought down the Warden, but an Ungraded Appraiser."
+        },
+        {
+          "id": 33,
+          "choice": "B",
+          "text": "Chunbok ran over and pulled Seo-ha's sleeve down to cover the back of his hand."
+        },
+        {
+          "id": 34,
+          "choice": "B",
+          "text": "\"I ain't seen nothin'. And neither have you, got it?\""
+        },
+        {
+          "id": 35,
+          "choice": "B",
+          "text": "\"Chief Park...\""
+        },
+        {
+          "id": 36,
+          "choice": "B",
+          "text": "Lying on the ground, Do Miran looked up at Seo-ha with hazy eyes."
+        },
+        {
+          "id": 37,
+          "choice": "B",
+          "text": "\"You... What is your name?\""
+        },
+        {
+          "id": 38,
+          "choice": "B",
+          "text": "\"...It's Kang Seo-ha, Guild Master.\""
+        },
+        {
+          "id": 39,
+          "choice": "B",
+          "text": "Do Miran's eyes drifted shut again. Seo-ha looked down at the back of his hand beneath his sleeve. The crest pulsed like a heartbeat, showing no sign of stopping. Seo-ha pressed his sleeve down even tighter."
+        },
+        {
+          "id": 40,
+          "choice": "B",
+          "text": "[The Backflow Brand is reacting.]"
+        }
       ]
     },
     {
       "label": "C",
       "items": [
-        { "id": 1, "choice": "B", "text": "He engraved his Soul Mark." },
-        { "id": 2, "choice": "B", "text": "In the end, the princess did not raise her sword." },
-        { "id": 3, "choice": "A", "text": "The Imprint began to glow faintly." }
+        {
+          "id": 1,
+          "choice": "B",
+          "text": "The sky over Ashfall Zone 7 was ash-gray again today."
+        },
+        {
+          "id": 2,
+          "choice": "B",
+          "text": "Ten years had passed since the Rift opened, and ash fell here instead of rain. People avoided coming anywhere near this land if they could help it."
+        },
+        {
+          "id": 3,
+          "choice": "B",
+          "text": "\"Chief Park, you know you're not supposed to touch that with your bare hands.\""
+        },
+        {
+          "id": 4,
+          "choice": "B",
+          "text": "\"I know, I know. What can I do when my gloves ripped? Let's grab some gukbap once the appraisal's done.\""
+        },
+        {
+          "id": 5,
+          "choice": "B",
+          "text": "Chief Park Chunbok smiled sheepishly and held out the Afterglow Stone. Heat still radiated from the stone shimmering with blue light."
+        },
+        {
+          "id": 6,
+          "choice": "B",
+          "text": "Seo-ha took the stone with tongs and placed it beside the grading chart. This was the entirety of an Appraiser's job at the Rift Authority: grade the stones and leave the fighting to others. Thirty stones a day, for three years now. Sometimes a single stone was worth more than a month's salary, yet ash was all that ever remained on Seo-ha's hands."
+        },
+        {
+          "id": 7,
+          "choice": "B",
+          "text": "\"Hey, Ungraded.\""
+        },
+        {
+          "id": 8,
+          "choice": "B",
+          "text": "A cold voice struck the back of Seo-ha's head. Do Miran, Guild Master of the Whitenight Guild, was standing there. Not a speck of ash marred the hem of her white coat, and the sword at her waist gleamed like new."
+        },
+        {
+          "id": 9,
+          "choice": "B",
+          "text": "\"What is an Ungraded doing here?\""
+        },
+        {
+          "id": 10,
+          "choice": "B",
+          "text": "\"Appraising Afterglow Stones, Guild Master. My apologies for being Ungraded.\""
+        },
+        {
+          "id": 11,
+          "choice": "B",
+          "text": "Seo-ha lowered his head; the back of his neck burned. Three years ago, his blooming evaluation had ended in one line: Ungraded. A name that was neither Bloomer nor not."
+        },
+        {
+          "id": 12,
+          "choice": "B",
+          "text": "\"The Whitenight Guild does not accept the Ungraded. This is not a request; it is a notice.\""
+        },
+        {
+          "id": 13,
+          "choice": "B",
+          "text": "\"I never expected you to.\""
+        },
+        {
+          "id": 14,
+          "choice": "B",
+          "text": "Seo-ha slowly uncurled his clenched fist. It was a remark he swallowed down several times a day."
+        },
+        {
+          "id": 15,
+          "choice": "B",
+          "text": "Just then, the ground trembled."
+        },
+        {
+          "id": 16,
+          "choice": "B",
+          "text": "A gray giant strode out from inside the Rift. The Gray Warden—the boss that had guarded Ashfall Zone 7 for so long."
+        },
+        {
+          "id": 17,
+          "choice": "B",
+          "text": "\"Reform ranks! Raise your Resonance!\""
+        },
+        {
+          "id": 18,
+          "choice": "B",
+          "text": "Do Miran drew her sword. Members of the Whitenight Guild charged forward, but the Warden swept them aside with a single hand. Shields crumpled like paper, and screams mingled with the clash of steel until it was deafening."
+        },
+        {
+          "id": 19,
+          "choice": "B",
+          "text": "Do Miran's sword bit into the Warden's shoulder, but the Warden struck back and she went tumbling across the ground."
+        },
+        {
+          "id": 20,
+          "choice": "B",
+          "text": "\"The Guild Master is down! Run!\""
+        },
+        {
+          "id": 21,
+          "choice": "B",
+          "text": "Chunbok shoved Seo-ha behind a boulder, then stepped in front of him to shield him with his own body."
+        },
+        {
+          "id": 22,
+          "choice": "B",
+          "text": "\"Chief Park!\""
+        },
+        {
+          "id": 23,
+          "choice": "B",
+          "text": "Appraisers do not fight. The Authority's rule flashed through his mind, though it was completely useless right now."
+        },
+        {
+          "id": 24,
+          "choice": "B",
+          "text": "\"Have you lost your mind? You'll give me a heart attack! Run, quick!\""
+        },
+        {
+          "id": 25,
+          "choice": "B",
+          "text": "The Warden's arm came crashing down on the fallen Do Miran. Seo-ha was not without fear. Even so, his body moved first."
+        },
+        {
+          "id": 26,
+          "choice": "B",
+          "text": "The back of his hand grew burning hot. A blue crest rose onto his skin. Even though he had never seen the pattern before, it felt as if it had been there all along."
+        },
+        {
+          "id": 27,
+          "choice": "B",
+          "text": "[The Backflow Brand is reacting.]"
+        },
+        {
+          "id": 28,
+          "choice": "B",
+          "text": "[Resonance cannot be measured.]"
+        },
+        {
+          "id": 29,
+          "choice": "B",
+          "text": "\"What is this...?\""
+        },
+        {
+          "id": 30,
+          "choice": "B",
+          "text": "The Warden's arm came down on Seo-ha. He caught the blow head-on and sent it right back."
+        },
+        {
+          "id": 31,
+          "choice": "B",
+          "text": "The impact shot backward and pierced straight through the giant's chest. The Gray Warden shattered without even a scream, and blue light was drawn back into the Rift."
+        },
+        {
+          "id": 32,
+          "choice": "B",
+          "text": "Ash settled slowly through the air. Not even the sound of breathing could be heard. It wasn't the Whitenight Guild that had brought down the Warden, but an Ungraded Appraiser."
+        },
+        {
+          "id": 33,
+          "choice": "B",
+          "text": "Chunbok ran over and pulled Seo-ha's sleeve down to cover the back of his hand."
+        },
+        {
+          "id": 34,
+          "choice": "B",
+          "text": "\"I didn't see nothin'. And you didn't see nothin' either.\""
+        },
+        {
+          "id": 35,
+          "choice": "B",
+          "text": "\"Chief Park...\""
+        },
+        {
+          "id": 36,
+          "choice": "B",
+          "text": "Still on the ground, Do Miran looked up at Seo-ha through clouded eyes."
+        },
+        {
+          "id": 37,
+          "choice": "B",
+          "text": "\"You... What is your name?\""
+        },
+        {
+          "id": 38,
+          "choice": "B",
+          "text": "\"...It's Kang Seo-ha, Guild Master.\""
+        },
+        {
+          "id": 39,
+          "choice": "B",
+          "text": "Do Miran's eyes drifted shut again. Seo-ha looked down at the back of his hand beneath his sleeve. The crest pulsed like a heartbeat, showing no sign of stopping. Seo-ha pressed his sleeve down even tighter."
+        },
+        {
+          "id": 40,
+          "choice": "B",
+          "text": "[The Backflow Brand is reacting.]"
+        }
       ]
     }
   ],
   "events": [
-    { "type": "WORK_CREATED", "at": "2026-11-20T10:00:00+09:00" },
-    { "type": "EPISODE_ADDED", "at": "2026-11-20T10:05:00+09:00", "ep": 1 },
-    { "type": "WORK_ASSIGNED", "at": "2026-11-20T11:00:00+09:00", "count": 3 },
-    { "type": "GUIDELINE_CONFIRMED", "at": "2026-11-21T09:30:00+09:00", "version": 1 },
-    { "type": "TRANSLATION_COMPLETED", "at": "2026-11-21T10:00:00+09:00", "ep": 1 },
-    { "type": "SUBMITTED", "at": "2026-11-22T14:00:00+09:00", "ep": 1, "reviewer": "A", "round": 1 },
-    { "type": "APPROVED", "at": "2026-11-22T16:00:00+09:00", "ep": 1, "reviewer": "A" },
-    { "type": "SUBMITTED", "at": "2026-11-23T11:00:00+09:00", "ep": 1, "reviewer": "C", "round": 1 },
-    { "type": "APPROVED", "at": "2026-11-23T13:00:00+09:00", "ep": 1, "reviewer": "C" }
+    {
+      "type": "WORK_CREATED",
+      "at": "2026-11-26T10:00:00+09:00"
+    },
+    {
+      "type": "EPISODE_ADDED",
+      "at": "2026-11-26T10:05:00+09:00",
+      "ep": 1
+    },
+    {
+      "type": "WORK_ASSIGNED",
+      "at": "2026-11-26T14:00:00+09:00",
+      "count": 3
+    },
+    {
+      "type": "GUIDELINE_CONFIRMED",
+      "at": "2026-11-27T11:00:00+09:00",
+      "version": 1
+    },
+    {
+      "type": "TRANSLATION_COMPLETED",
+      "at": "2026-11-27T15:20:00+09:00",
+      "ep": 1
+    },
+    {
+      "type": "SUBMITTED",
+      "at": "2026-11-28T13:10:00+09:00",
+      "ep": 1,
+      "reviewer": "A",
+      "round": 1
+    },
+    {
+      "type": "SUBMITTED",
+      "at": "2026-11-28T16:40:00+09:00",
+      "ep": 1,
+      "reviewer": "C",
+      "round": 1
+    },
+    {
+      "type": "APPROVED",
+      "at": "2026-11-28T18:05:00+09:00",
+      "ep": 1,
+      "reviewer": "A"
+    },
+    {
+      "type": "APPROVED",
+      "at": "2026-11-28T18:30:00+09:00",
+      "ep": 1,
+      "reviewer": "C"
+    }
   ]
 }

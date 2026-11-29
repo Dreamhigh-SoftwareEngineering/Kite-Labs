@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { RotateCcw } from 'lucide-react'
 import { resetDemo, type Label } from '@/api'
 import { Button } from '@/components/ui/button'
-import { ConfirmDialog, Segmented, Sep } from '@/components/common'
+import { ConfirmDialog, Sep, Tabs } from '@/components/common'
 import Scr03Work from '@/screens/Scr03Work'
 import Scr06Compare from '@/screens/Scr06Compare'
 import Scr08Editor from '@/screens/Scr08Editor'
@@ -41,14 +41,14 @@ export default function App() {
   return (
     <div className="min-h-screen bg-background text-ink">
       <header className="sticky top-0 z-40 border-b bg-card">
-        <div className="mx-auto flex h-12 max-w-[1400px] items-center gap-4 px-6">
-          <span className="font-semibold tracking-tight text-brand">Kite Labs</span>
+        <div className="mx-auto flex h-12 max-w-[1400px] items-center gap-4 px-8">
+          <span className="flex items-center gap-2.5 font-display text-[17px] font-semibold tracking-tight text-ink"><span className="size-[7px] rotate-45 bg-mark" aria-hidden />Kite Labs</span>
           <Sep />
-          <nav aria-label="역할 전환"><Segmented label="역할" options={ROLES} value={role} onChange={pickRole} /></nav>
+          <nav aria-label="역할 전환" className="flex self-stretch"><Tabs label="역할" options={ROLES} value={role} onChange={pickRole} /></nav>
           {role === 'MANAGER' && (
             <>
               <Sep />
-              <nav aria-label="담당자 화면"><Segmented label="담당자 화면" options={MANAGER_SCREENS} value={screen} onChange={setScreen} /></nav>
+              <nav aria-label="담당자 화면" className="flex self-stretch"><Tabs label="담당자 화면" options={MANAGER_SCREENS} value={screen} onChange={setScreen} /></nav>
             </>
           )}
           <Button className="ml-auto" variant="outline" onClick={() => setResetOpen(true)}>

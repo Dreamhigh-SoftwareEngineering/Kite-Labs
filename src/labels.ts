@@ -1,27 +1,24 @@
 // 상태·이벤트 라벨은 이 파일에서만 정의한다 (fs.md 2-3)
-import { CheckCircle2, Circle, Clock, FileCheck2, Lock, PenLine, Send, Undo2, type LucideIcon } from 'lucide-react'
-
 export type TaskStatus = 'NOT_STARTED' | 'DRAFTING' | 'SUBMITTED' | 'APPROVED' | 'REJECTED'
 export type EpisodeStatus = 'IN_REVIEW' | 'APPROVED_ALL' | 'FINALIZED'
 export type WorkStatus = 'IN_PROGRESS' | 'COMPLETED'
 
 export interface StatusMeta {
   label: string
-  cls: string
-  Icon: LucideIcon
+  cls: string // 글자·점 색
 }
 
 export const STATUS: Record<TaskStatus | EpisodeStatus | WorkStatus, StatusMeta> = {
-  NOT_STARTED: { label: '작업 전', cls: 'bg-muted text-ink/70', Icon: Circle },
-  DRAFTING: { label: '작성 중', cls: 'bg-ink/10 text-ink', Icon: PenLine },
-  SUBMITTED: { label: '제출', cls: 'bg-brand/10 text-brand', Icon: Send },
-  APPROVED: { label: '승인', cls: 'bg-ok/10 text-ok', Icon: CheckCircle2 },
-  REJECTED: { label: '반려', cls: 'bg-reject/10 text-reject', Icon: Undo2 },
-  IN_REVIEW: { label: '검수 중', cls: 'bg-brand/10 text-brand', Icon: Clock },
-  APPROVED_ALL: { label: '승인 완료', cls: 'bg-ok/10 text-ok', Icon: FileCheck2 },
-  FINALIZED: { label: '확정', cls: 'bg-ink/10 text-ink', Icon: Lock },
-  IN_PROGRESS: { label: '진행 중', cls: 'bg-brand/10 text-brand', Icon: Clock },
-  COMPLETED: { label: '완료', cls: 'bg-ok/10 text-ok', Icon: CheckCircle2 },
+  NOT_STARTED: { label: '작업 전', cls: 'text-ink/60' },
+  DRAFTING: { label: '작성 중', cls: 'text-ink' },
+  SUBMITTED: { label: '제출', cls: 'text-brand' },
+  APPROVED: { label: '승인', cls: 'text-ok' },
+  REJECTED: { label: '반려', cls: 'text-reject' },
+  IN_REVIEW: { label: '검수 중', cls: 'text-brand' },
+  APPROVED_ALL: { label: '승인 완료', cls: 'text-ok' },
+  FINALIZED: { label: '확정', cls: 'text-ink' },
+  IN_PROGRESS: { label: '진행 중', cls: 'text-brand' },
+  COMPLETED: { label: '완료', cls: 'text-ok' },
 }
 
 export type EventType =

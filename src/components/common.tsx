@@ -6,20 +6,21 @@ import type { Violation } from '@/lib/termCheck'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 
+// 배지 = 색 점 + 글자 (알약 모양 없음)
 export function StatusBadge({ status, prefix }: { status: keyof typeof STATUS; prefix?: string }) {
-  const { label, cls, Icon } = STATUS[status]
+  const { label, cls } = STATUS[status]
   return (
-    <span className={`inline-flex items-center h-5 gap-1 rounded px-1.5 text-xs font-medium whitespace-nowrap ${cls}`}>
-      <Icon className="size-3" aria-hidden />
-      {prefix && `${prefix} · `}
-      {label}
+    <span className="inline-flex items-center gap-1.5 text-xs font-medium whitespace-nowrap">
+      <span className={`size-1.5 shrink-0 rounded-full bg-current ${cls}`} aria-hidden />
+      {prefix && <span className="text-ink">{prefix} ·</span>}
+      <span className={cls}>{label}</span>
     </span>
   )
 }
 
-// 의미색 한 곳 정의: 칩·안내 띠가 같이 쓴다
+// 의미색 한 곳 정의: 안내 띠 배경
 const TONE = {
-  muted: 'border bg-background text-muted-foreground',
+  muted: 'bg-muted text-muted-foreground',
   brand: 'bg-brand/10 text-brand',
   human: 'bg-human/10 text-human',
   ok: 'bg-ok/10 text-ok',
@@ -28,26 +29,37 @@ const TONE = {
 }
 export type Tone = keyof typeof TONE
 
+// 칩 = 색 점 + 글자. muted는 점 없이 회색 글자
+const DOT: Record<Tone, string> = { muted: 'text-muted-foreground', brand: 'text-brand', human: 'text-human', ok: 'text-ok', reject: 'text-reject', verify: 'text-verify' }
 export function Chip({ children, tone = 'muted', className = '' }: { children: ReactNode; tone?: Tone; className?: string }) {
-  return <span className={`inline-flex w-fit items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-semibold whitespace-nowrap [&>svg]:size-3 ${TONE[tone]} ${className}`}>{children}</span>
+  return (
+    <span className={`inline-flex w-fit items-center gap-1.5 text-[11px] font-semibold whitespace-nowrap ${DOT[tone]} ${className}`}>
+      {tone !== 'muted' && <span className="size-1.5 shrink-0 rounded-full bg-current" aria-hidden />}
+      {children}
+    </span>
+  )
 }
 
 export function Notice({ tone, children }: { tone: Exclude<Tone, 'muted' | 'human'>; children: ReactNode }) {
-  return <div role="status" className={`rounded-md border border-current/25 px-4 py-2 ${TONE[tone]}`}>{children}</div>
+  return <div role="status" className={`border-l-2 border-current px-4 py-2 ${TONE[tone]}`}>{children}</div>
 }
 
-// 문장 번호 01, 02 …
+// 문장 번호 01, 02 … (원고 여백 줄 번호)
 export function SegNo({ n, active = false }: { n: number; active?: boolean }) {
-  return <span className={`font-mono text-[11px] font-medium tabular-nums ${active ? 'font-bold text-brand' : 'text-muted-foreground'}`}>{String(n).padStart(2, '0')}</span>
+  return <span className={`text-xs tabular-nums ${active ? 'font-semibold text-ink' : 'text-muted-foreground'}`}>{String(n).padStart(2, '0')}</span>
 }
+
+// 여백 줄 번호 열 48px, 선택된 행 = 왼쪽 2px 오렌지 선 + 옅은 배경
+export const GUTTER = 'w-12 pl-4 pr-0'
+export const rowMark = (on: boolean) => (on ? 'shadow-[inset_2px_0_0_var(--color-mark)] bg-selected' : '')
 
 export const Sep = () => <span className="h-4 w-px shrink-0 bg-border" />
 
 // 화면 상단 작업 바 (헤더 48px 아래 고정, 높이 56px)
 export function ScreenBar({ title, children, actions }: { title: ReactNode; children?: ReactNode; actions?: ReactNode }) {
   return (
-    <div className="sticky top-12 z-30 flex h-14 items-center gap-4 border-b bg-card px-6">
-      <h1 className="shrink-0 font-semibold tracking-tight">{title}</h1>
+    <div className="sticky top-12 z-30 flex h-14 items-center gap-4 border-b bg-card px-8">
+      <h1 className="shrink-0 font-display text-[17px] font-semibold tracking-tight">{title}</h1>
       {children}
       {actions && <div className="ml-auto flex shrink-0 items-center gap-2">{actions}</div>}
     </div>
@@ -65,10 +77,10 @@ export function PaneHead({ icon: Icon, children, right, className = '' }: { icon
   )
 }
 
-// 흰 표면 + 1px 테두리 패널
+// 카드 없이 머리글 + 내용 (행 사이 가로줄만)
 export function Panel({ icon, title, right, children, className = '' }: { icon?: LucideIcon; title: ReactNode; right?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section className={`overflow-hidden rounded-md border bg-card ${className}`}>
+    <section className={`-mx-4 border-b ${className}`}>
       <PaneHead icon={icon} right={right}><h2>{title}</h2></PaneHead>
       {children}
     </section>
@@ -79,15 +91,15 @@ export function Panel({ icon, title, right, children, className = '' }: { icon?:
 export function Rail({ icon, title, children }: { icon?: LucideIcon; title: ReactNode; children: ReactNode }) {
   return (
     <aside className="sticky top-26 col-span-3 flex max-h-[calc(100vh-6.5rem)] flex-col self-start border-l bg-card">
-      <PaneHead icon={icon}>{title}</PaneHead>
-      <div className="flex-1 space-y-4 overflow-y-auto p-3">{children}</div>
+      <PaneHead icon={icon} className="pr-8">{title}</PaneHead>
+      <div className="flex-1 space-y-4 overflow-y-auto py-3 pr-8 pl-4">{children}</div>
     </aside>
   )
 }
 
 export function RailSection({ icon: Icon, title, right, id, children }: { icon?: LucideIcon; title: ReactNode; right?: ReactNode; id?: string; children: ReactNode }) {
   return (
-    <section id={id} className="rounded-md border bg-background p-3">
+    <section id={id} className="border-b pb-4 last:border-0">
       <h3 className="mb-2 flex items-center gap-2 text-[13px] font-semibold">
         {Icon && <Icon className="size-4 text-muted-foreground" aria-hidden />}
         {title}
@@ -98,15 +110,15 @@ export function RailSection({ icon: Icon, title, right, id, children }: { icon?:
   )
 }
 
-// 붙은 선택 버튼 묶음 (번역안 A/B, 역할 전환 등)
-export function Segmented<T extends string>({ label, options, value, onChange, size = 'sm', disabled = false }: {
-  label: string; options: { id: T; label: ReactNode }[]; value: T; onChange: (v: T) => void; size?: 'xs' | 'sm'; disabled?: boolean
+// 밑줄형 탭 (역할·화면 전환): 상단 바 높이를 채운다
+export function Tabs<T extends string>({ label, options, value, onChange }: {
+  label: string; options: { id: T; label: ReactNode }[]; value: T; onChange: (v: T) => void
 }) {
   return (
-    <div role="group" aria-label={label} className="inline-flex rounded border bg-background p-0.5">
+    <div role="group" aria-label={label} className="flex self-stretch">
       {options.map((o) => (
-        <button key={o.id} type="button" disabled={disabled} aria-pressed={value === o.id} onClick={() => onChange(o.id)}
-          className={`rounded ${size === 'xs' ? 'px-2 py-0.5 text-[11px]' : 'px-3 py-1 text-sm'} ${value === o.id ? 'bg-brand font-semibold text-white' : 'font-medium text-muted-foreground hover:text-ink'} disabled:opacity-60`}>
+        <button key={o.id} type="button" aria-pressed={value === o.id} onClick={() => onChange(o.id)}
+          className={`border-b-2 px-3 text-sm ${value === o.id ? 'border-mark font-semibold text-ink' : 'border-transparent font-medium text-muted-foreground hover:text-ink'}`}>
           {o.label}
         </button>
       ))}
@@ -114,17 +126,33 @@ export function Segmented<T extends string>({ label, options, value, onChange, s
   )
 }
 
-// 필터 토글 (누르면 주색 채움)
+// 문장별 번역안 A/B: 선택 = 남색 글자 + 밑줄, 비선택 = 회색 글자
+export function Segmented<T extends string>({ label, options, value, onChange, disabled = false }: {
+  label: string; options: { id: T; label: ReactNode }[]; value: T; onChange: (v: T) => void; disabled?: boolean
+}) {
+  return (
+    <div role="group" aria-label={label} className="inline-flex gap-1">
+      {options.map((o) => (
+        <button key={o.id} type="button" disabled={disabled} aria-pressed={value === o.id} onClick={() => onChange(o.id)}
+          className={`h-6 min-w-5 px-1 text-xs ${value === o.id ? 'font-semibold text-brand underline decoration-2 underline-offset-4' : 'font-medium text-muted-foreground hover:text-ink'} disabled:opacity-60`}>
+          {o.label}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+// 필터 토글 (테두리형, 누르면 진한 테두리)
 export function ToggleChip({ pressed, onClick, children }: { pressed: boolean; onClick: () => void; children: ReactNode }) {
   return (
     <button type="button" aria-pressed={pressed} onClick={onClick}
-      className={`inline-flex h-7 items-center gap-1 rounded border px-2.5 text-xs font-medium ${pressed ? 'border-brand bg-brand text-white' : 'bg-card text-muted-foreground hover:text-ink'}`}>
+      className={`inline-flex h-8 items-center gap-1 rounded-sm border px-2.5 text-xs ${pressed ? 'border-ink font-semibold text-ink' : 'bg-card font-medium text-muted-foreground hover:text-ink'}`}>
       {children}
     </button>
   )
 }
 
-// 단어 차이: 삭제 = 빨강 취소선, 추가 = 초록 배경
+// 단어 차이 (교정 부호): 삭제 = 가는 빨간 취소선, 추가 = 청록 밑줄, 배경 없음
 export function WordDiff({ from, to }: { from: string; to: string }) {
   return (
     <span className="font-tgt">
@@ -132,8 +160,8 @@ export function WordDiff({ from, to }: { from: string; to: string }) {
         <span key={i}>
           {i > 0 && ' '}
           {p.op === 'eq' ? p.text : p.op === 'del'
-            ? <del className="rounded-sm bg-reject/10 px-0.5 text-reject decoration-reject">{p.text}</del>
-            : <ins className="rounded-sm bg-ok/10 px-0.5 text-ok no-underline">{p.text}</ins>}
+            ? <del className="text-ink/55 decoration-reject decoration-1">{p.text}</del>
+            : <ins className="text-human decoration-human decoration-1 underline-offset-3">{p.text}</ins>}
         </span>
       ))}
     </span>
@@ -161,9 +189,9 @@ export function HighlightedText({ text, violations }: { text: string; violations
     <span className="font-tgt">
       {parts}
       {missing.length > 0 && (
-        <span className="ml-1 cursor-help rounded bg-verify/15 px-1 text-xs font-sans font-semibold text-verify"
+        <span className="ml-1 inline-flex cursor-help items-center gap-1 font-sans text-xs font-semibold text-verify"
           title={missing.map((m) => `'${m.term}' → ${m.target} 누락`).join('\n')}>
-          누락 {missing.length}
+          <span className="size-1.5 rounded-full bg-current" aria-hidden />누락 {missing.length}
         </span>
       )}
     </span>

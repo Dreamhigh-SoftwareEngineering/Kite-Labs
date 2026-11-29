@@ -2,7 +2,7 @@ import { Fragment, useState } from 'react'
 import { Check, ClipboardCheck, Diff, History, Undo2 } from 'lucide-react'
 import { confirmGold, decide, modelLabel, useManagerReview, workInfo, type Label } from '@/api'
 import { fmtTime } from '@/labels'
-import { attempt, Chip, ConfirmDialog, ErrorText, Panel, Rail, RailSection, ScreenBar, SegNo, Sep, StatusBadge, ToggleChip, WordDiff } from '@/components/common'
+import { attempt, Chip, ConfirmDialog, ErrorText, GUTTER, Panel, Rail, RailSection, ScreenBar, SegNo, Sep, StatusBadge, ToggleChip, WordDiff } from '@/components/common'
 import { Button } from '@/components/ui/button'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Textarea } from '@/components/ui/textarea'
@@ -34,10 +34,10 @@ export default function Scr09Review({ initialLabel = 'B' }: { initialLabel?: Lab
   return (
     <div>
       <ScreenBar title={`${workInfo.title} · ${workInfo.episodeNo}화 · 제출본 검토`}>
-        <div role="group" aria-label="검수자" className="flex gap-1">
+        <div role="group" aria-label="검수자" className="flex self-stretch">
           {v.reviewers.map((r) => (
             <button key={r.label} onClick={() => { setLabel(r.label); setOpenGold(null); setError(null) }} aria-pressed={label === r.label}
-              className={`rounded-md border p-1 ${label === r.label ? 'border-brand bg-brand/5' : 'border-transparent hover:bg-background'}`}>
+              className={`border-b-2 px-3 ${label === r.label ? 'border-mark' : 'border-transparent hover:bg-muted'}`}>
               <StatusBadge status={r.status} prefix={`검수자 ${r.label} · ${r.name}`} />
             </button>
           ))}
@@ -45,12 +45,12 @@ export default function Scr09Review({ initialLabel = 'B' }: { initialLabel?: Lab
       </ScreenBar>
 
       {!sub ? (
-        <div className="p-6"><p className="rounded-md border bg-card p-8 text-center text-muted-foreground">검수자 {label}의 제출본이 아직 없습니다.</p></div>
+        <div className="px-8 py-6"><p className="border-y p-8 text-center text-muted-foreground">검수자 {label}의 제출본이 아직 없습니다.</p></div>
       ) : (
         <div className="grid grid-cols-12">
-          <div className="col-span-9 space-y-4 p-6">
+          <div className="col-span-9 space-y-4 px-8 py-6">
             {/* 요약 줄 */}
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-md border bg-card px-4 py-2 text-xs">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b pb-3 text-xs">
               <Chip>제출본 {sub.no}</Chip>
               <span className="text-muted-foreground">{fmtTime(sub.at)}</span>
               <Chip>기준 v{workInfo.guidelineVersion}</Chip>
@@ -72,24 +72,27 @@ export default function Scr09Review({ initialLabel = 'B' }: { initialLabel?: Lab
             }>
               <Table className="table-fixed">
                 <TableHeader>
-                  <TableRow><TableHead className="w-20">순번</TableHead><TableHead>원문</TableHead><TableHead>AI 원안</TableHead><TableHead>제출본</TableHead></TableRow>
+                  <TableRow>
+                    <TableHead className={GUTTER}>순번</TableHead><TableHead>원문</TableHead>
+                    <TableHead>AI 원안 <span className="font-normal">· 번역안 A {modelLabel('A')} / B {modelLabel('B')}</span></TableHead>
+                    <TableHead>제출본</TableHead>
+                  </TableRow>
                 </TableHeader>
                 <TableBody>
                   {rows.map((r) => (
                     <Fragment key={r.key}>
-                      <TableRow>
+                      <TableRow className={r.changed ? 'shadow-[inset_2px_0_0_var(--color-human)]' : ''}>
+                        <TableCell className={GUTTER}><SegNo n={r.no} /></TableCell>
                         <TableCell className="space-y-1">
-                          <SegNo n={r.no} />
                           {r.gold && (
                             <button className="block" onClick={() => setOpenGold(openGold === r.key ? null : r.key)} aria-expanded={openGold === r.key}>
                               <Chip tone="verify">검증 문장</Chip>
                             </button>
                           )}
+                          <p className="font-src">{r.source}</p>
                         </TableCell>
-                        <TableCell className="font-src">{r.source}</TableCell>
-                        <TableCell className="space-y-1">
-                          <Chip tone="brand">번역안 {r.choice} · {modelLabel(r.choice)}</Chip>
-                          <p className="font-tgt">{r.aiText}</p>
+                        <TableCell>
+                          <p className="font-tgt"><span className="mr-2 font-sans text-xs font-semibold text-muted-foreground" title={`번역안 ${r.choice}`}>{r.choice}</span>{r.aiText}</p>
                         </TableCell>
                         <TableCell className="space-y-1">
                           {(r.changed || r.violations.length > 0) && (
@@ -138,11 +141,11 @@ export default function Scr09Review({ initialLabel = 'B' }: { initialLabel?: Lab
               {v.status === 'SUBMITTED' ? (
                 <div className="space-y-2">
                   <label htmlFor="reason" className="text-xs font-medium">반려 사유</label>
-                  <Textarea id="reason" value={reason} maxLength={500} onChange={(e) => setReason(e.target.value)} placeholder="반려할 때만 입력 (5–500자)" className="bg-card" />
+                  <Textarea id="reason" value={reason} maxLength={500} onChange={(e) => setReason(e.target.value)} placeholder="반려할 때만 입력 (5–500자)" />
                   <p className="text-right text-[11px] text-muted-foreground tabular-nums">{reasonLen} / 500</p>
                   <div className="grid grid-cols-2 gap-2">
-                    <Button variant="outline" className="border-reject/40 text-reject hover:text-reject" disabled={reasonLen < 5} onClick={() => setDialog('REJECTED')}><Undo2 />반려</Button>
-                    <Button className="bg-ok hover:bg-ok/90" onClick={() => setDialog('APPROVED')}><Check />승인</Button>
+                    <Button variant="outline" className="text-reject hover:text-reject" disabled={reasonLen < 5} onClick={() => setDialog('REJECTED')}><Undo2 />반려</Button>
+                    <Button onClick={() => setDialog('APPROVED')}><Check />승인</Button>
                   </div>
                 </div>
               ) : v.lastDecision ? (
@@ -155,9 +158,9 @@ export default function Scr09Review({ initialLabel = 'B' }: { initialLabel?: Lab
 
             <RailSection icon={History} title="이전 반려 사유">
               {v.rejections.length === 0 ? <p className="text-xs text-muted-foreground">없음</p> : (
-                <ul className="space-y-2">
+                <ul className="divide-y border-y">
                   {v.rejections.map((d) => (
-                    <li key={d.at} className="rounded border bg-card p-2 text-xs">
+                    <li key={d.at} className="py-2 text-xs">
                       <div className="mb-1 text-[11px] text-muted-foreground">제출본 {d.no} · {fmtTime(d.at)}</div>
                       {d.reason}
                     </li>

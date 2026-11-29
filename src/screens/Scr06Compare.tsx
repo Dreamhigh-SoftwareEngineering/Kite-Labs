@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Bookmark, ChartColumn, Columns3 } from 'lucide-react'
 import { getComparison, getGlossary, modelLabel, useEpisodeStatus, useReviewerStatuses, workInfo, type Label } from '@/api'
 import { checkSentence, termStats, type Violation } from '@/lib/termCheck'
-import { Chip, HighlightedText, Panel, ScreenBar, SegNo, StatusBadge, ToggleChip } from '@/components/common'
+import { Chip, GUTTER, HighlightedText, Panel, ScreenBar, SegNo, StatusBadge, ToggleChip } from '@/components/common'
 import { Button } from '@/components/ui/button'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 
@@ -49,10 +49,25 @@ export default function Scr06Compare({ onReview }: { onReview: (l: Label) => voi
         <StatusBadge status={status} />
       </ScreenBar>
 
-      <div className="space-y-4 p-6">
-        {/* 비교 요약 카드 */}
+      <div className="space-y-4 px-8 py-6">
+        {/* 큰 숫자: 용어집 적용(번역안) vs 미적용(비교용) 위반 범위 */}
+        <div className="flex gap-12 pt-2">
+          {([['용어집 적용', false, 'text-ok'], ['용어집 미적용', true, 'text-reject']] as const).map(([t, b, cls]) => {
+            const totals = COLS.filter((c) => c.baseline === b).map((c) => count(c.key, 'MISSING') + count(c.key, 'FORBIDDEN'))
+            const lo = Math.min(...totals)
+            const hi = Math.max(...totals)
+            return (
+              <div key={t}>
+                <div className="text-xs text-muted-foreground">{t}</div>
+                <div className={`text-2xl font-semibold tabular-nums ${cls}`}>{lo === hi ? lo : `${lo}~${hi}`}건</div>
+              </div>
+            )
+          })}
+        </div>
+
+        {/* 비교 요약 */}
         <Panel icon={ChartColumn} title="비교 요약">
-          <Table>
+          <Table className="max-w-[720px]">
             <TableHeader>
               <TableRow><TableHead>번역</TableHead><TableHead>기준 버전</TableHead><TableHead>누락</TableHead><TableHead>금지 표현</TableHead><TableHead>합계</TableHead></TableRow>
             </TableHeader>
@@ -84,15 +99,15 @@ export default function Scr06Compare({ onReview }: { onReview: (l: Label) => voi
               {glossary.map((g) => (
                 <TableRow key={g.source}>
                   <TableCell className="font-src">{g.source}</TableCell>
-                  <TableCell className="font-mono text-xs">{g.target}</TableCell>
+                  <TableCell className="font-tgt">{g.target}</TableCell>
                   <TableCell className="tabular-nums">{stats.primaryA[g.source].appear}</TableCell>
                   {COLS.map((c) => {
                     const s = stats[c.key][g.source]
                     return (
                       <TableCell key={c.key} className="text-xs tabular-nums">
-                        <div className="text-ok">{g.target} {s.used}</div>
+                        <div>{g.target} {s.used}</div>
                         {Object.entries(s.forbidden).map(([e, n]) => <div key={e} className="text-reject">{e} {n}</div>)}
-                        {s.missing > 0 && <div className="text-verify">누락 {s.missing}</div>}
+                        {s.missing > 0 && <div className="text-reject">누락 {s.missing}</div>}
                       </TableCell>
                     )
                   })}
@@ -111,12 +126,12 @@ export default function Scr06Compare({ onReview }: { onReview: (l: Label) => voi
         }>
           <Table className="table-fixed">
             <TableHeader>
-              <TableRow><TableHead className="w-16">번호</TableHead><TableHead>원문</TableHead>{cols.map((c) => <TableHead key={c.key}>{c.name}</TableHead>)}</TableRow>
+              <TableRow><TableHead className={GUTTER}>번호</TableHead><TableHead>원문</TableHead>{cols.map((c) => <TableHead key={c.key}>{c.name}</TableHead>)}</TableRow>
             </TableHeader>
             <TableBody>
               {shownRows.map(({ r, v }) => (
                 <TableRow key={r.segId}>
-                  <TableCell><SegNo n={r.no} /></TableCell>
+                  <TableCell className={GUTTER}><SegNo n={r.no} /></TableCell>
                   <TableCell className="font-src">{r.source}</TableCell>
                   {cols.map((c) => <TableCell key={c.key}><HighlightedText text={r[c.key]} violations={v[c.key]} /></TableCell>)}
                 </TableRow>

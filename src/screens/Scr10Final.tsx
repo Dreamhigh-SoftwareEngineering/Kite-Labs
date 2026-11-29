@@ -3,7 +3,7 @@ import { Check, Columns3, FileCheck2, Lock, Pencil } from 'lucide-react'
 import { finalize, reviewerName, useFinalBoard, workInfo, type FinalLine, type FinalSource, type Label } from '@/api'
 import { fmtTime } from '@/labels'
 import { isDisagree, normalize } from '@/lib/diff'
-import { attempt, Chip, ConfirmDialog, ErrorText, Notice, Panel, ScreenBar, SegNo, Sep, StatusBadge, ToggleChip, WordDiff } from '@/components/common'
+import { attempt, Chip, ConfirmDialog, ErrorText, GUTTER, Notice, Panel, ScreenBar, SegNo, Sep, StatusBadge, ToggleChip, WordDiff } from '@/components/common'
 import { Button } from '@/components/ui/button'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Textarea } from '@/components/ui/textarea'
@@ -34,16 +34,16 @@ export default function Scr10Final() {
           <StatusBadge status="FINALIZED" />
           <span className="text-xs text-muted-foreground">{fmtTime(f.at)} · 기준 제출본: 검수자 {f.base}</span>
         </ScreenBar>
-        <div className="p-6">
+        <div className="px-8 py-6">
           <Panel icon={FileCheck2} title={`최종본 (${f.lines.length}문장)`}>
             <Table className="table-fixed">
               <TableHeader>
-                <TableRow><TableHead className="w-16">번호</TableHead><TableHead>원문</TableHead><TableHead>최종 번역</TableHead><TableHead className="w-48">출처</TableHead></TableRow>
+                <TableRow><TableHead className={GUTTER}>번호</TableHead><TableHead>원문</TableHead><TableHead>최종 번역</TableHead><TableHead className="w-48">출처</TableHead></TableRow>
               </TableHeader>
               <TableBody>
                 {f.lines.map((l, i) => (
                   <TableRow key={l.segId}>
-                    <TableCell><SegNo n={i + 1} /></TableCell>
+                    <TableCell className={GUTTER}><SegNo n={i + 1} /></TableCell>
                     <TableCell className="font-src">{b.rows[i].source}</TableCell>
                     <TableCell className="font-tgt">{l.text}</TableCell>
                     <TableCell>
@@ -106,15 +106,15 @@ export default function Scr10Final() {
         </span>
       </ScreenBar>
 
-      <div className="space-y-4 p-6">
+      <div className="space-y-4 px-8 py-6">
         {!ready && <Notice tone="verify">모든 검수자가 승인해야 확정할 수 있습니다 (승인 {b.approvedCount}/3)</Notice>}
 
         <fieldset disabled={!ready} className="space-y-4 disabled:opacity-50">
-          <div className="flex flex-wrap items-center gap-4 rounded-md border bg-card px-4 py-2 text-xs">
+          <div className="flex flex-wrap items-center gap-4 border-b pb-3 text-xs">
             <span className="font-semibold">기준 제출본</span>
             {b.approved.map((a) => (
-              <label key={a.label} className={`flex items-center gap-2 rounded border px-2 py-1 ${base === a.label ? 'border-brand bg-brand/5 text-brand' : 'border-transparent'}`}>
-                <input type="radio" name="base" checked={base === a.label} disabled={!a.subNo} onChange={() => changeBase(a.label)} className="accent-brand" />
+              <label key={a.label} className={`flex items-center gap-2 ${base === a.label ? 'font-semibold text-ink' : 'text-muted-foreground'}`}>
+                <input type="radio" name="base" checked={base === a.label} disabled={!a.subNo} onChange={() => changeBase(a.label)} className="accent-ink" />
                 검수자 {a.label} · {reviewerName(a.label)} · 제출본 {a.subNo ?? '-'}
               </label>
             ))}
@@ -128,7 +128,7 @@ export default function Scr10Final() {
             <Table className="table-fixed">
               <TableHeader>
                 <TableRow>
-                  <TableHead className="w-20">번호</TableHead><TableHead>원문</TableHead>
+                  <TableHead className={GUTTER}>번호</TableHead><TableHead>원문</TableHead>
                   {b.approved.map((a) => <TableHead key={a.label}>검수자 {a.label}</TableHead>)}
                   <TableHead>최종</TableHead>
                 </TableRow>
@@ -136,22 +136,32 @@ export default function Scr10Final() {
               <TableBody>
                 {shown.map((r) => {
                   const pick = picks[r.segId]
+                  const tone = r.disagree ? '' : 'text-dim'
+                  // 최종 열: 직접 수정했거나 기준과 다른 검수자 것을 채택한 행만 본문색
+                  const finalTone = pick.source === 'MANAGER' || pick.source !== base ? '' : 'text-dim'
                   return (
-                    <TableRow key={r.segId}>
+                    <TableRow key={r.segId} className="group">
+                      <TableCell className={GUTTER}><SegNo n={r.no} /></TableCell>
                       <TableCell className="space-y-1">
-                        <SegNo n={r.no} />
-                        {r.disagree && <Chip tone="verify" className="block">불일치</Chip>}
+                        {r.disagree && <Chip tone="verify">불일치</Chip>}
+                        <p className="font-src">{r.source}</p>
                       </TableCell>
-                      <TableCell className="font-src">{r.source}</TableCell>
                       {b.approved.map((a) => {
                         const t = r.texts[a.label]
                         const chosen = pick.source === a.label
+                        // 단어 차이는 '불일치 문장만' 필터를 켰을 때나 행에 마우스를 올렸을 때만 보인다
+                        const diff = a.label !== base && normalize(t) !== normalize(r.texts[base])
                         return (
-                          <TableCell key={a.label} className="px-2">
+                          <TableCell key={a.label} className={`px-2 ${tone}`}>
                             <button onClick={() => adopt(r.segId, a.label, t)} aria-pressed={chosen}
-                              className={`relative w-full rounded-md border p-2 pr-6 text-left ${chosen ? 'border-brand bg-brand/5' : 'border-transparent hover:border-border hover:bg-card'}`}>
-                              {chosen && <Check className="absolute top-2 right-2 size-4 text-brand" aria-label="채택됨" />}
-                              {a.label !== base && normalize(t) !== normalize(r.texts[base]) ? <WordDiff from={r.texts[base]} to={t} /> : <span className="font-tgt">{t}</span>}
+                              className={`relative w-full rounded-sm p-2 pr-6 text-left ${chosen ? 'bg-picked' : 'hover:bg-muted'}`}>
+                              {chosen && <Check className="absolute top-2.5 right-2 size-3.5 text-brand" aria-label="채택됨" />}
+                              {diff ? (
+                                <>
+                                  <span className={filter === 'disagree' ? '' : 'hidden group-hover:inline'}><WordDiff from={r.texts[base]} to={t} /></span>
+                                  <span className={`font-tgt ${filter === 'disagree' ? 'hidden' : 'group-hover:hidden'}`}>{t}</span>
+                                </>
+                              ) : <span className="font-tgt">{t}</span>}
                             </button>
                           </TableCell>
                         )
@@ -159,7 +169,7 @@ export default function Scr10Final() {
                       <TableCell>
                         {editing === r.segId ? (
                           <div className="space-y-2">
-                            <Textarea value={draft} maxLength={2000} onChange={(e) => setDraft(e.target.value)} className="field-sizing-content min-h-0 resize-none bg-card font-tgt focus-visible:border-brand focus-visible:ring-brand/15" aria-label={`${r.no}번 최종 문장`} />
+                            <Textarea value={draft} maxLength={2000} onChange={(e) => setDraft(e.target.value)} className="field-sizing-content min-h-0 resize-none font-tgt focus-visible:border-ink focus-visible:ring-0" aria-label={`${r.no}번 최종 문장`} />
                             <div className="flex gap-1">
                               <Button size="xs" onClick={() => saveEdit(r.segId)}>저장</Button>
                               <Button size="xs" variant="outline" onClick={() => setEditing(null)}>취소</Button>
@@ -167,10 +177,10 @@ export default function Scr10Final() {
                           </div>
                         ) : (
                           <div className="space-y-1">
-                            <p className="font-tgt">{pick.text}</p>
+                            <p className={`font-tgt ${finalTone}`}>{pick.text}</p>
                             <div className="flex items-center gap-1">
                               <Chip tone={pick.source === 'MANAGER' ? 'human' : 'brand'}>{sourceLabel(pick.source)}</Chip>
-                              <Button size="xs" variant="ghost" onClick={() => { setEditing(r.segId); setDraft(pick.text) }}><Pencil /> 직접 수정</Button>
+                              <Button size="xs" variant="outline" onClick={() => { setEditing(r.segId); setDraft(pick.text) }}><Pencil /> 직접 수정</Button>
                             </div>
                           </div>
                         )}
