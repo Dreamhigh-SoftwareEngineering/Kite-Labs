@@ -114,8 +114,16 @@ class TermIn(BaseModel):
     forbidden: list[str] = Field(default_factory=list, max_length=10)
 
 
+class PersonaIn(BaseModel):
+    name: str = Field(max_length=50)
+    voice: str = Field(max_length=300)
+
+
 class DraftIn(BaseModel):
     terms: list[TermIn]
+    # 문체 지침 (발표 피드백 반영): 보내지 않으면 기존 값을 유지한다
+    style_note: str | None = Field(default=None, max_length=1000)
+    personas: list[PersonaIn] | None = Field(default=None, max_length=20)
 
 
 def _manager_work(db, user, work_id: int) -> Work:
@@ -130,7 +138,9 @@ def get_draft(work_id: int, user: CurrentUser, db: DB):
     draft = db.get(GuidelineDraft, work.id)
     gv = latest_guideline(db, work.id)
     return {"content": draft.content if draft else EMPTY_GUIDELINE, "updated_at": draft.updated_at if draft else None,
-            "latest_version_no": gv.version_no if gv else None, "confirmed_at": gv.confirmed_at if gv else None}
+            "latest_version_no": gv.version_no if gv else None, "confirmed_at": gv.confirmed_at if gv else None,
+            # 의뢰자가 등록한 작품 소개·자료: 문체 지침을 쓸 때 참고
+            "work": {"description": work.description, "materials": work.materials}}
 
 
 def _clean_terms(terms: list[TermIn]) -> list[dict]:
@@ -148,19 +158,29 @@ def _clean_terms(terms: list[TermIn]) -> list[dict]:
 def save_draft(work_id: int, body: DraftIn, user: CurrentUser, db: DB):
     work = _manager_work(db, user, work_id)
     draft = db.get(GuidelineDraft, work.id) or GuidelineDraft(work_id=work.id, content=EMPTY_GUIDELINE)
-    draft.content = {**draft.content, "terms": _clean_terms(body.terms)}
+    content = {**draft.content, "terms": _clean_terms(body.terms)}
+    if body.style_note is not None:
+        content["style_note"] = body.style_note.strip()
+    if body.personas is not None:  # 이름·말투가 모두 빈 줄은 버린다
+        content["personas"] = [{"name": x.name.strip(), "voice": x.voice.strip()} for x in body.personas if x.name.strip() or x.voice.strip()]
+    draft.content = content
     draft.updated_at = now()
     db.add(draft)
     db.commit()
     return {"updated_at": draft.updated_at}
 
 
-def _summary(prev: list[dict], cur: list[dict]) -> dict:
-    """고정 키로 짝을 지어 추가·수정·삭제 수 (F-04 처리 5)."""
-    p = {t["key"]: t for t in prev}
-    c = {t["key"]: t for t in cur}
+def _style(content: dict) -> tuple:
+    return content.get("style_note", ""), content.get("personas", [])
+
+
+def _summary(prev: dict, cur: dict) -> dict:
+    """용어는 고정 키로 짝을 지어 추가·수정·삭제 수 (F-04 처리 5). 문체 지침은 바뀌었는지만 기록."""
+    p = {t["key"]: t for t in prev.get("terms", [])}
+    c = {t["key"]: t for t in cur.get("terms", [])}
     return {"added": len(c.keys() - p.keys()), "deleted": len(p.keys() - c.keys()),
-            "modified": sum(1 for k in c.keys() & p.keys() if c[k] != p[k])}
+            "modified": sum(1 for k in c.keys() & p.keys() if c[k] != p[k]),
+            "style_changed": _style(prev) != _style(cur)}
 
 
 @router.post("/{work_id}/guideline/versions", status_code=201)
@@ -181,8 +201,11 @@ def confirm(work_id: int, user: CurrentUser, db: DB):
         seen.add(t["source"])
         if normalize(t["target"]).lower() in {normalize(f).lower() for f in t["forbidden"]}:
             raise bad_request(f"정해진 번역이 금지 표현 목록에 있습니다: {t['source']}")
+    nameless = [i + 1 for i, x in enumerate(draft.content.get("personas", [])) if not x["name"]]
+    if nameless:
+        raise bad_request(f"인물 이름을 입력해 주세요: 인물별 말투 {', '.join(map(str, nameless))}번째 줄", {"personas": nameless})
     prev = latest_guideline(db, work.id)
-    summary = _summary(prev.content["terms"] if prev else [], terms)
+    summary = _summary(prev.content if prev else {}, draft.content)
     if prev and not any(summary.values()):
         raise bad_request("변경 사항이 없습니다")
     at = now()

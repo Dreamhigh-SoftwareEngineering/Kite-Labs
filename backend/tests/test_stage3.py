@@ -85,3 +85,41 @@ def test_episode_validation_and_permissions(fresh, auth):
     bad = [{"source": "등외", "target": "Ungraded", "forbidden": ["ungraded"]}]
     c.put(f"/api/works/{wid}/guideline/draft", json={"terms": bad}, headers=m)
     assert "금지 표현 목록에 있습니다" in c.post(f"/api/works/{wid}/guideline/versions", headers=m).json()["error"]["message"]
+
+
+def test_style_guide_saved_confirmed_and_shown_to_reviewer(fresh, auth):
+    """문체 지침(문체·어조, 인물별 말투): 초안 저장 → 확정 → 검수자 작업과 확정 기준에 표시."""
+    c, client_h, m = fresh, auth("CLIENT"), auth("MANAGER")
+    r = c.post("/api/works", json={"title": "등외 감정관", "genre": "판타지", "description": "소개", "materials": "인물 소개"}, headers=client_h)
+    wid = r.json()["id"]
+    source = "\n".join(s["text"] for s in demo_data()["segments"])
+    ep = c.post(f"/api/works/{wid}/episodes", json={"source_text": source}, headers=client_h).json()
+    terms = [{"source": t["source"], "target": t["target"], "forbidden": t["forbidden"]} for t in demo_data()["glossary"]]
+    style = demo_data()["styleGuide"]
+    # 이름 없는 인물 줄은 확정할 수 없다. 이름·말투가 모두 빈 줄은 저장할 때 버린다
+    body = {"terms": terms, "style_note": "  " + style["styleNote"], "personas": style["personas"] + [{"name": "", "voice": "말투만"}, {"name": " ", "voice": ""}]}
+    assert c.put(f"/api/works/{wid}/guideline/draft", json=body, headers=m).status_code == 200
+    draft = c.get(f"/api/works/{wid}/guideline/draft", headers=m).json()
+    assert len(draft["content"]["personas"]) == 4 and draft["work"] == {"description": "소개", "materials": "인물 소개"}
+    r = c.post(f"/api/works/{wid}/guideline/versions", headers=m)
+    assert r.status_code == 400 and r.json()["error"]["fields"]["personas"] == [4]
+    body["personas"] = style["personas"]
+    c.put(f"/api/works/{wid}/guideline/draft", json=body, headers=m)
+    r = c.post(f"/api/works/{wid}/guideline/versions", headers=m)
+    assert r.status_code == 201 and r.json()["summary"]["style_changed"] is True
+    # 용어가 같아도 문체 지침만 바뀌면 새 버전이 된다. 문체 항목을 보내지 않으면 기존 값을 유지한다
+    keyed = c.get(f"/api/works/{wid}/guideline/draft", headers=m).json()["content"]["terms"]
+    c.put(f"/api/works/{wid}/guideline/draft", json={"terms": keyed}, headers=m)
+    assert c.post(f"/api/works/{wid}/guideline/versions", headers=m).json()["error"]["message"] == "변경 사항이 없습니다"
+    c.put(f"/api/works/{wid}/guideline/draft", json={"terms": keyed, "style_note": "새 문체 지침"}, headers=m)
+    assert c.post(f"/api/works/{wid}/guideline/versions", headers=m).json()["version_no"] == 2
+    assert c.put(f"/api/works/{wid}/guideline/draft", json={"terms": keyed, "style_note": "가" * 1001}, headers=m).status_code == 400
+    assert c.put(f"/api/works/{wid}/guideline/draft", json={"terms": keyed, "style_note": "x"}, headers=client_h).status_code == 403
+
+    assert c.post(f"/api/episodes/{ep['id']}/translation", headers=m).status_code == 202
+    h = auth("B")
+    task = next(t for t in c.get("/api/me/tasks", headers=h).json() if t["episode_id"] == ep["id"])
+    got = c.get(f"/api/tasks/{task['task_id']}", headers=h).json()
+    assert got["style_note"] == "새 문체 지침" and [x["name"] for x in got["personas"]] == ["강서하", "박춘복 반장", "도미란"]
+    latest = c.get(f"/api/works/{wid}/guideline/versions/latest", headers=h).json()["content"]
+    assert latest["style_note"] == "새 문체 지침"
