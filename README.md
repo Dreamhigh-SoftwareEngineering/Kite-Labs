@@ -1,4 +1,4 @@
-# Kite Labs
+# LitFly
 
 웹소설 번역 검수 플랫폼 데모. 프론트(React + Vite)와 백엔드(FastAPI + SQLite)로 되어 있다.
 

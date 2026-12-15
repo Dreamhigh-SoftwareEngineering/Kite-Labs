@@ -36,7 +36,7 @@ function Shell({ tabs, right, children }: { tabs: ReactNode; right: ReactNode; c
     <div className="min-h-screen bg-background text-ink">
       <header className="sticky top-0 z-40 border-b bg-card">
         <div className="mx-auto flex h-12 max-w-[1400px] items-center gap-4 px-8">
-          <span className="flex items-center gap-2.5 font-display text-[17px] font-semibold tracking-tight text-ink"><span className="size-[7px] rotate-45 bg-mark" aria-hidden />Kite Labs</span>
+          <span className="flex items-center gap-2.5 font-display text-[17px] font-semibold tracking-tight text-ink"><span className="size-[7px] rotate-45 bg-mark" aria-hidden />LitFly</span>
           {tabs}
           <span className="ml-auto flex items-center gap-3">{right}</span>
         </div>
