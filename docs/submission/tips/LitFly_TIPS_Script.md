@@ -21,7 +21,6 @@
 
 전체 길이: 2분 44초
 
-## 마무리 순서
+## 올린 곳
 
-1. 영상을 유튜브에 올린다. 자막 파일 `LitFly_TIPS_Video.srt`를 함께 올리면 자막을 켜고 끌 수 있다.
-2. 업로드한 주소를 `LitFly_TIPS_Proposal.pptx` 마지막 장(Appendix)에 적고 PDF로 다시 저장한다.
+시연 영상: https://youtu.be/mPgjyT1tof0
