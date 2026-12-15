@@ -42,9 +42,14 @@ eid = ep["id"]
 r = c.post(f"/api/episodes/{eid}/translation", headers=m)
 check("AT-02", "TC-10", "기준 확정 전 번역 시작 (EX-02)", "409", r.status_code, r.status_code == 409)
 terms = [{"source": t["source"], "target": t["target"], "forbidden": t["forbidden"]} for t in DATA["glossary"]]
-c.put(f"/api/works/{wid}/guideline/draft", json={"terms": terms}, headers=m)
+STYLE = DATA["styleGuide"]
+c.put(f"/api/works/{wid}/guideline/draft", json={"terms": terms, "style_note": STYLE["styleNote"], "personas": STYLE["personas"]}, headers=m)
 r = c.post(f"/api/works/{wid}/guideline/versions", headers=m); st = c.get(f"/api/works/{wid}", headers=cl).json()["status"]
 check("AT-02", "TC-11", f"용어집 {len(terms)}개 확정", "201, 기준 v1, 작품 IN_PROGRESS", f"{r.status_code}, v{r.json().get('version_no')}, {st}", r.status_code == 201 and r.json()["version_no"] == 1 and st == "IN_PROGRESS")
+gc = c.get(f"/api/works/{wid}/guideline/versions/latest", headers=m).json()["content"]
+check("AT-02", "TC-42", "문체 지침(문체·어조, 인물별 말투)이 확정 기준에 포함", "문체·어조 있음, 인물 3명", f"문체·어조 {len(gc['style_note'])}자, 인물 {len(gc['personas'])}명", bool(gc["style_note"]) and len(gc["personas"]) == 3)
+r = c.put(f"/api/works/{wid}/guideline/draft", json={"terms": terms, "style_note": "가" * 1001}, headers=m)
+check("AT-02", "TC-43", "문체·어조 1,000자 초과 저장", "400", r.status_code, r.status_code == 400)
 t0 = time.time(); r = c.post(f"/api/episodes/{eid}/translation", headers=m); first = time.time() - t0
 s1 = c.get(f"/api/episodes/{eid}/status", headers=m).json()
 check("AT-02", "TC-12", "번역 시작 직후 상태 표시 (NFR-02)", "202, TRANSLATING", f"{r.status_code}, {s1.get('status')}, 응답 {first*1000:.0f}ms", r.status_code == 202 and s1.get("status") == "TRANSLATING")
@@ -79,6 +84,7 @@ tid = {t["label"]: t["task_id"] for t in tasks}
 tb = c.get(f"/api/tasks/{tid['B']}", headers=rv["B"]).json(); raw = json.dumps(tb, ensure_ascii=False)
 hidden = not any(k in raw for k in ("Claude", "Gemini", "model", "gold", "Gold"))
 check("AT-03", "TC-17", "검수자 응답에 모델명·검증 문장 여부 없음", "없음, 항목 41개", f"노출 없음 {hidden}, 항목 {len(tb['items'])}개", hidden and len(tb["items"]) == 41)
+check("AT-03", "TC-44", "검수자 작업 응답에 확정된 문체 지침 표시", "문체·어조와 인물 3명", f"문체·어조 {len(tb['style_note'])}자, 인물 {[x['name'] for x in tb['personas']]}", tb["style_note"] == STYLE["styleNote"] and len(tb["personas"]) == 3)
 r = c.get(f"/api/tasks/{tid['A']}", headers=rv["B"])
 check("AT-03", "TC-18", "다른 검수자의 작업 열기 (EX-05)", "403", r.status_code, r.status_code == 403)
 items = tb["items"]; mk = lambda its: {"base_choice": "B", "items": [{"item_id": i["id"], "choice": "B", "text": i["text_b"]} for i in its]}
