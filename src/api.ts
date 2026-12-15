@@ -9,6 +9,8 @@ import { judgeGold, randomSlot, type GoldItem, type GoldJudgement, type GoldVerd
 import { GOLD_METHOD, GOLD_VERDICT, type DemoEvent, type EpisodeStatus, type TaskStatus, type WorkStatus } from '@/labels'
 
 export type Label = 'A' | 'B' | 'C'
+export interface Persona { name: string; voice: string }
+export interface StyleGuide { style_note: string; personas: Persona[] }
 export type Choice = 'A' | 'B'
 export const LABELS: Label[] = ['A', 'B', 'C']
 
@@ -109,6 +111,7 @@ const localWorkInfo = {
   guidelineVersion: demo.guidelineVersion, segmentCount: demo.segments.length,
 }
 const localGetGlossary = () => glossary
+const localGetStyleGuide = (): StyleGuide => ({ style_note: demo.styleGuide.styleNote, personas: demo.styleGuide.personas })
 
 function localResetDemo() {
   localStorage.removeItem('kite-demo')
@@ -492,6 +495,10 @@ const fetchReview = (label: Label) => async () => http<ReviewOut>(`/api/tasks/${
 const fetchFinalDraft = async () => http<FinalDraftOut>(`/api/episodes/${episodeOf(await loadWork()).id}/final/draft`)
 
 const serverGetGlossary = (): Term[] => read('glossary', fetchGlossary)
+const serverGetStyleGuide = (): StyleGuide => read('style-guide', async () => {
+  const c = (await http<{ content: Partial<StyleGuide> }>(`/api/works/${(await loadWork()).id}/guideline/versions/latest`)).content
+  return { style_note: c.style_note ?? '', personas: c.personas ?? [] }
+})
 
 function useServerReviewerTask(_label: Label): ReturnType<typeof useLocalReviewerTask> {
   useLive()
@@ -659,6 +666,8 @@ export function demoEdits(label: Label, sources: string[]): ({ choice: Choice; t
   return out.map((x) => x && { choice: x.choice as Choice, text: x.text })
 }
 export const getGlossary = SERVER ? serverGetGlossary : localGetGlossary
+/** 확정된 문체 지침 (문체·어조, 인물별 말투). 검수 편집 화면의 참조용 */
+export const getStyleGuide = SERVER ? serverGetStyleGuide : localGetStyleGuide
 export const resetDemo: Write<[]> = SERVER ? serverResetDemo : localResetDemo
 export const useReviewerTask = SERVER ? useServerReviewerTask : useLocalReviewerTask
 export const saveDraft: Write<[Label, Choice, Edit[]]> = SERVER ? serverSaveDraft : localSaveDraft
@@ -690,7 +699,10 @@ export interface EpisodePreview {
   lines: { no: number; head: string; length: number; too_long: boolean }[]
 }
 export interface DraftTerm { key?: string; source: string; target: string; forbidden: string[] }
-export interface GuidelineDraftView { terms: DraftTerm[]; updated_at: string | null; latest_version_no: number | null; confirmed_at: string | null }
+export interface GuidelineDraftView extends StyleGuide {
+  terms: DraftTerm[]; updated_at: string | null; latest_version_no: number | null; confirmed_at: string | null
+  description: string; materials: string // 의뢰자가 등록한 작품 소개·자료 (참고용)
+}
 export interface TranslationState {
   status: EpisodeStatus; baseline_status: 'NONE' | 'RUNNING' | 'DONE' | 'FAILED'; guideline_version_no: number | null; status_changed_at: string
   runs: { kind: 'PRIMARY' | 'BASELINE'; slot: Choice; model: string; status: 'SUCCEEDED' | 'FAILED'; error_type: string | null; at: string }[]
@@ -711,9 +723,15 @@ export function useMyTasks(): MyTaskRow[] {
 }
 export function useGuidelineDraft(): GuidelineDraftView {
   useLive()
-  const d = read('guideline-draft', async () => http<{ content: { terms: DraftTerm[] }; updated_at: string | null; latest_version_no: number | null; confirmed_at: string | null }>(
-    `/api/works/${(await loadWork()).id}/guideline/draft`))
-  return { terms: d.content.terms, updated_at: d.updated_at, latest_version_no: d.latest_version_no, confirmed_at: d.confirmed_at }
+  const d = read('guideline-draft', async () => http<{
+    content: { terms: DraftTerm[] } & Partial<StyleGuide>; updated_at: string | null; latest_version_no: number | null; confirmed_at: string | null
+    work?: { description: string; materials: string }
+  }>(`/api/works/${(await loadWork()).id}/guideline/draft`))
+  return {
+    terms: d.content.terms, style_note: d.content.style_note ?? '', personas: d.content.personas ?? [],
+    updated_at: d.updated_at, latest_version_no: d.latest_version_no, confirmed_at: d.confirmed_at,
+    description: d.work?.description ?? '', materials: d.work?.materials ?? '',
+  }
 }
 export function useTranslationState(): TranslationState {
   useLive()
@@ -727,11 +745,11 @@ export const previewEpisode = async (sourceText: string) =>
   http<EpisodePreview>(`/api/works/${(await loadWork()).id}/episodes/preview`, 'POST', { source_text: sourceText })
 export const addEpisode = (title: string, sourceText: string) =>
   write(async () => http(`/api/works/${(await loadWork()).id}/episodes`, 'POST', { title, source_text: sourceText }))
-export const saveGuidelineDraft = (terms: DraftTerm[]) =>
-  write(async () => http(`/api/works/${(await loadWork()).id}/guideline/draft`, 'PUT', { terms }))
-export const confirmGuideline = (terms: DraftTerm[]) => write(async () => {
+export const saveGuidelineDraft = (terms: DraftTerm[], style: StyleGuide) =>
+  write(async () => http(`/api/works/${(await loadWork()).id}/guideline/draft`, 'PUT', { terms, ...style }))
+export const confirmGuideline = (terms: DraftTerm[], style: StyleGuide) => write(async () => {
   const id = (await loadWork()).id
-  await http(`/api/works/${id}/guideline/draft`, 'PUT', { terms })
+  await http(`/api/works/${id}/guideline/draft`, 'PUT', { terms, ...style })
   return http(`/api/works/${id}/guideline/versions`, 'POST')
 })
 export const startTranslation = () => write(async () => http(`/api/episodes/${episodeOf(await loadWork()).id}/translation`, 'POST'))

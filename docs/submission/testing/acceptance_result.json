@@ -1,0 +1,394 @@
+{
+ "results": [
+  {
+   "at": "AT-01",
+   "id": "TC-01",
+   "desc": "틀린 비밀번호로 로그인",
+   "expected": "401",
+   "actual": "401",
+   "ok": true
+  },
+  {
+   "at": "AT-01",
+   "id": "TC-02",
+   "desc": "토큰 없이 작품 목록 요청",
+   "expected": "401",
+   "actual": "401",
+   "ok": true
+  },
+  {
+   "at": "AT-01",
+   "id": "TC-03",
+   "desc": "제목 없이 작품 등록",
+   "expected": "400",
+   "actual": "400",
+   "ok": true
+  },
+  {
+   "at": "AT-01",
+   "id": "TC-04",
+   "desc": "작품 등록 시 담당자 1명·검수자 3명 자동 배정",
+   "expected": "상태 SETUP, 검수자 A·B·C",
+   "actual": "SETUP, ['A', 'B', 'C']",
+   "ok": true
+  },
+  {
+   "at": "AT-01",
+   "id": "TC-05",
+   "desc": "1화 원문 분할 미리보기",
+   "expected": "문장 40개",
+   "actual": "40",
+   "ok": true
+  },
+  {
+   "at": "AT-01",
+   "id": "TC-06",
+   "desc": "한 줄 500자 초과 원문 등록 (EX-01)",
+   "expected": "400, 2번째 줄 표시",
+   "actual": "400, {'lines': [2]}",
+   "ok": true
+  },
+  {
+   "at": "AT-01",
+   "id": "TC-07",
+   "desc": "화 원문 10,000자 초과 등록 (EX-01)",
+   "expected": "400",
+   "actual": "400",
+   "ok": true
+  },
+  {
+   "at": "AT-01",
+   "id": "TC-08",
+   "desc": "1화 원문 등록",
+   "expected": "201, 문장 40개",
+   "actual": "201, 40",
+   "ok": true
+  },
+  {
+   "at": "AT-01",
+   "id": "TC-09",
+   "desc": "검수자 계정으로 작품 등록",
+   "expected": "403",
+   "actual": "403",
+   "ok": true
+  },
+  {
+   "at": "AT-02",
+   "id": "TC-10",
+   "desc": "기준 확정 전 번역 시작 (EX-02)",
+   "expected": "409",
+   "actual": "409",
+   "ok": true
+  },
+  {
+   "at": "AT-02",
+   "id": "TC-11",
+   "desc": "용어집 12개 확정",
+   "expected": "201, 기준 v1, 작품 IN_PROGRESS",
+   "actual": "201, v1, IN_PROGRESS",
+   "ok": true
+  },
+  {
+   "at": "AT-02",
+   "id": "TC-42",
+   "desc": "문체 지침(문체·어조, 인물별 말투)이 확정 기준에 포함",
+   "expected": "문체·어조 있음, 인물 3명",
+   "actual": "문체·어조 97자, 인물 3명",
+   "ok": true
+  },
+  {
+   "at": "AT-02",
+   "id": "TC-43",
+   "desc": "문체·어조 1,000자 초과 저장",
+   "expected": "400",
+   "actual": "400",
+   "ok": true
+  },
+  {
+   "at": "AT-02",
+   "id": "TC-12",
+   "desc": "번역 시작 직후 상태 표시 (NFR-02)",
+   "expected": "202, TRANSLATING",
+   "actual": "202, TRANSLATING, 응답 6ms",
+   "ok": true
+  },
+  {
+   "at": "AT-02",
+   "id": "TC-13",
+   "desc": "번역 중인 화에 번역 다시 시작 (EX-02)",
+   "expected": "409",
+   "actual": "409",
+   "ok": true
+  },
+  {
+   "at": "AT-02",
+   "id": "TC-14",
+   "desc": "번역 완료 (NFR-02: 120초 이내)",
+   "expected": "IN_REVIEW, 검수 작업 3개",
+   "actual": "IN_REVIEW, 작업 3개, 2.1초",
+   "ok": true
+  },
+  {
+   "at": "AT-02",
+   "id": "TC-15",
+   "desc": "용어집 미적용 비교 번역",
+   "expected": "DONE, 문장별 비교 번역 존재",
+   "actual": "DONE",
+   "ok": true
+  },
+  {
+   "at": "AT-02",
+   "id": "TC-16",
+   "desc": "저장 결과가 없는 원고 번역 (EX-03)",
+   "expected": "FAILED, 의뢰자 진행 현황에 실패 미표시, 재시도 202",
+   "actual": "FAILED, 실패 표시 False, 재시도 202",
+   "ok": true
+  },
+  {
+   "at": "AT-03",
+   "id": "TC-17",
+   "desc": "검수자 응답에 모델명·검증 문장 여부 없음",
+   "expected": "없음, 항목 41개",
+   "actual": "노출 없음 True, 항목 41개",
+   "ok": true
+  },
+  {
+   "at": "AT-03",
+   "id": "TC-44",
+   "desc": "검수자 작업 응답에 확정된 문체 지침 표시",
+   "expected": "문체·어조와 인물 3명",
+   "actual": "문체·어조 97자, 인물 ['강서하', '박춘복 반장', '도미란']",
+   "ok": true
+  },
+  {
+   "at": "AT-03",
+   "id": "TC-18",
+   "desc": "다른 검수자의 작업 열기 (EX-05)",
+   "expected": "403",
+   "actual": "403",
+   "ok": true
+  },
+  {
+   "at": "AT-03",
+   "id": "TC-19",
+   "desc": "임시 저장 후 다시 열기 (NFR-04)",
+   "expected": "작성 중, 저장한 문장 복원",
+   "actual": "DRAFTING, 복원 True",
+   "ok": true
+  },
+  {
+   "at": "AT-03",
+   "id": "TC-20",
+   "desc": "빈 문장이 있는 검수본 제출",
+   "expected": "400, 6번 문장 표시",
+   "actual": "400, {'items': [6]}",
+   "ok": true
+  },
+  {
+   "at": "AT-03",
+   "id": "TC-21",
+   "desc": "작업 항목이 맞지 않는 제출 (EX-04)",
+   "expected": "400",
+   "actual": "400",
+   "ok": true
+  },
+  {
+   "at": "AT-03",
+   "id": "TC-22",
+   "desc": "편집 중 용어 검사 실행",
+   "expected": "200",
+   "actual": "200",
+   "ok": true
+  },
+  {
+   "at": "AT-03",
+   "id": "TC-23",
+   "desc": "검수자 B 검수본 제출",
+   "expected": "201",
+   "actual": "201",
+   "ok": true
+  },
+  {
+   "at": "AT-03",
+   "id": "TC-24",
+   "desc": "제출한 작업 수정 (EX-02)",
+   "expected": "409",
+   "actual": "409",
+   "ok": true
+  },
+  {
+   "at": "AT-03",
+   "id": "TC-25",
+   "desc": "담당자 검토 화면: 변경 문장·검증 문장 판정",
+   "expected": "변경 1문장, 검증 문장 1개 미교정(규칙)",
+   "actual": "변경 1, 검증 1개 NOT_CORRECTED(RULE)",
+   "ok": true
+  },
+  {
+   "at": "AT-03",
+   "id": "TC-26",
+   "desc": "담당자 검증 문장 최종 판정 확정",
+   "expected": "201",
+   "actual": "201",
+   "ok": true
+  },
+  {
+   "at": "AT-03",
+   "id": "TC-27",
+   "desc": "반려 사유 5자 미만",
+   "expected": "400",
+   "actual": "400",
+   "ok": true
+  },
+  {
+   "at": "AT-03",
+   "id": "TC-28",
+   "desc": "반려: 검수자에게 사유 전달, 의뢰자에게 사유 비공개",
+   "expected": "REJECTED, 사유 전달, 의뢰자 미노출",
+   "actual": "REJECTED, 전달 True, 의뢰자 노출 False",
+   "ok": true
+  },
+  {
+   "at": "AT-03",
+   "id": "TC-29",
+   "desc": "반려 후 재제출, 이전 제출본 보존 (NFR-04)",
+   "expected": "201, 제출 1·2회차 기록",
+   "actual": "201, 회차 [1, 2]",
+   "ok": true
+  },
+  {
+   "at": "AT-03",
+   "id": "TC-30",
+   "desc": "전원 승인 전 최종본 확정 (EX-02)",
+   "expected": "409",
+   "actual": "409",
+   "ok": true
+  },
+  {
+   "at": "AT-03",
+   "id": "TC-31",
+   "desc": "검수자 3명 모두 승인",
+   "expected": "화 APPROVED_ALL",
+   "actual": "[201, 201, 201], APPROVED_ALL",
+   "ok": true
+  },
+  {
+   "at": "AT-03",
+   "id": "TC-32",
+   "desc": "승인된 제출본에 다시 결정",
+   "expected": "409",
+   "actual": "409",
+   "ok": true
+  },
+  {
+   "at": "AT-04",
+   "id": "TC-33",
+   "desc": "3인 비교: 의견이 갈린 문장 표시",
+   "expected": "불일치 1문장 (B가 수정한 3번)",
+   "actual": "불일치 1문장",
+   "ok": true
+  },
+  {
+   "at": "AT-04",
+   "id": "TC-34",
+   "desc": "문장이 빠진 최종본 확정",
+   "expected": "400",
+   "actual": "400",
+   "ok": true
+  },
+  {
+   "at": "AT-04",
+   "id": "TC-35",
+   "desc": "문장별 채택 후 최종본 확정",
+   "expected": "201, 문장 40개(검수자 39·담당자 1), 작품 COMPLETED",
+   "actual": "201, {'total': 40, 'reviewer': 39, 'manager': 1}, COMPLETED",
+   "ok": true
+  },
+  {
+   "at": "AT-04",
+   "id": "TC-36",
+   "desc": "의뢰자 최종본: 출처는 요약만, 검증 문장 없음",
+   "expected": "항목 at·summary·lines, 문장 40개",
+   "actual": "['at', 'lines', 'summary'], 40개",
+   "ok": true
+  },
+  {
+   "at": "AT-04",
+   "id": "TC-37",
+   "desc": "확정한 화를 다시 확정",
+   "expected": "409",
+   "actual": "409",
+   "ok": true
+  },
+  {
+   "at": "AT-04",
+   "id": "TC-38",
+   "desc": "의뢰자 화면 응답에 검수자 실명 없음",
+   "expected": "없음",
+   "actual": "없음",
+   "ok": true
+  },
+  {
+   "at": "AT-04",
+   "id": "TC-39",
+   "desc": "권한 없는 역할의 작업·검토·최종본 초안·기준 접근 (EX-05, NFR-03)",
+   "expected": "모두 403",
+   "actual": "[403, 403, 403, 403]",
+   "ok": true
+  },
+  {
+   "at": "AT-04",
+   "id": "TC-40",
+   "desc": "진행 현황에 전 과정 기록",
+   "expected": "등록→배정→기준→번역→제출→승인→확정→완료",
+   "actual": "WORK_CREATED → WORK_ASSIGNED → EPISODE_ADDED → GUIDELINE_CONFIRMED → TRANSLATION_COMPLETED → SUBMITTED → REJECTED → APPROVED → EPISODE_APPROVED_ALL → FINALIZED → WORK_COMPLETED",
+   "ok": true
+  },
+  {
+   "at": "AT-05",
+   "id": "TC-41",
+   "desc": "조회 응답 시간 (NFR-01: 2초 이내, 각 50회)",
+   "expected": "95백분위 2,000ms 이하",
+   "actual": "가장 느린 조회 95백분위 21.8ms",
+   "ok": true
+  }
+ ],
+ "perf": {
+  "작품 목록": {
+   "avg": 4.0,
+   "p95": 5.0,
+   "max": 5.5
+  },
+  "작품 상세": {
+   "avg": 5.1,
+   "p95": 6.2,
+   "max": 8.2
+  },
+  "진행 현황": {
+   "avg": 3.9,
+   "p95": 4.6,
+   "max": 5.5
+  },
+  "검수 작업": {
+   "avg": 13.6,
+   "p95": 17.6,
+   "max": 19.4
+  },
+  "제출본 검토": {
+   "avg": 18.4,
+   "p95": 21.8,
+   "max": 28.2
+  },
+  "번역안 비교": {
+   "avg": 7.3,
+   "p95": 10.2,
+   "max": 10.8
+  },
+  "최종본": {
+   "avg": 5.0,
+   "p95": 6.4,
+   "max": 7.4
+  }
+ },
+ "translation_sec": 2.1
+}

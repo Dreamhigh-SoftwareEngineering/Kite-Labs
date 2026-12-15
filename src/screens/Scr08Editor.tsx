@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
-import { BookOpen, Bookmark, FlaskConical, Check, ClipboardPaste, CloudCheck, Diff, FilePenLine, GitCompareArrows, Languages, ListChecks, Save, Search, SpellCheck } from 'lucide-react'
-import { demoEdits, getGlossary, saveDraft, submitTask, useReviewerTask, workInfo, type Choice, type Label } from '@/api'
+import { BookOpen, Bookmark, Feather, FlaskConical, Check, ClipboardPaste, CloudCheck, Diff, FilePenLine, GitCompareArrows, Languages, ListChecks, Save, Search, SpellCheck } from 'lucide-react'
+import { demoEdits, getGlossary, getStyleGuide, saveDraft, submitTask, useReviewerTask, workInfo, type Choice, type Label } from '@/api'
 import { fmtHM, fmtTime } from '@/labels'
 import { normalize } from '@/lib/diff'
 import { checkSentence, type Violation } from '@/lib/termCheck'
@@ -15,6 +15,7 @@ type Edit = { choice: Choice; text: string }
 export default function Scr08Editor({ label }: { label: Label }) {
   const task = useReviewerTask(label)
   const glossary = getGlossary()
+  const styleGuide = getStyleGuide()
   const readOnly = task.status === 'SUBMITTED' || task.status === 'APPROVED'
 
   const [base, setBase] = useState<Choice | null>(task.start?.base ?? null)
@@ -194,6 +195,16 @@ export default function Scr08Editor({ label }: { label: Label }) {
           </div>
 
           <Rail icon={BookOpen} title="참조 및 검사">
+            {(styleGuide.style_note || styleGuide.personas.length > 0) && (
+              <RailSection icon={Feather} title="문체 지침" right={`인물 ${styleGuide.personas.length}명`}>
+                {styleGuide.style_note && <p className="mb-2 text-xs leading-[1.6] whitespace-pre-wrap">{styleGuide.style_note}</p>}
+                <ul className="divide-y border-y">
+                  {styleGuide.personas.map((x) => (
+                    <li key={x.name} className="px-1 py-2 text-xs"><span className="font-src font-semibold">{x.name}</span><p className="mt-0.5 text-muted-foreground">{x.voice}</p></li>
+                  ))}
+                </ul>
+              </RailSection>
+            )}
             <RailSection icon={Bookmark} title="용어집" right={`${glossary.length}개`}>
               <div className="relative mb-2">
                 <Search className="absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />

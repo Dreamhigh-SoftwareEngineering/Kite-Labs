@@ -15,7 +15,7 @@ async def lifespan(_: FastAPI):
     yield
 
 
-app = FastAPI(title="Kite Labs API", lifespan=lifespan)
+app = FastAPI(title="LitFly API", lifespan=lifespan)
 errors.install(app)
 for r in (auth, works, setup, episodes, tasks, demo):
     app.include_router(r.router)

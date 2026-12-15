@@ -50,6 +50,7 @@ def reviewer_task(task_id: int, user: CurrentUser, db: DB):
         "task_id": task.id, "work_id": work.id, "work_title": work.title, "episode_no": ep.number, "label": task.reviewer_label,
         "status": task.status, "updated_at": task.updated_at,
         "guideline_version_no": gv.version_no if gv else None, "terms": gv.content["terms"] if gv else [],
+        "style_note": gv.content.get("style_note", "") if gv else "", "personas": gv.content.get("personas", []) if gv else [],
         "items": [{"id": it.id, "no": it.position, "source": sv.source_of(db, it), "text_a": it.text_a, "text_b": it.text_b}
                   for it in items],
         "draft": {**draft.content, "saved_at": draft.saved_at} if draft else None,

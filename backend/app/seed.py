@@ -67,9 +67,9 @@ def _seed_review(db, users: dict[str, User]) -> None:
 
     content = {"terms": [{"key": uuid.uuid4().hex, "source": t["source"], "target": t["target"], "meaning": "",
                           "forbidden": t["forbidden"], "note": ""} for t in d["glossary"]],
-               "style_note": "", "personas": [], "localization_note": ""}
+               "style_note": d["styleGuide"]["styleNote"], "personas": d["styleGuide"]["personas"], "localization_note": ""}
     gv = GuidelineVersion(work_id=work.id, version_no=int(str(d["guidelineVersion"]).lstrip("v")), content=content,
-                          summary={"added": len(content["terms"]), "modified": 0, "deleted": 0},
+                          summary={"added": len(content["terms"]), "modified": 0, "deleted": 0, "style_changed": True},
                           confirmed_by=manager.id, confirmed_at=at("GUIDELINE_CONFIRMED"))
     db.add_all([gv, GuidelineDraft(work_id=work.id, content=content, updated_at=at("GUIDELINE_CONFIRMED"))])
     db.flush()
