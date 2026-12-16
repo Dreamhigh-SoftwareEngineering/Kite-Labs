@@ -34,3 +34,4 @@ screenshots/
 
 # 제출용 묶음 (docs/submission의 파일로 다시 만들 수 있음)
 docs/submission/*.zip
+docs/submission/final_files/
